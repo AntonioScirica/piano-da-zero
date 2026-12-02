@@ -24,6 +24,12 @@ CURR_TR.en = {
     { title:'Pedal and keys', d:'The sustain pedal and two new keys: Re major and Si♭ major.' },
   ],
   lessons:{
+    'l-che-nota-e':{ t:'Which note is it?', tip:'Look where the note sits on the staff and tap its name. You can also play it.' },
+    'l-trova-do-re-mi':{ t:'Find Do Re Mi', tip:'The key doesn’t light up: read the note and find it yourself.' },
+    'l-che-nota-e-da-do-a-sol':{ t:'Which note? Do to Sol', tip:'Look where the note sits on the staff and tap its name. You can also play it.' },
+    'l-leggi-e-trova':{ t:'Read and find', tip:'The key doesn’t light up: read the note and find it yourself.' },
+    'l-che-nota-e-basso':{ t:'Which note? Bass', tip:'Notes on the lower staff: look where they sit and tap the name.' },
+    'l-che-nota-e-sol':{ t:'Which note? Sol', tip:'Look where the note sits on the staff and tap its name. You can also play it.' },
     'l-bianchi-e-neri':{ t:'White and black', cards:[
       { h:'This is the keyboard', p:'White keys and black keys. The black ones come in groups: two, then three, then two and three again. The same pattern repeats across the whole keyboard.' },
       { h:'Play three black keys', p:'Any one, then another, then another. This is where sound begins: the keyboard or the microphone hears what you play.' },

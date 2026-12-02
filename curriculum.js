@@ -23,11 +23,13 @@ const LEVELS = [
     { t:'Il pentagramma', cards:[
       { anim:'staff', h:'Le note si scrivono su 5 linee', p:'Più una nota è in alto, più è acuta. Il simbolo a sinistra è la chiave di violino: indica la mano destra.', staff:true },
       { h:'Leggi e suona', p:'Il Do centrale sta su una lineetta sotto le 5 linee. Ogni nota dopo sale di un gradino: spazio, linea, spazio…', staff:true, play:'C4 D4 E4 F4 G4 G4 F4 E4 D4 C4', f:'1 2 3 4 5 5 4 3 2 1' },
-      { h:'Ora senza nomi', p:'Leggi solo dal pentagramma. Se ti blocchi, conta i gradini dal Do.', staff:true, hideNames:true, play:'C4 E4 D4 F4 E4 G4 C4', f:'1 3 2 4 3 5 1' } ]} ]},
+      { h:'Ora senza nomi', p:'Leggi solo dal pentagramma. Se ti blocchi, conta i gradini dal Do.', staff:true, hideNames:true, play:'C4 E4 D4 F4 E4 G4 C4', f:'1 3 2 4 3 5 1' } ]},
+    { t:'Che nota è?', opt:true, quiz:true, read:true, pos:'R', tip:'Guarda dove sta la nota sul pentagramma e tocca il suo nome. Puoi anche suonarla.', n:'C4 E4 D4 C4 F4 E4 G4 D4 F4 G4 E4 C4' } ]},
   { title:'Prime note', d:'Do, Re e Mi con la mano destra.', c:'#2747d6', ci:'#fff', lessons:[
     { t:'Do e Re', pos:'R', tip:'Pollice sul Do, indice sul Re.', n:'C4 D4 C4 D4 D4 C4 D4 C4' },
     { t:'Do Re Mi', pos:'R', tip:'Dita 1, 2, 3.', n:'C4 D4 E4 D4 C4 E4 D4 C4 C4 D4 E4 E4' },
-    { t:'Salti', pos:'R', tip:'Do e Mi senza passare dal Re.', n:'C4 E4 C4 E4 D4 E4 C4 D4 E4 C4' } ]},
+    { t:'Salti', pos:'R', tip:'Do e Mi senza passare dal Re.', n:'C4 E4 C4 E4 D4 E4 C4 D4 E4 C4' },
+    { t:'Trova Do Re Mi', opt:true, read:true, pos:'R', tip:'Il tasto non si accende: leggi la nota e trovala da solo.', n:'E4 C4 D4 E4 D4 C4 E4 E4 C4 D4' } ]},
   { title:'Il ritmo', d:'Contare i battiti: semiminima, minima, semibreve e pausa.', c:'#0b7a75', ci:'#fff', lessons:[
     { t:'Contare fino a 4', cards:[
       { h:'La musica ha un battito', p:'Come il cuore: regolare. Si conta 1, 2, 3, 4 e si ricomincia. Ogni gruppo da 4 è una battuta, chiusa da una stanghetta.' },
@@ -44,6 +46,8 @@ const LEVELS = [
   { title:'Cinque dita', d:'Da Do a Sol, una dita per tasto. Le prime melodie vere.', c:'#f2b705', ci:'#111', lessons:[
     { t:'Fa e Sol', pos:'R', tip:'Anulare sul Fa, mignolo sul Sol.', n:'E4 F4 G4 F4 E4 G4 F4 E4 C4 G4' },
     { t:'Su e giù', pos:'R', tip:'Senza guardare le mani.', n:'C4 D4 E4 F4 G4 G4 F4 E4 D4 C4' },
+    { t:'Che nota è? Da Do a Sol', opt:true, quiz:true, read:true, pos:'R', tip:'Guarda dove sta la nota sul pentagramma e tocca il suo nome. Puoi anche suonarla.', n:'G4 E4 C4 F4 D4 G4 E4 F4 C4 D4 G4 E4' },
+    { t:'Leggi e trova', opt:true, read:true, pos:'R', tip:'Il tasto non si accende: leggi la nota e trovala da solo.', n:'C4 F4 D4 G4 E4 C4 G4 F4 E4 D4 C4' },
     { t:'Inno alla gioia', pos:'R', tip:'Beethoven, tutto in posizione Do.', n:ODE },
     { t:'Una pecorella', pos:'R', tip:'Mary had a little lamb.', n:'E4 D4 C4 D4 E4 E4 E4:2 D4 D4 D4:2 E4 G4 G4:2 E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4:4' },
     { t:'Prima luce', goal:true, pos:'R', bpm:88, tip:'Brano originale con la base: la musica parte ogni volta che suoni la nota giusta.',
@@ -55,6 +59,7 @@ const LEVELS = [
       { h:'Mignolo sul Do', p:'Mano sinistra: mignolo (5) sul Do sotto il centrale, poi un dito per tasto. Il pollice arriva sul Sol.', staff:true, play:'C3 D3 E3 F3 G3', f:'5 4 3 2 1' } ]},
     { t:'Do basso', pos:'L', tip:'Mignolo sinistro sul Do.', n:'C3 C3 D3 D3 E3 E3 D3 C3' },
     { t:'Cinque dita a sinistra', pos:'L', tip:'Dita 5-4-3-2-1.', n:'C3 D3 E3 F3 G3 F3 E3 D3 C3' },
+    { t:'Che nota è? Basso', opt:true, quiz:true, read:true, pos:'L', tip:'Note del pentagramma di sotto: guarda dove stanno e tocca il nome.', n:'C3 E3 G3 D3 F3 C3 G3 E3 D3 F3' },
     { t:'Inno alla gioia a sinistra', pos:'L', tip:'La stessa melodia, con la sinistra.', n:ODE.replace(/4/g,'3') } ]},
   { title:'Leggere per intervalli', d:'Leggere guardando la distanza tra le note, non nota per nota.', c:'#f4a6c0', ci:'#111', lessons:[
     { t:'Seconde e terze', cards:[
@@ -77,6 +82,7 @@ const LEVELS = [
     { t:'La posizione di Sol', cards:[
       { h:'Sposta la mano', p:'Pollice destro sul Sol sopra il Do centrale: le dita coprono Sol, La, Si, Do, Re.', staff:true, play:'G4 A4 B4 C5 D5 C5 B4 A4 G4:4', f:'1 2 3 4 5 4 3 2 1' } ]},
     { t:'Al chiaro di luna', pos:'G', tip:'Canzone popolare francese, in posizione di Sol.', n:'G4 G4 G4 A4 B4:2 A4:2 G4 B4 A4 A4 G4:4 G4 G4 G4 A4 B4:2 A4:2 G4 B4 A4 A4 G4:4' },
+    { t:'Che nota è? Sol', opt:true, quiz:true, read:true, pos:'G', tip:'Guarda dove sta la nota sul pentagramma e tocca il suo nome. Puoi anche suonarla.', n:'G4 B4 D5 A4 C5 G4 D5 B4 A4 C5' },
     { t:'Sol con la sinistra', pos:'LG', tip:'Mignolo sinistro sul Sol basso.', n:'G2 A2 B2 C3 D3:2 C3 B2 A2 G2 A2 B2 G2:4' },
     { t:'Passeggiata in Sol', goal:true, pos:'G', bpm:96, tip:'Brano originale con la base: Sol, Do, Mi minore, Re.',
       n:'G4 B4 D5 B4 C5 B4 A4:2 G4 A4 B4 G4 A4:4 B4 D5 C5 B4 A4 B4 G4:2 A4 B4 A4 G4 G4:4',

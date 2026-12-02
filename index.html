@@ -184,7 +184,7 @@
   .import label.check input { width:22px; height:22px; accent-color:var(--ink); }
 
   /* ===== Lezione ===== */
-  #player { height:100dvh; display:grid; grid-template-rows:auto 6px 1fr auto; overflow:hidden; }
+  #player { height:100dvh; display:grid; grid-template-rows:auto 6px 1fr auto auto; overflow:hidden; }
   .band { min-height:min(24vh,210px); background:var(--lv); color:var(--on-lv); padding:clamp(14px,2.4vh,26px) clamp(20px,3vw,40px); display:grid; grid-template-columns:auto 1fr auto; gap:20px; align-items:start; position:relative; overflow:hidden; }
   .band h1 { font-size:clamp(30px,min(11vh,8vw),96px); overflow-wrap:anywhere; font-weight:900; line-height:.9; letter-spacing:-.04em; position:relative; text-wrap:balance; }
   .band .sub { font-weight:600; font-size:17px; margin-top:8px; position:relative; }
@@ -355,6 +355,7 @@
   .tsl { stroke:var(--ink); stroke-width:2; } .fadein { animation:fadein .5s ease-out both; } @keyframes fadein { from { opacity:0; } to { opacity:1; } }
   .tclef, .tclefb { font-family:'Noto Music',serif; fill:var(--ink); font-size:84px; } .tclefb { font-size:64px; }
   .thl { stroke:var(--lv); stroke-width:7; stroke-linecap:round; } .thl.sp { fill:color-mix(in srgb,var(--lv) 55%,transparent); stroke:none; } .thl.band { fill:color-mix(in srgb,var(--lv) 14%,transparent); stroke:none; } .tstx { font-size:24px; font-weight:800; fill:var(--ink); paint-order:stroke; stroke:var(--paper); stroke-width:6px; }
+  .quiz { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; padding:10px 16px 14px; } .quiz[hidden] { display:none; } .quiz button { min-width:84px; min-height:56px; font-size:24px; font-weight:800; }
   .tnote { animation:drop .7s cubic-bezier(.2,1.3,.4,1) both; } .tnote ellipse { fill:var(--ink); } .tnote text { font-size:24px; font-weight:800; text-anchor:middle; fill:var(--ink); }
   .tut-foot { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; padding:2vh clamp(20px,4vw,60px) 3vh; border-top:3px solid var(--ink); }
   #tutTxt { font-size:clamp(20px,3.2vh,32px); font-weight:800; line-height:1.2; letter-spacing:-.01em; max-width:46ch; height:2.4em; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; align-self:center; }   /* sempre 2 righe di spazio: niente salti */
@@ -419,6 +420,7 @@
       <p class="tip" id="tip"></p>
     </div>
   </div>
+  <div class="quiz" id="quiz" hidden></div>
   <div id="kbd"></div>
 </section>
 <div id="who" class="who" hidden role="dialog" aria-modal="true" aria-label="Chi suona?" data-ta="who"></div>
@@ -429,15 +431,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1795026445';
+const APP_V = '1796224579';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1795026445"></script>
-<script src="curriculum.en.js?v=1795026445"></script>
-<script src="curriculum.uk.js?v=1795026445"></script>
-<script src="curriculum.js?v=1795026445"></script>
+<script src="i18n.js?v=1796224579"></script>
+<script src="curriculum.en.js?v=1796224579"></script>
+<script src="curriculum.uk.js?v=1796224579"></script>
+<script src="curriculum.js?v=1796224579"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -625,7 +627,7 @@ function allLessons() {
   });
   return out;
 }
-const unlocked = (list, i) => list[i].imported || i === 0 || P.prog[list[i-1].id] > 0;
+const unlocked = (list, i) => list[i].imported || i === 0 || P.prog[list[i-1].id] > 0 || (list[i-1].opt && unlocked(list, i - 1));   // le lezioni di lettura aggiunte non bloccano le successive
 const setLevel = L => { document.documentElement.style.setProperty('--lv', L.c); document.documentElement.style.setProperty('--on-lv', L.ci); };
 
 function arcs(size, n, sw, at, inner = 8) {
@@ -947,7 +949,7 @@ let errSteps = new Set(), stepErr = 0, pending = null, idleT = 0, doneAt = 0;
 const multOf = c => c >= 20 ? 3 : c >= 8 ? 2 : 1;
 function start(i) {
   const prevIdx = idx; idx = i;
-  if (i === 'drill') { const pool = drillPool(); if (pool.length < 3) return goHome(); cur = { t:t('drill'), id:'drill', level:'', L:DRILL_LEVEL, tip:t('drillTip'), steps:Array.from({ length:20 }, () => [pickWeighted(pool)]) }; }
+  if (i === 'drill') { const pool = drillPool(); if (pool.length < 3) return goHome(); cur = { t:t('drill'), id:'drill', level:'', L:DRILL_LEVEL, read:true, tip:t('drillTip'), steps:Array.from({ length:20 }, () => [pickWeighted(pool)]) }; }
   else if (typeof i === 'object') { cur = i; idx = prevIdx; }
   else cur = allLessons()[i];
   cur.st = cur.st0 ? cur.st0.map(x => ({ ...x })) : compile(cur);
@@ -1180,7 +1182,7 @@ function endTour(silent) {
   cur.st[step]?.next ? advance() : render();   // scheda solo teoria: dopo il tutorial si passa direttamente all'esercizio
 }
 function render() {
-  const s = cur.st[step] || {}, card = cur.cards?.[s.card], names = showNames && !card?.hideNames && !cur.hideNames;
+  const s = cur.st[step] || {}, card = cur.cards?.[s.card], blind = !!(cur.read || card?.read), names = showNames && !card?.hideNames && !cur.hideNames && !blind;
   clearTimeout(idleT);
   const ak = card?.anim && !timed ? cur.id + ':' + s.card : null;   // la scheda cambia: parte la sua animazione
   if (ak !== animKey) { animKey = ak; if (tour && tour.key !== ak) endTour(true); if (ak && !cur.toured?.has(ak)) requestAnimationFrame(() => startTour(card.anim, ak)); }
@@ -1191,10 +1193,10 @@ function render() {
   const fingers = String(s.finger || '').split('-');
   document.querySelectorAll('.key').forEach(k => {
     const m = +k.dataset.m, ti = (s.need || []).indexOf(m);
-    k.classList.toggle('target', targets.has(m));
+    k.classList.toggle('target', !blind && targets.has(m));   // lettura: il tasto non si accende, la nota va trovata
     k.classList.toggle('mark', marks.has(m));
     k.classList.toggle('wrong', wrongKeys.has(m));
-    const fg = targets.has(m) && ti >= 0 && fingers[ti] ? `<span class="fg">${esc(fingers[ti])}</span>` : '';
+    const fg = !blind && targets.has(m) && ti >= 0 && fingers[ti] ? `<span class="fg">${esc(fingers[ti])}</span>` : '';
     const ord = m % 12 === 0 && m >= 36 && m <= 96 ? (m - 36) / 12 + 1 : 0;   // i Do della Melody 61 contati da sinistra
     const label = !SHARP[m % 12] && names ? NAMES[m % 12] + (ord ? `<small class="ord">${L10N.ord(ord)}</small>` : '') : '';
     k.innerHTML = fg + (m === 60 ? '<span class="c4" aria-hidden="true"></span>' : '') + `<span>${label}</span>`;
@@ -1216,6 +1218,11 @@ function render() {
   $('#staffwrap').hidden = !showStaff;
   if (showStaff) drawStaff(names);
   $('#say').innerHTML = sayText(s, names);
+  const q = $('#quiz'); q.hidden = !((cur.quiz || card?.quiz) && s.need);   // «Che nota è?»: rispondi col nome (o suonando il tasto)
+  if (!q.hidden) {
+    q.innerHTML = WK.map(pc => `<button data-pc="${pc}">${NAMES[pc]}</button>`).join('');
+    q.querySelectorAll('button').forEach(b => b.onclick = () => { const pc = +b.dataset.pc, tg = s.need.find(n => !hit.has(n)) ?? s.need[0]; noteOn(tg - (tg % 12) + pc, 'screen'); });
+  }
 }
 function sayText(s, names) {
   if (s.next) return '';
@@ -1224,7 +1231,7 @@ function sayText(s, names) {
   const left = s.need.filter(m => !hit.has(m));
   if (!left.length) return timed ? t('goOn') : '';
   const nm = left.map(m => names ? (s.flats?.includes(m) ? FLATN[m % 12] : NAMES[m % 12]) : '?').join(' ');
-  const f = s.need.length === 1 && s.finger ? t('finger', { n:s.finger, f:FINGER[s.finger] }) : '';
+  const f = s.need.length === 1 && s.finger && !cur.read ? t('finger', { n:s.finger, f:FINGER[s.finger] }) : '';   // lettura: il dito svelerebbe la nota
   if (s.need.length > 1) return t('together', { x:nm }) + (s.dur >= 1.5 ? t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }) : '') + (micOn ? t('micOne') : '');
   const hold = s.dur >= 1.5 ? t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }) : '';   // note lunghe: quanto tenere
   return (names ? t('playNote', { x:nm, f }) : t('which', { f })) + hold;
@@ -1369,11 +1376,6 @@ function noteOff(m, src) {
   if (src !== 'mic' && !hold.need.includes(m)) return;
   performance.now() - hold.t0 >= hold.ms * 0.85 ? finishHold() : cancelHold();
 }
-function holdMic(rms) {   // col microfono: quando lasci il tasto il suono crolla
-  if (!hold || hold.src !== 'mic') return;
-  hold.peak = Math.max(hold.peak, rms);
-  if (performance.now() - hold.t0 > 150 && rms < hold.peak * 0.06) noteOff(hold.m, 'mic');
-}
 function handle(m, src) {
   if (!cur || $('#player').hidden || !$('#done').hidden || step >= cur.st.length) return;
   if (hold) {   // mentre tieni una nota lunga
@@ -1416,7 +1418,7 @@ function makeChunks(st, errSet) {
 const CLEAN = 3;   // un tratto è riparato dopo 3 volte di fila senza errori
 function startRepair() {
   const p = pending;
-  start({ t:t('repT'), repair:true, id:'repair', L:p.lesson.L, level:'', hideNames:p.rep === CLEAN - 1,
+  start({ t:t('repT'), repair:true, id:'repair', L:p.lesson.L, level:'', hideNames:p.rep === CLEAN - 1, read:p.lesson.read, quiz:p.lesson.quiz,
     sub:t('repSub', { a:p.ci + 1, b:p.chunks.length, r:p.rep, c:CLEAN }),
     tip:p.rep === 0 ? t('rep0') : p.rep === CLEAN - 1 ? t('repLast') : t('repMid'),
     st0:p.chunks[p.ci] });
@@ -1424,7 +1426,7 @@ function startRepair() {
 function finish() {
   if (cur.repair) {
     const p = pending;
-    p.rep = errors === 0 ? p.rep + 1 : 0;
+    if (!errors) p.rep++;   // giro con errori: non conta, ma i giri puliti già fatti restano
     if (p.rep >= CLEAN) { p.ci++; p.rep = 0; p.fixed++; p.repairXp += 5; }
     return p.ci >= p.chunks.length ? showDone(p) : startRepair();
   }
@@ -1505,7 +1507,7 @@ const baseLabel = () => { $('#base').innerHTML = icon('drum'); $('#base').setAtt
 $('#mode').onchange = e => { mode = e.target.value; store.set('mode', mode); start(idx); };
 $('#calib').onclick = calibrate;
 $('#base').onclick = () => { baseOn = !baseOn; store.set('base', baseOn); baseLabel(); };
-$('#restart').onclick = () => cur?.repair ? (pending.rep = 0, startRepair()) : start(idx);
+$('#restart').onclick = () => cur?.repair ? startRepair() : start(idx);
 $('#listen').onclick = () => { const spb = 60 / (cur.bpm || 80); cur.st.forEach(s => (s.need || []).forEach(m => beep(m, Math.max(0.2, (s.dur || 1) * spb * 0.9), (s.beat ?? 0) * spb))); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && cur) goHome(); });
 addEventListener('resize', () => { if (cur && !$('#player').hidden) { buildKeys(); render(); } });
@@ -1672,6 +1674,7 @@ function noteOn(m, src) {
   const now = performance.now();
   if (P && cur && !$('#player').hidden) { if (lastAct) P.mins = { [today()]:minToday(P) + Math.min(10000, now - lastAct) / 60000 }; lastAct = now; }   // pause oltre 10 s non contano
   if (src === 'mic' && heard[m % 12] > performance.now()) return;   // è la base, non la pianola
+  if (src === 'mic' && (!$('#lvl').hidden || tour || !$('#done').hidden || $('#player').hidden || cur?.st[step]?.next)) return;   // il microfono vale solo negli esercizi (voce e rumori non fanno andare avanti schede e schermate)
   if (!$('#lvl').hidden) { if (performance.now() - lvlAt > 1200) $('#lvlGo')?.click(); return; }
   if (tour) { if (performance.now() - tour.t0 > 700) tutNext(); return; }   // nel tutorial una nota della pianola = Avanti
   if (!$('#done').hidden) { if (performance.now() - doneAt > 1000) ($('#next') || $('#home-btn')).click(); return; }   // fine lezione: un tasto = avanti
@@ -1731,7 +1734,7 @@ async function startMic() {
     (function loop() {
       an.getFloatTimeDomainData(buf);
       const [f, rms] = detect(buf, a.sampleRate), m = f ? Math.round(69 + 12 * Math.log2(f / 440)) : null;
-      holdMic(rms);
+      // ponytail: col microfono la nota lunga vale fino alla fine (il piano si spegne da solo, non si sa quando lasci il tasto); la interrompe solo un'altra nota
       if (rms > 1.5 * env && rms > 0.02) last = null;   // nuovo attacco: permette note ripetute
       env = Math.max(rms, env * 0.9);
       if (m === cand) cnt++; else { cand = m; cnt = 0; }
