@@ -68,7 +68,7 @@ const STR = {
   create:['Crea profilo', 'Create profile', 'Створити профіль'],
   cancel:['Annulla', 'Cancel', 'Скасувати'],
   // Home
-  lv:['Lv {lv}', 'Lv {lv}', 'Рів. {lv}'],
+  lv:['Grado {lv}', 'Rank {lv}', 'Ранг {lv}'],
   hold:[' e tieni {n} battiti', ' and hold for {n} beats', ' і тримай {n} долі'],
   holdNow:['Tieni premuto finché la linea arriva alla nota dopo', 'Keep holding until the line reaches the next note', 'Тримай, доки лінія не дійде до наступної ноти'],
   holdShort:['Troppo presto: tieni premuto finché la linea arriva. Riprova.', 'Too soon: keep holding until the line arrives. Try again.', 'Зарано: тримай, доки лінія не дійде. Спробуй ще раз.'],
@@ -114,7 +114,7 @@ const STR = {
   daysRow:[['giorni di fila', 'giorni di fila'], ['day in a row', 'days in a row'], ['день поспіль', 'дні поспіль', 'днів поспіль']],
   practice:['Pratica di oggi', 'Today’s practice', 'Практика сьогодні'],
   practiceDone:['Pratica di oggi fatta', 'Today’s practice done', 'Практику на сьогодні виконано'],
-  toLevel:['{a}/{b} XP al livello {n}', '{a}/{b} XP to level {n}', '{a}/{b} XP до рівня {n}'],
+  toLevel:['{a}/{b} XP al grado {n}', '{a}/{b} XP to rank {n}', '{a}/{b} XP до рангу {n}'],
   drill:['Allenamento lampo', 'Quick drill', 'Бліц-тренування'],
   drillLocked:['Si sblocca dopo le prime lezioni del Livello 0.', 'Unlocks after the first lessons of Level 0.', 'Відкриється після перших уроків рівня 0.'],
   drillTxt:['20 note a caso tra quelle che conosci. Fai combo per punti doppi e tripli.', '20 random notes from the ones you know. Build combos for double and triple points.', '20 випадкових нот із тих, що ти знаєш. Роби комбо — отримаєш подвійні й потрійні бали.'],
@@ -178,7 +178,7 @@ const STR = {
   drillTip:['Leggi la nota e suonala. Più combo fai, più punti prendi.', 'Read the note and play it. The longer your combo, the more points you get.', 'Прочитай ноту й зіграй її. Що довше комбо, то більше балів.'],
   easy:['Facile', 'Easy', 'Легко'], normal:['Normale', 'Normal', 'Звичайно'],
   goalP:['Obiettivo · ', 'Goal · ', 'Мета · '],
-  levelSub:['Livello {n} · {x}', 'Level {n} · {x}', 'Рівень {n} · {x}'],
+  levelSub:['Livello {n}/{t} · {x}', 'Level {n}/{t} · {x}', 'Рівень {n}/{t} · {x}'],
   timedTip:['Suona quando la nota tocca la linea colorata. Prima 4 battiti di attacco.', 'Play when the note touches the coloured line. First, 4 beats to count you in.', 'Грай, коли нота торкається кольорової лінії. Спершу 4 долі на відлік.'],
   // lezione
   combo:['Combo {n}', 'Combo {n}', 'Комбо {n}'], comboX:[' · punti ×{m}', ' · points ×{m}', ' · бали ×{m}'],
@@ -212,7 +212,7 @@ const STR = {
   bestCombo:['combo migliore', 'best combo', 'найкраще комбо'],
   errs:[['errore', 'errori'], ['mistake', 'mistakes'], ['помилка', 'помилки', 'помилок']],
   fixed:[['punto riparato', 'punti riparati'], ['spot fixed', 'spots fixed'], ['місце виправлено', 'місця виправлено', 'місць виправлено']],
-  lvUp:['Livello {n} raggiunto · {x}', 'Level {n} reached · {x}', 'Досягнуто рівня {n} · {x}'],
+  lvUp:['Grado {n} raggiunto · {x}', 'Rank {n} reached · {x}', 'Досягнуто рангу {n} · {x}'],
   masteredDone:['Padroneggiata: suonata a tempo al 100%', 'Mastered: played in time at 100%', 'Опановано: зіграно в темпі на 100%'],
   sessComplete:[['Sessione di oggi completata · {n} giorno di fila', 'Sessione di oggi completata · {n} giorni di fila'], ['Today’s session complete · {n} day in a row', 'Today’s session complete · {n} days in a row'],
     ['Сьогоднішнє заняття завершено · {n} день поспіль', 'Сьогоднішнє заняття завершено · {n} дні поспіль', 'Сьогоднішнє заняття завершено · {n} днів поспіль']],
@@ -361,3 +361,8 @@ STR.lnMid = ['a metà', 'in the middle', 'посередині'];
 STR.lnChord = ['accordo', 'chord', 'акорд'];
 STR.newNoteH = ['Nota nuova: {x}', 'New note: {x}', 'Нова нота: {x}'];
 STR.newNoteO = ['È nell’ottava del Do {o}, contando i Do da sinistra. Suonala due volte.', 'It’s in the octave of the {o} Do, counting Dos from the left. Play it twice.', 'Вона в октаві {o} Do, якщо рахувати Do зліва. Зіграй її двічі.'];
+STR.newFlat = ['Il {x} è il tasto nero subito a sinistra del {y}.', '{x} is the black key just left of {y}.', '{x} — чорна клавіша одразу ліворуч від {y}.'];
+STR.optional = ['facoltativa', 'optional', 'необов’язково'];
+STR.lesOf = ['lezione {a} di {b}', 'lesson {a} of {b}', 'урок {a} з {b}'];
+STR.goalTimed = ['Bravo! Ora suonalo A tempo 70%: serve per sbloccare il livello dopo. Premi Avanti.', 'Well done! Now play it In time 70%: it unlocks the next level. Press Next.', 'Чудово! Тепер зіграй у темпі 70%: це відкриє наступний рівень. Натисни «Далі».'];
+STR.goalTimedTip = ['Brano del livello: ora A tempo 70%. Basta il 70% di note a tempo.', 'Level piece: now In time 70%. 70% of notes on time is enough.', 'Твір рівня: тепер у темпі 70%. Досить 70% нот вчасно.'];

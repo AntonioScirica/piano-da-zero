@@ -144,6 +144,7 @@
   .parts .stars svg { width:14px; height:14px; }
   .msg { font-size:15px; font-weight:600; }
   .lessons .goal { font-weight:800; }
+  .lessons small.opt { color:var(--mute); font-weight:600; font-size:.75em; margin-left:6px; }
   .lessons .extra { font-weight:800; } .lessons .extra span { display:inline-flex; align-items:center; gap:8px; } .lessons .extra small { color:var(--mute); font-weight:600; }
   .lessons .goal span:first-child { display:inline-flex; align-items:center; gap:8px; }
   .who { position:fixed; inset:0; background:var(--paper); z-index:20; display:grid; place-items:center; padding:24px; overflow:auto; }
@@ -431,15 +432,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796833379';
+const APP_V = '1796834238';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796833379"></script>
-<script src="curriculum.en.js?v=1796833379"></script>
-<script src="curriculum.uk.js?v=1796833379"></script>
-<script src="curriculum.js?v=1796833379"></script>
+<script src="i18n.js?v=1796834238"></script>
+<script src="curriculum.en.js?v=1796834238"></script>
+<script src="curriculum.uk.js?v=1796834238"></script>
+<script src="curriculum.js?v=1796834238"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -476,7 +477,7 @@ const stars = (n, cls = '') => [0,1,2].map(i => `<svg viewBox="0 0 24 24" class=
 const SONGS_LEVEL = { title:t('songsT'), d:t('songsD'), c:'#111', ci:'#f3f3ef' };
 const DRILL_LEVEL = { title:t('drillT'), c:'#111', ci:'#f3f3ef' };
 const LV = LEVELS.map(trLevel);   // livelli con titolo e descrizione tradotti, solo per mostrarli
-const AUTO_F = { R:{60:1,62:2,64:3,65:4,67:5}, L:{48:5,50:4,52:3,53:2,55:1}, G:{67:1,69:2,71:3,72:4,74:5}, LG:{43:5,45:4,47:3,48:2,50:1}, F:{65:1,67:2,69:3,70:4,72:5} };
+const AUTO_F = { R:{60:1,62:2,64:3,65:4,67:5}, L:{48:5,50:4,52:3,53:2,55:1}, G:{67:1,69:2,71:3,72:4,74:5}, LG:{43:5,45:4,47:3,48:2,50:1}, F:{65:1,67:2,69:3,70:4,72:5}, RA:{60:1,62:1,64:2,65:3,67:4,69:5} };
 const FLATN = L10N.flats;
 const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -491,6 +492,7 @@ function token(t) {
   return flats.length ? { need, dur, flats } : { need, dur };
 }
 const words = s => (s || '').trim().split(/\s+/).filter(Boolean);
+const QD = d => [0.5, 1, 1.5, 2, 3, 4].reduce((a, b) => Math.abs(b - d) < Math.abs(a - d) ? b : a);   // durate delle canzoni importate: solo valori già imparati
 function compile(x) {
   const steps = [], add = (str, f, extra) => { const fs = words(f); words(str).forEach((t, i) => {
     const s = { ...token(t), ...extra };
@@ -500,7 +502,7 @@ function compile(x) {
   else if (x.song) {
     const all = songSteps(x.song, songDiff), a = x.part < 0 ? 0 : x.part * PART, b = x.part < 0 ? all.length : a + PART;
     all.slice(a, b).forEach((g, i) => { const end = all[a + i + 1]?.tick ?? g.tick + x.song.div;
-      steps.push({ need:g.need, tick:g.tick, end, dur:(end - g.tick) / x.song.div, beat:(g.tick - all[a].tick) / x.song.div }); });
+      steps.push({ need:g.need, tick:g.tick, end, dur:QD((end - g.tick) / x.song.div), beat:(g.tick - all[a].tick) / x.song.div }); });
   }
   else if (x.steps) x.steps.forEach(g => steps.push({ need:g }));
   else add(x.n, x.f, {});
@@ -581,11 +583,11 @@ function todayPlan() {
     const items = beginner ? [] : [{ ref:'warmup', kind:'warm', min:2 }];   // il riscaldamento solo quando conosci note e dita
     list.filter(x => !x.imported && P.srs[x.id]?.due <= today()).sort((a, b) => P.srs[a.id].due.localeCompare(P.srs[b.id].due))
       .slice(0, 2).forEach(x => items.push({ ref:x.id, kind:'rev', min:3 }));
-    const ni = list.findIndex((x, i) => !x.imported && unlocked(list, i) && !(P.prog[x.id] > 0));
-    const news = ni < 0 ? [] : list.slice(ni, ni + (beginner ? 3 : items.length > 1 ? 1 : 2)).filter(x => !x.imported);   // all'inizio tre lezioni del Livello 0, poi una o due
+    const ni = nextLesson(list);
+    const news = ni < 0 ? [] : list.slice(ni, ni + (beginner ? 3 : items.length > 1 ? 1 : 2)).filter((x, k) => !x.imported && (k === 0 || unlocked(list, ni + k)));   // all'inizio tre lezioni del Livello 0, poi una o due
     news.forEach(nx => items.push({ ref:nx.id, kind:nx.goal ? 'goal' : 'new', min:6 }));
     if (!beginner && drillPool().length >= 3) items.push({ ref:'drill', kind:'drill', min:2 });
-    const sp = beginner ? null : list.filter(x => x.song && x.part >= 0 && freshIn(compile(x)).length <= 2).sort((a, b) => (P.prog[a.id] || 0) - (P.prog[b.id] || 0))[0];
+    const sp = beginner || !songsOpen() ? null : list.filter(x => x.song && x.part >= 0 && freshIn(compile(x)).length <= 2).sort((a, b) => (P.prog[a.id] || 0) - (P.prog[b.id] || 0))[0];
     if (sp) items.push({ ref:sp.id, kind:'prize', min:4 });
     P.session = { date:today(), v:2, items, done:P.session?.date === today() ? P.session.done : [] }; saveP();
   }
@@ -627,7 +629,19 @@ function allLessons() {
   });
   return out;
 }
-const unlocked = (list, i) => list[i].imported || i === 0 || P.prog[list[i-1].id] > 0 || (list[i-1].opt && unlocked(list, i - 1));   // le lezioni di lettura aggiunte non bloccano le successive
+const songsOpen = () => !!P?.doneLv?.[8] || LEVELS.slice(9).some(L => L.lessons.some(x => P.prog['l-' + slug(x.t)] > 0));   // canzoni importate: dopo i tasti neri
+const unlocked = (list, i) => {
+  if (list[i].imported) return songsOpen();
+  if (i === 0) return true;
+  const pv = list[i - 1];
+  if (pv.goal && !pv.imported && P.prog[pv.id] > 0 && !P.timed?.[pv.id] && !list.slice(i).some(x => !x.imported && P.prog[x.id] > 0)) return false;   // il brano del livello va suonato anche A tempo
+  return P.prog[pv.id] > 0 || (pv.opt && unlocked(list, i - 1));   // le lezioni facoltative non bloccano le successive
+};
+// la prossima lezione da fare; se un brano obiettivo aspetta di essere suonato A tempo, è lui
+function nextLesson(list) {
+  const ni = list.findIndex((x, i) => !x.imported && unlocked(list, i) && !(P.prog[x.id] > 0));
+  return ni >= 0 ? ni : list.findIndex((x, i) => x.goal && !x.imported && P.prog[x.id] > 0 && !P.timed?.[x.id] && list[i + 1] && !unlocked(list, i + 1));
+}   // le lezioni di lettura aggiunte non bloccano le successive
 const setLevel = L => { document.documentElement.style.setProperty('--lv', L.c); document.documentElement.style.setProperty('--on-lv', L.ci); };
 
 function arcs(size, n, sw, at, inner = 8) {
@@ -725,7 +739,7 @@ function pickWeighted(pool) {   // le note che sbagli di più escono più spesso
 }
 function renderHome() {
   const list = allLessons(), home = $('#home');
-  const ni = Math.max(0, list.findIndex((x, i) => !x.imported && unlocked(list, i) && !(P.prog[x.id] > 0)));
+  const ni = Math.max(0, nextLesson(list));
   const nx = list[ni] || list[0];
   setLevel(nx.L);
   const se = todayPlan(), left = sessionLeft(), mins = Math.floor(minToday(P));
@@ -769,7 +783,7 @@ function renderHome() {
     own.forEach(([x, i]) => {
       const ok = unlocked(list, i), st = P.prog[x.id] || 0, li2 = document.createElement('li'), b = document.createElement('button');
       b.disabled = !ok; if (x.goal) b.className = 'goal';
-      b.innerHTML = `<span>${x.goal ? icon('trophy') : ''}${esc(x.t)}</span>${ok ? `<span class="stars" aria-label="${t('stars', { n:st })}">${stars(st)}${P.master?.[x.id] ? `<span class="mast" title="${t('mastered')}">${icon('check')}</span>` : ''}</span>` : icon('lock') + `<span class="sr">${t('locked')}</span>`}`;
+      b.innerHTML = `<span>${x.goal ? icon('trophy') : ''}${esc(x.t)}${x.opt ? ` <small class="opt">${t('optional')}</small>` : ''}</span>${ok ? `<span class="stars" aria-label="${t('stars', { n:st })}">${stars(st)}${P.master?.[x.id] ? `<span class="mast" title="${t('mastered')}">${icon('check')}</span>` : ''}</span>` : icon('lock') + `<span class="sr">${t('locked')}</span>`}`;
       b.onclick = () => start(i);
       li2.append(b); sec.querySelector('.lessons').append(li2);
     });
@@ -947,12 +961,17 @@ function songSteps(so, diff) {
 let cur = null, idx = -1, step = 0, hit = new Set(), errors = 0, wrongKeys = new Set(), burst = -1, combo = 0, bestCombo = 0, lessonXp = 0;
 let errSteps = new Set(), stepErr = 0, pending = null, idleT = 0, doneAt = 0;
 const multOf = c => c >= 20 ? 3 : c >= 8 ? 2 : 1;
+function lessonPos(x) {
+  const ls = LEVELS[x.level]?.lessons.filter(y => !y.opt) || [], k = ls.findIndex(y => 'l-' + slug(y.t) === x.id);
+  return k < 0 ? t('optional') : t('lesOf', { a:k + 1, b:ls.length });
+}
 function start(i) {
   const prevIdx = idx; idx = i;
   if (i === 'drill') { const pool = drillPool(); if (pool.length < 3) return goHome(); cur = { t:t('drill'), id:'drill', level:'', L:DRILL_LEVEL, read:true, tip:t('drillTip'), steps:Array.from({ length:20 }, () => [pickWeighted(pool)]) }; }
   else if (typeof i === 'object') { cur = i; idx = prevIdx; }
   else cur = allLessons()[i];
   cur.st = cur.st0 ? cur.st0.map(x => ({ ...x })) : compile(cur);
+  if (cur.goal && !cur.imported && P.prog[cur.id] > 0 && !P.timed?.[cur.id] && canTime() && mode === 'wait') { mode = 't70'; setTimeout(() => setTip(t('goalTimedTip'), true), 50); }   // il brano del livello va suonato anche A tempo
   if (!cur.cards && !cur.repair && cur.id !== 'drill' && (mode === 'wait' || !canTime())) introNew();   // le lezioni con schede spiegano già le loro note
   if (!cur.repair) { pending = null; history.replaceState(null, '', i === 'drill' ? '#allenamento' : `#lezione-${i}`); }
   stopTimed(); cancelHold(true); endTour(true); stopAnim(); animKey = null; lastTx = null; lastHead = null; viewOff = null; lastAct = 0; step = 0; hit = new Set(); wrongKeys.clear(); errors = 0; burst = -1; combo = 0; bestCombo = 0; lessonXp = 0; errSteps.clear(); stepErr = 0;
@@ -961,7 +980,7 @@ function start(i) {
   $('#home-view').hidden = true; $('#player').hidden = false; $('#done').hidden = true;
   $('#band-arcs').innerHTML = arcs(460, 4, 3, 'right:-170px;top:-270px');
   $('#title').textContent = cur.t;
-  $('#sub').textContent = cur.repair ? cur.sub : cur.practice ? t('drillT') : cur.imported ? `${cur.sub} · ${songDiff === 'facile' ? t('easy') : t('normal')}` : cur.id === 'drill' ? t('drillT') : `${cur.goal ? t('goalP') : ''}${t('levelSub', { n:cur.level, x:cur.L.title })}`;
+  $('#sub').textContent = cur.repair ? cur.sub : cur.practice ? t('drillT') : cur.imported ? `${cur.sub} · ${songDiff === 'facile' ? t('easy') : t('normal')}` : cur.id === 'drill' ? t('drillT') : `${cur.goal ? t('goalP') : ''}${t('levelSub', { n:cur.level, t:LEVELS.length - 1, x:cur.L.title })} · ${lessonPos(cur)}`;
   setTip(cur.cards ? '' : cur.tip || '');
   const tm = canTime(); $('#mode').hidden = !tm; $('#calib').hidden = !tm || mode === 'wait'; $('#mode').value = mode;
   if (!tm || mode === 'wait') while (cur.st[step]?.rest) step++;
@@ -970,11 +989,12 @@ function start(i) {
   if (tm && mode !== 'wait') { setTip(t('timedTip'), true); beginTimed(); }
 }
 // Metodo: nessuna nota mai vista. Le note mai suonate si presentano prima dell'esercizio (dove sta, sul pentagramma) e si suonano due volte
-const known = m => P.err?.[m]?.[0] > 0;
+const known = m => P.err?.[m]?.[0] >= 3;   // conosciuta dopo 3 volte giuste, non al primo colpo
 const freshIn = st => [...new Set(st.flatMap(s => s.need || []))].filter(m => !known(m)).sort((a, b) => a - b);
 function introNew() {
   const intro = freshIn(cur.st).flatMap(m => {
-    const ic = { h:t('newNoteH', { x:NAMES[m % 12] }), p:`${WHERE[m % 12]} ${t('newNoteO', { o:L10N.ord(Math.floor((m - 36) / 12) + 1) })}`, staff:true };
+    const fl = cur.st.some(s => s.flats?.includes(m)), x = fl ? FLATN[m % 12] : NAMES[m % 12];
+    const ic = { h:t('newNoteH', { x }), p:`${fl ? t('newFlat', { x, y:NAMES[(m + 1) % 12] }) : WHERE[m % 12]} ${t('newNoteO', { o:L10N.ord(Math.floor((m - 36) / 12) + 1) })}`, staff:true };
     return [{ need:[m], dur:1, ic }, { need:[m], dur:1, ic }];
   });
   if (!intro.length) return;
@@ -986,7 +1006,8 @@ function buildKeys() {
   const span = innerWidth < 760 ? 17 : 24;   // solo le ottave che servono: tasti larghi, leggibili da lontano
   let lo = used.length ? Math.min(...used) : 48, hi = used.length ? Math.max(...used) : 72;
   lo -= lo % 12; hi += (12 - hi % 12) % 12;
-  if (hi - lo < span) { lo = Math.max(36, lo - 12); if (hi - lo < span) hi = lo + span; }   // prima un'ottava sotto: il Do della lezione non sta tutto a sinistra
+  if (lo > 36 && (hi - lo < span || (Math.min(...used, 999) - lo < 7 && hi - lo <= 24))) lo -= 12;   // un'ottava sotto: la nota più bassa della lezione non sta sul bordo sinistro
+  if (hi - lo < span) hi = lo + span;
   const kbd = $('#kbd'), whites = [];
   for (let m = lo; m <= hi; m++) if (!SHARP[m % 12]) whites.push(m);
   const w = 100 / whites.length;
@@ -1261,6 +1282,15 @@ let lastTx = null, lastHead = null, viewOff = null, moveDur = 0;   // posizione 
 // la linea avanza fino a metà schermo, poi scorre anche lo spartito
 const viewFor = b => { const abs = PLAY_X + b * PXB, off = Math.max(0, abs - FOLLOW_X); return { off, tx:-off, headX:abs - off }; };
 const beatNow = () => timed ? (performance.now() - timed.t0) / (timed.spb * 1000) : 0;
+// pentagramma: da Sol3 a Si3 la mano destra resta in chiave di violino (coi tagli); la sinistra e i bassi vanno in chiave di basso
+const isTr = (s, m) => {
+  if (m >= 60) return true; if (m < 55) return false;
+  const n = s.need || [m];
+  if (n.length === 1) return !cur.hand && !String(cur.pos || '').startsWith('L');
+  if (n.every(x => x < 60)) return false;
+  return !(m === Math.min(...n) && Math.max(...n) - m >= 12);   // il basso di un accordo a due mani
+};
+const KEYSIG = { G:[[77, '♯', 1], [53, '♯', 0]], D:[[77, '♯', 1], [73, '♯', 1], [53, '♯', 0], [48, '♯', 0]], F:[[71, '♭', 1], [47, '♭', 0]], Bb:[[71, '♭', 1], [76, '♭', 1], [47, '♭', 0], [51, '♭', 0]] };
 function drawStaff(names) {
   const W = 1000;
   $('#staff').setAttribute('viewBox', `0 0 ${W} 300`);
@@ -1268,6 +1298,7 @@ function drawStaff(names) {
   for (let i = 0; i < 5; i++) for (const y0 of [64, 190]) h += `<line x1="20" x2="${W - 10}" y1="${y0 + i * SP}" y2="${y0 + i * SP}" class="sl"/>`;
   h += `<line x1="20" x2="20" y1="64" y2="246" class="sl" style="stroke-width:2.5"/>`;
   h += `<text x="30" y="113" class="clef">𝄞</text><text x="32" y="234" class="clefb">𝄢</text>`;
+  (KEYSIG[cur.key] || []).forEach(([m, a, tr], i) => h += `<text x="${70 + i * 12}" y="${(tr ? 120 - (dia(m) - 30) * 7 : 190 - (dia(m) - 26) * 7) + 10}" class="acc">${a}</text>`);   // armatura: i ♯/♭ della tonalità
   const RX = 8.6, RY = 6.3, bars = canTime(), bpb = 4, b0 = cur.st[step]?.beat ?? 0;
   // A tempo: linea ferma e spartito che scorre col tempo. Impara: spartito fermo, la linea avanza nota per nota e gira pagina vicino al bordo
   let tx, headX;
@@ -1288,7 +1319,7 @@ function drawStaff(names) {
     const dot = [0.75, 1.5, 3].includes(s.dur), base = dot ? s.dur / 1.5 : s.dur;
     const open = base >= 2, stem = base < 4, flags = base <= .25 ? 2 : base <= .5 ? 1 : 0;
     for (const tr of [true, false]) {
-      const g = s.need.filter(m => (m >= 60) === tr); if (!g.length) continue;
+      const g = s.need.filter(m => isTr(s, m) === tr); if (!g.length) continue;
       const dOf = m => s.flats?.includes(m) ? dia(m + 1) : dia(m), yOf = m => tr ? 120 - (dOf(m) - 30) * 7 : 190 - (dOf(m) - 26) * 7;   // il bemolle si scrive sulla nota sopra
       const ys = g.map(yOf), lo = Math.max(...ys), hiY = Math.min(...ys);
       const up = ys.reduce((a, b) => a + b, 0) / ys.length > (tr ? 92 : 218);   // sotto la linea centrale: gambo in su
@@ -1309,7 +1340,7 @@ function drawStaff(names) {
       // diteggiatura: sopra il violino, sotto il basso, come sugli spartiti
       if (rel === 0 && s.finger) {
         const fy = tr ? Math.min(hiY, y2) - 14 : Math.max(lo, y2) + 26;
-        const fs = String(s.finger).split('-').filter((_, i) => (s.need[i] >= 60) === tr).join(' ');
+        const fs = String(s.finger).split('-').filter((_, i) => isTr(s, s.need[i]) === tr).join(' ');
         if (fs) h += `<text x="${x}" y="${fy}" class="fnum">${esc(fs)}</text>`;
       }
     }
@@ -1405,6 +1436,7 @@ function handle(m, src) {
     let t = s.need.includes(m) ? m : s.need.find(n => octaveOk(n) && !hit.has(n));
     if (t !== undefined) {
       ring(t); hit.add(t);
+      if (src === 'mic' && s.need.length > 1) s.need.forEach(n => hit.add(n));   // il microfono sente una nota alla volta: una nota dell'accordo basta
       if (s.need.every(n => hit.has(n))) return !timed && s.dur >= 2 ? startHold(s, t, src) : advance(t);   // nota vuota: va tenuta
       return render();
     }
@@ -1480,11 +1512,14 @@ function showDone(r) {
   const st = r.acc != null ? (r.acc >= 0.9 ? 3 : r.acc >= 0.7 ? 2 : 1) : r.errors <= 1 ? 3 : r.errors <= Math.max(3, r.n * 0.15) ? 2 : 1;
   const mastered = r.tmode === 't100' && r.acc >= 0.9 && !(P.master ||= {})[cur.id];
   if (mastered) P.master[cur.id] = true;
+  if (r.tmode && r.acc >= 0.7) (P.timed ||= {})[cur.id] = true;
+  if (r.tmode) mode = store.get('mode', 'wait');   // finito il giro A tempo obbligato, si torna alla modalità scelta
+  const goalT = cur.goal && !cur.imported && !r.tmode && !P.timed?.[cur.id] && canTime();
   const practice = cur.id === 'drill' || cur.practice;
   const first = !practice && !(P.prog[cur.id] > 0);
   const total = r.lessonXp + st * 5 + (first ? 20 : 0) + r.repairXp, before = lvOf(P.xp);
   if (!practice) { P.prog[cur.id] = Math.max(P.prog[cur.id] || 0, st); if (!cur.imported) schedule(cur.id, st); }
-  const lvDone = !practice && !cur.imported && cur.level !== '' && LEVELS[cur.level]?.lessons.every(x => P.prog['l-' + slug(x.t)] > 0) && !(P.doneLv ||= {})[cur.level];
+  const lvDone = !practice && !cur.imported && cur.level !== '' && LEVELS[cur.level]?.lessons.every(x => x.opt || P.prog['l-' + slug(x.t)] > 0) && !(P.doneLv ||= {})[cur.level];
   if (lvDone) P.doneLv[cur.level] = true;
   if (cur.extraOf !== undefined) (P.extra ||= {})[cur.extraOf] = (P.extra[cur.extraOf] || 0) + 1;
   const se = todayPlan(), inSession = se.items.some(it => it.ref === cur.id) && !se.done.includes(cur.id);
@@ -1495,7 +1530,7 @@ function showDone(r) {
   P.best = Math.max(P.best || 0, r.bestCombo);
   addXp(total);
   const after = lvOf(P.xp), list = allLessons(), hasNext = practice || idx + 1 < list.length;
-  const advice = r.acc != null && r.acc < 0.7 ? t('advSlow') : r.acc != null && r.tmode === 't70' && r.acc >= 0.9 ? t('adv70') : r.errors > 4 ? t('advErr') : ADVICE[(P.xp + r.n) % ADVICE.length];
+  const advice = goalT ? t('goalTimed') : r.acc != null && r.acc < 0.7 ? t('advSlow') : r.acc != null && r.tmode === 't70' && r.acc >= 0.9 ? t('adv70') : r.errors > 4 ? t('advErr') : ADVICE[(P.xp + r.n) % ADVICE.length];
   const d = $('#done');
   d.innerHTML = `${arcs(1400, 4, 1.6, 'left:50%;top:50%;transform:translate(-50%,-50%)', 33)}<div class="inner">
     <h2 id="done-h">${st === 3 ? t('perfect') : t('doneH')}</h2><div class="big" aria-label="${t('stars', { n:st })}">${stars(st)}</div>
@@ -1509,7 +1544,7 @@ function showDone(r) {
   if (lvDone) showLevelDone(cur.level);
   $('#again').onclick = () => start(idx);
   // Avanti: il prossimo passo della sessione; altrimenti la prossima lezione (o un altro esercizio)
-  $('#next').onclick = () => inSession && nextIt ? runItem(nextIt) : start(cur.id === 'drill' ? 'drill' : cur.extraOf !== undefined ? genExtra(cur.extraOf) : cur.practice ? warmup() : hasNext ? idx + 1 : idx);
+  $('#next').onclick = () => goalT ? start(idx) : inSession && nextIt ? runItem(nextIt) : start(cur.id === 'drill' ? 'drill' : cur.extraOf !== undefined ? genExtra(cur.extraOf) : cur.practice ? warmup() : hasNext ? idx + 1 : idx);
   $('#next').focus();
   $('#home-btn').onclick = goHome;
 }
