@@ -386,3 +386,5 @@ const SYMT = {
   pickup:{ g:'', it:['L’anacrusi', 'Le prime note vengono prima della prima stanghetta: sono in levare, il brano parte prima del battito 1.'], en:['The upbeat', 'The first notes come before the first bar line: the piece starts before beat 1.'], uk:['Затакт', 'Перші ноти стоять перед першою тактовою рискою: твір починається до першої долі.'] },
   lead:{ g:'C  G  Am', it:['Le sigle', 'Le lettere sopra il pentagramma sono gli accordi: C = Do, G = Sol, Am = La minore, F = Fa.'], en:['Chord symbols', 'The letters above the staff are chords: C = Do, G = Sol, Am = La minor, F = Fa.'], uk:['Буквені позначення', 'Літери над нотним станом — акорди: C = Do, G = Sol, Am = La мінор, F = Fa.'] },
 };
+STR.chordTip = ['{x} sopra la nota = accordo di {y} ({n}): la base lo suona con te, tu suoni la melodia.', '{x} above the note = {y} chord ({n}): the backing plays it with you, you play the melody.', '{x} над нотою = акорд {y} ({n}): супровід грає його з тобою, ти граєш мелодію.'];
+STR.minor = ['minore', 'minor', 'мінор'];

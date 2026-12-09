@@ -185,7 +185,8 @@
   .import label.check input { width:22px; height:22px; accent-color:var(--ink); }
 
   /* ===== Lezione ===== */
-  #player { height:100dvh; display:grid; grid-template-rows:auto 6px 1fr auto auto; overflow:hidden; }
+  #player { height:100dvh; display:grid; grid-template-rows:auto 6px 1fr auto auto auto; overflow:hidden; }
+  .cue { padding:2px clamp(20px,3vw,40px) 8px; }   /* istruzione e spiegazione sempre visibili, anche col titolo su due righe */
   .band { min-height:min(24vh,210px); background:var(--lv); color:var(--on-lv); padding:clamp(14px,2.4vh,26px) clamp(20px,3vw,40px); display:grid; grid-template-columns:auto 1fr auto; gap:20px; align-items:start; position:relative; overflow:hidden; }
   .band h1 { font-size:clamp(30px,min(11vh,8vw),96px); overflow-wrap:anywhere; font-weight:900; line-height:.9; letter-spacing:-.04em; position:relative; text-wrap:balance; }
   .band .sub { font-weight:600; font-size:17px; margin-top:8px; position:relative; }
@@ -211,8 +212,8 @@
   .card h2 { font-size:clamp(24px,4vh,38px); font-weight:900; line-height:.95; letter-spacing:-.03em; text-wrap:balance; }
   .card p { font-size:clamp(16px,2.3vh,20px); margin-top:10px; max-width:34ch; text-wrap:pretty; }
   .card .cont { margin-top:22px; }
-  .staffwrap { display:flex; flex-direction:column; gap:6px; min-height:0; }
-  #staff { width:100%; height:auto; max-height:40vh; }
+  .staffwrap { display:flex; flex-direction:column; gap:6px; min-height:0; height:100%; }
+  #staff { width:100%; height:100%; min-height:0; max-height:40vh; }   /* lo spartito si rimpicciolisce per stare nello spazio, non esce sotto la tastiera */
   .sl { stroke:var(--ink); stroke-width:1.5; }
   .clef, .clefb, .acc { font-family:'Noto Music',serif; fill:var(--ink); } .clef { font-size:56px; } .clefb { font-size:56px; }
   .stem { stroke:var(--ink); stroke-width:1.9; }
@@ -420,10 +421,9 @@
     <div class="card" id="card"></div>
     <div class="staffwrap" id="staffwrap">
       <svg id="staff" viewBox="0 0 1000 300" role="img" aria-label="Pentagramma" data-ta="staff"></svg>
-      <p class="say" id="say"></p>
-      <p class="tip" id="tip"></p>
     </div>
   </div>
+  <div class="cue"><p class="say" id="say"></p><p class="tip" id="tip"></p></div>
   <div class="quiz" id="quiz" hidden></div>
   <div id="kbd"></div>
 </section>
@@ -435,15 +435,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796837783';
+const APP_V = '1796837931';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796837783"></script>
-<script src="curriculum.en.js?v=1796837783"></script>
-<script src="curriculum.uk.js?v=1796837783"></script>
-<script src="curriculum.js?v=1796837783"></script>
+<script src="i18n.js?v=1796837931"></script>
+<script src="curriculum.en.js?v=1796837931"></script>
+<script src="curriculum.uk.js?v=1796837931"></script>
+<script src="curriculum.js?v=1796837931"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1281,12 +1281,18 @@ function render() {
   $('#staffwrap').hidden = !showStaff;
   if (showStaff) drawStaff(names);
   $('#say').innerHTML = sayText(s, names);
+  if ((cur.lead || card?.lead) && s.acc && s.acc !== '.' && !timed) setTip(t('chordTip', { x:s.acc, y:chordName(s.acc), n:chordNotes(s.acc) }), true);   // sigla sopra la nota: si spiega lì
+  else if (cur.lead && !timed && !stepErr) setTip(cur.tip || '');
   const q = $('#quiz'); q.hidden = !((cur.quiz || card?.quiz) && s.need && !s.ic);   // «Che nota è?»: rispondi col nome (o suonando il tasto)
   if (!q.hidden) {
     q.innerHTML = WK.map(pc => `<button data-pc="${pc}">${NAMES[pc]}</button>`).join('');
     q.querySelectorAll('button').forEach(b => b.onclick = () => { const pc = +b.dataset.pc, tg = s.need.find(n => !hit.has(n)) ?? s.need[0]; noteOn(tg - (tg % 12) + pc, 'screen'); });
   }
 }
+// sigle: C = Do, Am = La minore, G7 = Sol settima…
+const CH_PC = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 };
+const chordName = c => { const pc = (CH_PC[c[0]] + (c[1] === '#') - (c[1] === 'b') + 12) % 12, mi = /m(?!aj)/.test(c.slice(1)); return NAMES[pc] + (mi ? ' ' + t('minor') : ''); };
+const chordNotes = c => { const pc = (CH_PC[c[0]] + (c[1] === '#') - (c[1] === 'b') + 12) % 12, mi = /m(?!aj)/.test(c.slice(1)); return [pc, pc + (mi ? 3 : 4), pc + 7].map(x => NAMES[x % 12]).join('-'); };
 function sayText(s, names) {
   if (s.next) return '';
   if (s.any) { const pcs = new Set(s.any.map(m => m % 12)), pc = s.any[0] % 12; return pcs.size === 1 ? t('sayAny', { x:s.flat ? FLATN[pc] : NAMES[pc] }) : t('sayBlack'); }
@@ -1297,7 +1303,7 @@ function sayText(s, names) {
   const f = s.need.length === 1 && s.finger && !(cur.read && stepErr < 2 && !s.ic) ? t('finger', { n:s.finger, f:FINGER[s.finger] }) : '';   // lettura: il dito svelerebbe la nota
   if (cur.ear) return t('earSay');
   if (s.need.length > 1) return t('together', { x:nm }) + (s.dur >= 1.5 ? t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }) : '') + (micOn ? t('micOne') : '');
-  const hold = s.dur >= 1.5 ? t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }) : '';   // note lunghe: quanto tenere
+  const fig = SYMT[{ 2:'h', 4:'w', 3:'dh', 1.5:'dq' }[s.dur]], hold = s.dur >= 1.5 ? ` — ${(fig[LANG] || fig.it)[0].toLowerCase()}:` + t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }).replace(/^ \S+/, '') : '';   // note lunghe: come si chiamano e quanto tenerle
   return (names ? t('playNote', { x:nm, f }) : t('which', { f })) + hold;
 }
 const ledger = (x, y, w, cls = '') => `<line x1="${x - w}" x2="${x + w}" y1="${y}" y2="${y}" class="sl ${cls}"/>`;
@@ -1357,7 +1363,7 @@ function drawStaff(names) {
     if (s.rest) { h += `<text x="${x}" y="${s.dur >= 2 ? 92 : 102}" class="rest ${past}">${RESTS[s.dur >= 4 ? 0 : s.dur >= 2 ? 1 : s.dur >= 1 ? 2 : s.dur >= .5 ? 3 : 4]}</text>`; return; }
     if (!s.need && s.any && new Set(s.any.map(m => m % 12)).size === 1) { const r = s.any.find(m => m >= 60 && m < 72) ?? s.any[0]; s = { ...s, need:[r], flats:s.flat ? [r] : undefined }; }   // "uno qualsiasi": si mostra quello in mezzo
     if (!s.need) return;
-    if ((cur.lead || cur.cards?.[s.card]?.lead) && s.acc && s.acc !== '.') h += `<text x="${x - 10}" y="26" class="sym ${past}">${esc(s.acc)}</text>`;
+    if ((cur.lead || cur.cards?.[s.card]?.lead) && s.acc && s.acc !== '.') h += `<text x="${x - 10}" y="28" class="sym ${past}">${esc(s.acc)}</text>`;
     const bm = beamUp[idxS];
     for (const tr of [true, false]) {
       const g = s.need.filter(m => isTr(s, m) === tr); if (!g.length) continue;
@@ -1384,7 +1390,7 @@ function drawStaff(names) {
         h += `<path d="M${sx} ${fy} c2 ${8 * dz} 13 ${10 * dz} 9 ${26 * dz}" class="flag ${past}"/>`; }
       // diteggiatura: sopra il violino, sotto il basso, come sugli spartiti
       if (rel === 0 && s.finger) {
-        const fy = tr ? Math.min(hiY, y2) - 14 : Math.max(lo, y2) + 26;
+        const fy = tr ? Math.max(cur.lead ? 50 : 16, Math.min(hiY, y2) - 14) : Math.max(lo, y2) + 26;   // il numero del dito non copre la sigla
         const fs = String(s.finger).split('-').filter((_, i) => isTr(s, s.need[i]) === tr).join(' ');
         if (fs) h += `<text x="${x}" y="${fy}" class="fnum">${esc(fs)}</text>`;
       }
