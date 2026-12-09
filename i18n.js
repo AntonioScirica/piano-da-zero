@@ -297,8 +297,8 @@ const TOURS = {
     uk:['Ліва рука читає нижній нотний стан — басовий ключ.', 'Тут {c} під середнім стоїть у другому проміжку знизу.', 'Звідти йдуть {d}, {e}, {f} і {g}: лівий мізинець на {c}.'] },
   intervals:{
     it:['Per leggere più in fretta, guarda la distanza tra le note.', 'Dal {c} al {d}: il tasto bianco accanto. È una seconda.', 'Dal {c} al {e}: salti un tasto bianco. È una terza: da linea a linea.', 'Poi la quarta e la quinta: salti due e tre tasti bianchi.'],
-    en:['To read faster, look at the distance between notes.', 'From {c} to {d}: the next key. That’s a second.', 'From {c} to {e}: skip one key. That’s a third: line to line.', 'Then the fourth and the fifth: skip two and three keys.'],
-    uk:['Щоб читати швидше, дивись на відстань між нотами.', 'Від {c} до {d}: сусідня клавіша. Це секунда.', 'Від {c} до {e}: пропусти одну клавішу. Це терція: з лінії на лінію.', 'Далі кварта й квінта: пропусти дві й три клавіші.'] },
+    en:['To read faster, look at the distance between notes.', 'From {c} to {d}: the next white key. That’s a second.', 'From {c} to {e}: skip one white key. That’s a third: line to line.', 'Then the fourth and the fifth: skip two and three white keys.'],
+    uk:['Щоб читати швидше, дивись на відстань між нотами.', 'Від {c} до {d}: сусідня біла клавіша. Це секунда.', 'Від {c} до {e}: пропусти одну білу клавішу. Це терція: з лінії на лінію.', 'Далі кварта й квінта: пропусти дві й три білі клавіші.'] },
   sharp:{
     it:['Questo è il {f}.', 'Il diesis lo alza di un tasto: il nero subito a destra.', 'Si chiama {fs}.'],
     en:['This is {f}.', 'A sharp raises it by one key: the black key just to the right.', 'It’s called {fs}.'],
@@ -366,3 +366,4 @@ STR.optional = ['facoltativa', 'optional', 'необов’язково'];
 STR.lesOf = ['lezione {a} di {b}', 'lesson {a} of {b}', 'урок {a} з {b}'];
 STR.goalTimed = ['Bravo! Ora suonalo A tempo 70%: serve per sbloccare il livello dopo. Premi Avanti.', 'Well done! Now play it In time 70%: it unlocks the next level. Press Next.', 'Чудово! Тепер зіграй у темпі 70%: це відкриє наступний рівень. Натисни «Далі».'];
 STR.goalTimedTip = ['Brano del livello: ora A tempo 70%. Basta il 70% di note a tempo.', 'Level piece: now In time 70%. 70% of notes on time is enough.', 'Твір рівня: тепер у темпі 70%. Досить 70% нот вчасно.'];
+STR.earSay = ['Ascolta e trova la nota', 'Listen and find the note', 'Послухай і знайди ноту'];

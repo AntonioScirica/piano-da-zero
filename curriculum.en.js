@@ -37,6 +37,7 @@ CURR_TR.en = {
     'l-bianchi-e-neri':{ t:'White and black', cards:[
       { h:'This is the keyboard', p:'White keys and black keys. The black ones come in groups: two, then three, then two and three again. The same pattern repeats across the whole keyboard.' },
       { h:'Play three black keys', p:'Any one, then another, then another. This is where sound begins: the keyboard or the microphone hears what you play.' },
+      { h:'Improvise on the black keys', p:'Play any black keys you like, in any order, slow or fast: they always sound good together (it’s the pentatonic scale). After eight notes you move on.' },
       { h:'Left is low, right is high', p:'Keys on the left make low, deep sounds; keys on the right make high, bright ones. Try one key at the very start of the keyboard and one at the very end.' } ]},
     'l-trova-il-do':{ t:'Find Do', cards:[
       { h:'Do', p:'Do is the white key just left of the two black keys. There’s one for every group of two.' },
@@ -47,12 +48,15 @@ CURR_TR.en = {
       { h:'Fa', p:'Fa is the white key left of the three black keys. First any one, then the one in the middle, near your hand.' } ]},
     'l-il-do-centrale':{ t:'Middle Do', cards:[
       { h:'Middle Do', p:'It’s the Do in the middle of the keyboard, usually right below the brand name. Here it has a dot under it. All the first lessons start from it.' } ]},
+    'l-seduto-al-pianoforte':{ t:'Sitting at the piano', cards:[
+      { h:'The chair and your arms', p:'Sit in the middle, facing middle Do, on the front edge of the chair. Raise or lower it until your forearm is parallel to the keys and your elbow is level with the keyboard. Feet flat on the floor, shoulders down.' },
+      { h:'The hand', p:'Rest your hand on your knee: that’s the right shape, fingers soft and slightly curved. Play with your fingertips; the thumb plays on its side. The weight comes from the arm: fingers don’t push and the wrist stays loose.' } ]},
     'l-le-dita-hanno-un-numero':{ t:'Fingers have numbers', cards:[
       { h:'Every finger has a number', p:'Thumb 1, index 2, middle 3, ring 4, little finger 5. Same for both hands. The number shows up on the key to play.' },
-      { h:'One finger per key', p:'Right thumb on middle Do, then one finger per key up to Sol. Keep your fingers curved, as if you were holding a ball.' } ]},
+      { h:'One finger per key', p:'Right thumb on middle Do, then one finger per key up to Sol. Fingers soft and slightly curved, like your hand resting on your knee.' } ]},
     'l-il-pentagramma':{ t:'The staff', cards:[
-      { h:'Notes are written on 5 lines', p:'The higher a note sits, the higher it sounds. The symbol on the left is the treble clef: it’s for the right hand.' },
-      { h:'Read and play', p:'Middle Do sits on a short line below the 5 lines. Each note after it climbs one step: space, line, space…' },
+      { h:'Notes are written on 5 lines', p:'The higher a note sits, the higher it sounds. The symbol on the left is the treble clef: it fixes Sol on the 2nd line. At the piano it’s usually read by the right hand.' },
+      { h:'Read and play', p:'Middle Do sits on a ledger line, a short line below the 5 lines. Each note after it climbs one step: space, line, space…' },
       { h:'Now without names', p:'Read from the staff only. If you get stuck, count the steps up from Do.' } ]},
     'l-do-e-re':{ t:'Do and Re', tip:'Thumb on Do, index finger on Re.' },
     'l-do-re-mi':{ t:'Do Re Mi', tip:'Fingers 1, 2, 3.' },
@@ -65,7 +69,7 @@ CURR_TR.en = {
       { h:'A half note lasts 2', p:'Hollow head with a stem: hold the key down for 2 beats. Count “one-two” while you hold it.' } ]},
     'l-la-semibreve':{ t:'The whole note', tip:'Hollow head, no stem: 4 beats. Try In time mode too.' },
     'l-la-pausa':{ t:'The rest', cards:[
-      { h:'Silence counts too', p:'A rest is a beat with no sound: lift your finger but keep counting. In Learn mode it’s skipped; in time you have to wait it out.' } ]},
+      { h:'Silence counts too', p:'Every note value has its rest: one beat of silence is a quarter rest, two beats a half rest. Lift your finger but keep counting. In Learn it’s skipped; In time you must wait it out.' } ]},
     'l-ritmo-misto':{ t:'Mixed rhythm', tip:'Use In time 70% and count the beats in your head.' },
     'l-il-punto-e-la-croma':{ t:'The dot and the eighth note', cards:[
       { h:'Two notes in one beat', p:'An eighth note has a flag: it lasts half a beat, so two eighths fit in one beat. Think “1 and 2 and”: the second eighth falls on the “and”.' },
@@ -73,6 +77,11 @@ CURR_TR.en = {
     'l-prime-crome':{ t:'First eighth notes', tip:'Use In time 70%: eighth notes go two by two in each beat.' },
     'l-prima-marcia':{ t:'First March', tip:'An original piece with backing, only Do Re Mi: half, quarter and whole notes.' },
     'l-fa-e-sol':{ t:'Fa and Sol', tip:'Ring finger on Fa, little finger on Sol.' },
+    'l-legato-e-staccato':{ t:'Legato and staccato', cards:[
+      { h:'Legato', p:'Legato: the notes connect, you lift a finger only as the next one plays. It’s the normal way to play. An arc over the notes (a slur) tells you to play them legato.' },
+      { h:'Staccato', p:'Staccato: short notes, the finger bounces off at once, as if from a hot pan. It’s written as a dot above or below the note.' },
+      { h:'Piano and forte', p:'p (piano) means play softly, f (forte) loudly. On a touch-sensitive keyboard, the faster you press the key, the louder it sounds. If yours isn’t, the volume stays the same: practise the gesture anyway, you’ll need it on a piano.' } ]},
+    'l-ascolta-e-trova':{ t:'Listen and find', tip:'You can’t see the note: the app plays it and you find it by ear, starting from Do. After 2 mistakes it shows you the key.' },
     'l-su-e-giu':{ t:'Up and down', tip:'Without looking at your hands.' },
     'l-inno-alla-gioia':{ t:'Ode to Joy', tip:'Beethoven, all in Do position.' },
     'l-una-pecorella':{ t:'Mary Had a Little Lamb', tip:'The classic nursery rhyme.' },
@@ -84,65 +93,78 @@ CURR_TR.en = {
     'l-cinque-dita-a-sinistra':{ t:'Five fingers, left hand', tip:'Fingers 5-4-3-2-1.' },
     'l-inno-alla-gioia-a-sinistra':{ t:'Ode to Joy, left hand', tip:'The same melody, with your left hand.' },
     'l-seconde-e-terze':{ t:'Seconds and thirds', cards:[
-      { h:'Reading by distance', p:'You don’t need to name every note: look at the distance. Line to the next space is a second, the key next door. Line to line is a third: you skip a key.' },
+      { h:'Reading by distance', p:'You don’t need to name every note: look at the distance. Line to the next space is a second, the next white key. Line to line is a third: you skip a white key.' },
       { h:'Seconds', p:'Notes stepping up or down by one: one finger after another.' },
       { h:'Thirds', p:'Line to line or space to space: skip a finger.' } ]},
     'l-quarte-e-quinte':{ t:'Fourths and fifths', cards:[
-      { h:'Bigger leaps', p:'A fourth skips two keys, a fifth skips three: from thumb to little finger, in Do position.' } ]},
+      { h:'Bigger leaps', p:'A fourth skips two white keys, a fifth three: from thumb to little finger, in Do position.' } ]},
     'l-leggi-a-prima-vista':{ t:'Sight-reading', tip:'No names: just look at the leaps from one note to the next.' },
+    'l-il-pollice-passa-sotto':{ t:'Thumb under', cards:[
+      { h:'Beyond 5 fingers', p:'To go beyond 5 fingers, the thumb passes under the hand: after Mi (3) the thumb slides under and takes Fa. Going down, 3 crosses over the thumb. The wrist stays still and loose.' } ]},
     'l-intervalli-con-la-sinistra':{ t:'Intervals, left hand', tip:'Same reading, in bass clef.' },
     'l-spostare-la-mano':{ t:'Moving the hand', cards:[
       { h:'When the melody leaves the 5 fingers', p:'Your fingers cover 5 keys. If the melody goes further, the hand stretches or moves: the number above the note tells you which finger to use. Here the little finger reaches La.' } ]},
     'l-brilla-brilla-stellina':{ t:'Twinkle, Twinkle, Little Star', tip:'The leap from Do to Sol: open your hand.' },
-    'l-fra-martino':{ t:'Frère Jacques', tip:'La is outside the 5 fingers: stretch your little finger.' },
+    'l-fra-martino':{ t:'Frère Jacques', tip:'La is outside the 5 fingers: stretch your little finger. At the end the thumb drops to the Sol below Do.' },
     'l-jingle-bells':{ t:'Jingle Bells', tip:'The whole chorus.' },
-    'l-tanti-auguri':{ t:'Happy Birthday', tip:'Octave leaps: move your whole hand.' },
+    'l-il-tempo-in-3-4':{ t:'3/4 time', cards:[
+      { h:'Counting to 3', p:'Not all music counts to 4: the waltz counts 1, 2, 3. The two numbers at the start (3/4) tell how many beats each bar has. A dotted half note lasts 3 beats: a whole bar.' },
+      { h:'The upbeat', p:'Some pieces start before the first full bar: those notes are the upbeat, or anacrusis. “Happy Birthday” starts like this: “Hap-py” comes before the bar line, “birth-” falls on the first beat.' } ]},
+    'l-primo-valzer':{ t:'First Waltz', tip:'In 3/4: one strong beat and two light ones. Try In time.' },
+    'l-tanti-auguri':{ t:'Happy Birthday', tip:'In 3/4 with an upbeat: “Hap-py” comes before the bar. Octave leaps: move your whole hand.' },
     'l-citta-di-notte':{ t:'City at Night', tip:'An original pop piece with backing: the hand goes from Do to high Do.' },
     'l-la-posizione-di-sol':{ t:'Sol position', cards:[
       { h:'Move your hand', p:'Right thumb on the Sol above middle Do: your fingers cover Sol, La, Si, Do, Re.' } ]},
     'l-al-chiaro-di-luna':{ t:'Au Clair de la Lune', tip:'A French folk song, in Sol position.' },
+    'l-inno-alla-gioia-in-sol':{ t:'Ode to Joy in Sol', tip:'Same melody, same fingers, hand moved to Sol: that’s transposition.' },
     'l-sol-con-la-sinistra':{ t:'Sol, left hand', tip:'Left little finger on low Sol.' },
     'l-passeggiata-in-sol':{ t:'A Walk in Sol', tip:'An original piece with backing, all in Sol position.' },
     'l-il-diesis':{ t:'The sharp', cards:[
-      { h:'♯ means: one key up', p:'A sharp raises the note to the key just to its right, usually a black one. Fa♯ is the black key right of Fa.' },
+      { h:'♯ means: one semitone up', p:'A sharp raises the note by a semitone, to the key just to its right, usually a black one. Fa♯ is the black key right of Fa.' },
       { h:'Play three Fa♯s', p:'The first black key in the group of three. First any one, then the one in the middle.' } ]},
     'l-la-tonalita-di-sol':{ t:'The key of Sol', cards:[
-      { h:'The piece’s home', p:'The key is the piece’s “home”: in Sol you start and end on Sol, and every Fa becomes Fa♯. To avoid writing it each time, the ♯ goes at the start of the staff, on the Fa line: the key signature.' } ]},
+      { h:'The piece’s home', p:'The key is the piece’s “home”: its centre is the tonic, Sol, and the piece usually ends there. In Sol every Fa becomes Fa♯. To avoid writing it each time, the ♯ goes at the start of the staff, on the Fa line: the key signature.' } ]},
     'l-il-fa-diesis':{ t:'Fa sharp', tip:'Fa♯ = the black key right of Fa.' },
     'l-scala-di-sol':{ t:'Sol major scale', tip:'Like the Do scale: the thumb tucks under after Si, and Fa is Fa♯.' },
-    'l-tanti-auguri-in-sol':{ t:'Happy Birthday in Sol', tip:'Same song, new key.' },
+    'l-tanti-auguri-in-sol':{ t:'Happy Birthday in Sol', tip:'Same song, new key: the same fingers.' },
     'l-due-mani-due-pentagrammi':{ t:'Two hands, two staves', cards:[
       { h:'Stacked notes = together', p:'Now read both staves together: the right hand the upper one, the left hand the lower one. Notes stacked on the same vertical line are played at the same moment.' },
       { h:'With the microphone', p:'The microphone hears one note at a time well: when notes are stacked, still play them together, the app just needs to hear one to move on. With a USB cable it checks them all.' } ]},
+    'l-moto-parallelo':{ t:'Parallel motion', tip:'Both hands go up and down together, an octave apart: same keys, mirrored fingers.' },
+    'l-moto-contrario':{ t:'Contrary motion', tip:'The hands move apart like a mirror: the right goes up, the left goes down, same fingers together.' },
     'l-basso-fermo':{ t:'Steady bass', tip:'The left hand plays Do on the first beat, the right hand keeps going.' },
     'l-domanda-e-risposta':{ t:'Call and response', tip:'Right hand first, then the left answers an octave lower.' },
     'l-sinistra-a-tempo':{ t:'Left hand in time', tip:'The left hand comes in on the first beat of every bar. Try In time.' },
     'l-cos-e-un-accordo':{ t:'What’s a chord', cards:[
       { h:'Three notes together', p:'A chord is several notes played at the same moment. Do major is Do, Mi, Sol: skip one white key between each.' } ]},
     'l-il-rivolto':{ t:'The inversion', cards:[
-      { h:'Same notes, different order', p:'Fa major is Fa, La, Do. Play it as Do, Fa, La and your hand stays almost still on Do: it’s an inversion, the same notes in another order. Likewise Sol major becomes Si, Re, Sol.' } ]},
+      { h:'Same notes, different order', p:'Fa major in root position is Fa, La, Do. Played as Do, Fa, La, your hand stays almost still on Do: it’s the second inversion, the same notes in another order. Sol major as Si, Re, Sol is the first inversion.' } ]},
     'l-accordo-di-do':{ t:'Do chord', tip:'Left hand, fingers 5-3-1 together.' },
     'l-do-fa-sol':{ t:'Do, Fa, Sol', tip:'Do 5-3-1, Fa 5-2-1, Sol 5-3-1: move only the fingers you need.' },
+    'l-canzone-dei-tre-accordi':{ t:'Three-chord song', tip:'Chord in the left hand on the first beat, melody in the right in Do position.' },
     'l-accordi-alternati':{ t:'Switching chords', tip:'Twice each.' },
     'l-sol-do-re':{ t:'Sol, Do, Re', cards:[
-      { h:'The three chords of Sol', p:'In Sol the three main chords are Sol, Do and Re: the same three roles as Do, Fa and Sol in the key of Do. Re contains a Fa♯, a black key.' } ]},
+      { h:'The three chords of Sol', p:'In Sol the three main chords are Sol (tonic), Do (subdominant) and Re (dominant): the same roles as Do, Fa and Sol in the key of Do. Re contains a Fa♯, a black key.' } ]},
     'l-accordi-di-sol-a-sinistra':{ t:'Sol chords, left hand', tip:'Sol 5-3-1, Do 5-2-1, Re 5-3-1.' },
     'l-accordo-e-melodia-in-sol':{ t:'Chord and melody in Sol', tip:'Chord in the left hand on the first beat, melody in the right.' },
     'l-inno-alla-gioia-a-due-mani':{ t:'Ode to Joy, hands together', tip:'The left hand comes in at the start of every bar.' },
     'l-stellina-con-accordi':{ t:'Twinkle with chords', tip:'Chord in the left hand, melody in the right.' },
     'l-quattro-accordi':{ t:'Four Chords', tip:'An original piece: bass in the left hand, melody in the right, the backing does the rest.' },
     'l-il-bemolle':{ t:'The flat', cards:[
-      { h:'♭ means: one key down', p:'A flat lowers the note to the key just to its left, usually a black one. Si♭ is the black key left of Si.' },
+      { h:'♭ means: one semitone down', p:'A flat lowers the note by a semitone, to the key just to its left, usually a black one. Si♭ is the black key left of Si.' },
       { h:'Play three Si♭s', p:'The last black key in the group of three. First any one, then the one in the middle.' } ]},
     'l-la-posizione-di-fa':{ t:'Fa position', tip:'Right thumb on Fa, ring finger on Si♭.' },
+    'l-inno-alla-gioia-in-fa':{ t:'Ode to Joy in Fa', tip:'The same melody in Fa: every Si is Si♭, with the 4th finger.' },
     'l-melodia-in-fa':{ t:'Melody in Fa', tip:'Every Si becomes Si♭: the ♭ at the start of the staff, the key signature, reminds you.' },
     'l-scala-di-do-a-destra':{ t:'Do major scale, right hand', tip:'After Mi, your thumb tucks under to play Fa.' },
     'l-scala-di-do-a-sinistra':{ t:'Do major scale, left hand', tip:'After Sol, your middle finger crosses over to La.' },
     'l-due-ottave':{ t:'Two octaves', tip:'Thumb under on Fa and on Do. Above high Sol the notes leave the staff: ledger lines are added.' },
     'l-maggiore-e-minore':{ t:'Major and minor', cards:[
-      { h:'Mi goes down one key', p:'Do major is Do, Mi, Sol: a bright sound. Lower Mi by one key (Mi♭) and it becomes Do minor: a wistful sound. La minor is La, Do, Mi: the same distances, all on white keys.' } ]},
+      { h:'Mi goes down one key', p:'Do major is Do, Mi, Sol: from Do to Mi is a major third, a bright sound. Lower Mi by a semitone (Mi♭): the third becomes minor and the chord is Do minor, wistful. La minor is La, Do, Mi: a minor third, all on white keys.' } ]},
     'l-la-minore':{ t:'La minor', tip:'La, Do, Mi: no black keys.' },
     'l-re-e-mi-minore':{ t:'Re minor and Mi minor', tip:'Re-Fa-La, Mi-Sol-Si: fingers 5-3-1.' },
+    'l-scala-di-la-minore':{ t:'La minor scale', tip:'Natural La minor: the same notes as Do major, but home is La. Thumb under after Do.' },
+    'l-melodia-in-la-minore':{ t:'Melody in La minor', tip:'A melody in the key of La minor: it starts and ends on the tonic, La.' },
     'l-arpeggio-di-do':{ t:'Do arpeggio', tip:'The chord’s notes, one after another.' },
     'l-accordo-spezzato':{ t:'Broken chord', tip:'The chord’s notes one at a time: Do, Mi, Sol, Mi.' },
     'l-basso-albertino':{ t:'Alberti bass', tip:'Low, high, middle, high: Mozart’s trick.' },
@@ -151,10 +173,10 @@ CURR_TR.en = {
       { h:'Review: the eighth note', p:'An eighth note lasts half a beat: “1 and 2 and 3 and 4 and”. Here we use it across the whole bar.' } ]},
     'l-crome-a-tempo':{ t:'Eighth notes in time', tip:'Use In time 70% and count the “and” between beats.' },
     'l-la-sincope':{ t:'Syncopation', cards:[
-      { h:'The off-beat accent', p:'Syncopation: the note starts between two beats and carries over the next one. It’s the rhythm of so many songs today.' } ]},
+      { h:'Syncopation', p:'Syncopation: a sound that starts on a weak part (between two beats) and is held over the strong part that follows. It’s the rhythm of so many songs today.' } ]},
     'l-sincope-su-una-nota':{ t:'Syncopation on one note', tip:'First the syncopation with a single note: 3 + 3 + 2 half beats.' },
     'l-pop-sincopato':{ t:'Syncopated pop', tip:'Right-hand chords, syncopated: 3 + 3 + 2 half beats.' },
-    'l-i-4-accordi-a-destra':{ t:'The 4 chords, right hand', tip:'Close positions: only a few fingers move.' },
+    'l-i-4-accordi-a-destra':{ t:'The 4 chords, right hand', tip:'Close positions: only a few fingers move. Do 1-3-5, Sol 1-2-5, La minor 1-2-4, Fa 1-2-5.' },
     'l-i-bassi-a-sinistra':{ t:'Bass notes, left hand', tip:'Do, Sol, La, Fa.' },
     'l-pop-a-due-mani':{ t:'Pop, hands together', tip:'Bass in the left hand, chord in the right.' },
     'l-ritmo-pop':{ t:'Pop rhythm', tip:'Bass and chord, then the chord 3 more times.' },
@@ -163,11 +185,14 @@ CURR_TR.en = {
       { h:'Symbol and melody', p:'The symbols sit above the staff. On a symbol, play bass and melody together.' } ]},
     'l-sigle-con-la-sinistra':{ t:'Chord symbols, left hand', tip:'When there’s a chord symbol, the left hand plays its note.' },
     'l-canzone-in-sigle':{ t:'Song in chords', tip:'An original piece: read melody and chord symbols together, the backing plays along.' },
+    'l-oh-when-the-saints':{ t:'Oh when the saints', tip:'An American folk song: read melody and chord symbols, the backing plays the chords.' },
     'l-accompagnati-con-le-sigle':{ t:'Accompany from chord symbols', tip:'Symbols only: chord in the right hand, bass in the left, held 4 beats. Try In time.' },
     'l-il-pedale':{ t:'The pedal', cards:[
-      { h:'The sustain pedal', p:'Plug a sustain pedal into the SUSTAIN socket of the Melody 61. While it’s down, notes keep ringing even when you lift your fingers.' },
+      { h:'The sustain pedal', p:'Plug a sustain pedal into the SUSTAIN socket of the Melody 61. While it’s down, notes keep ringing even when you lift your fingers. Keep your heel on the floor: only the front of the foot moves.' },
       { h:'Changing the pedal', p:'Play the chord, then lift and press the pedal again just after the new chord: that way the sound doesn’t get muddy.' } ]},
+    'l-scala-di-re':{ t:'Re major scale', tip:'Two sharps in the key signature: Fa♯ and Do♯. Thumb under after Fa♯.' },
     'l-re-maggiore':{ t:'Re major', tip:'Two sharps: Fa♯ and Do♯.' },
+    'l-scala-di-si':{ t:'Si♭ major scale', tip:'Two flats in the key signature: Si♭ and Mi♭. Start with the 4th finger; the thumb goes on Do and Fa.' },
     'l-si-bemolle-maggiore':{ t:'Si♭ major', tip:'Two flats: Si♭ and Mi♭.' },
   },
 };

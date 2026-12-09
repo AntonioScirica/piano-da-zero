@@ -357,6 +357,8 @@
   .tclef, .tclefb { font-family:'Noto Music',serif; fill:var(--ink); font-size:84px; } .tclefb { font-size:64px; }
   .thl { stroke:var(--lv); stroke-width:7; stroke-linecap:round; } .thl.sp { fill:color-mix(in srgb,var(--lv) 55%,transparent); stroke:none; } .thl.band { fill:color-mix(in srgb,var(--lv) 14%,transparent); stroke:none; } .tstx { font-size:24px; font-weight:800; fill:var(--ink); paint-order:stroke; stroke:var(--paper); stroke-width:6px; }
   .quiz { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; padding:10px 16px 14px; } .quiz[hidden] { display:none; } .quiz button { min-width:84px; min-height:56px; font-size:24px; font-weight:800; }
+  .tsig { font-family:'Schibsted Grotesk',sans-serif; font-weight:900; font-size:30px; text-anchor:middle; fill:var(--ink); }
+  .beam { fill:var(--ink); } .beam.past { fill:#bdbbb4; }
   .tnote { animation:drop .7s cubic-bezier(.2,1.3,.4,1) both; } .tnote ellipse { fill:var(--ink); } .tnote text { font-size:24px; font-weight:800; text-anchor:middle; fill:var(--ink); }
   .tut-foot { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; padding:2vh clamp(20px,4vw,60px) 3vh; border-top:3px solid var(--ink); }
   #tutTxt { font-size:clamp(20px,3.2vh,32px); font-weight:800; line-height:1.2; letter-spacing:-.01em; max-width:46ch; height:2.4em; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; align-self:center; }   /* sempre 2 righe di spazio: niente salti */
@@ -432,15 +434,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796834865';
+const APP_V = '1796835214';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796834865"></script>
-<script src="curriculum.en.js?v=1796834865"></script>
-<script src="curriculum.uk.js?v=1796834865"></script>
-<script src="curriculum.js?v=1796834865"></script>
+<script src="i18n.js?v=1796835214"></script>
+<script src="curriculum.en.js?v=1796835214"></script>
+<script src="curriculum.uk.js?v=1796835214"></script>
+<script src="curriculum.js?v=1796835214"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -959,7 +961,7 @@ function songSteps(so, diff) {
 
 // ===== Lezione =====
 let cur = null, idx = -1, step = 0, hit = new Set(), errors = 0, wrongKeys = new Set(), burst = -1, combo = 0, bestCombo = 0, lessonXp = 0;
-let errSteps = new Set(), stepErr = 0, pending = null, idleT = 0, doneAt = 0;
+let earAt = -1, errSteps = new Set(), stepErr = 0, pending = null, idleT = 0, doneAt = 0;
 const multOf = c => c >= 20 ? 3 : c >= 8 ? 2 : 1;
 function lessonPos(x) {
   const ls = LEVELS[x.level]?.lessons.filter(y => !y.opt) || [], k = ls.findIndex(y => 'l-' + slug(y.t) === x.id);
@@ -974,7 +976,7 @@ function start(i) {
   if (cur.goal && !cur.imported && P.prog[cur.id] > 0 && !P.timed?.[cur.id] && canTime() && mode === 'wait') { mode = 't70'; setTimeout(() => setTip(t('goalTimedTip'), true), 50); }   // il brano del livello va suonato anche A tempo
   if (!cur.cards && !cur.repair && cur.id !== 'drill' && (mode === 'wait' || !canTime())) introNew();   // le lezioni con schede spiegano già le loro note
   if (!cur.repair) { pending = null; history.replaceState(null, '', i === 'drill' ? '#allenamento' : `#lezione-${i}`); }
-  stopTimed(); cancelHold(true); endTour(true); stopAnim(); animKey = null; lastTx = null; lastHead = null; viewOff = null; lastAct = 0; step = 0; hit = new Set(); wrongKeys.clear(); errors = 0; burst = -1; combo = 0; bestCombo = 0; lessonXp = 0; errSteps.clear(); stepErr = 0;
+  stopTimed(); cancelHold(true); endTour(true); stopAnim(); animKey = null; lastTx = null; lastHead = null; viewOff = null; lastAct = 0; step = 0; hit = new Set(); wrongKeys.clear(); errors = 0; burst = -1; combo = 0; bestCombo = 0; lessonXp = 0; errSteps.clear(); stepErr = 0; earAt = -1;
   $('#base').hidden = !(cur.song || cur.acc); baseLabel();
   setLevel(cur.L);
   $('#home-view').hidden = true; $('#player').hidden = false; $('#done').hidden = true;
@@ -998,7 +1000,8 @@ function introNew() {
     return [{ need:[m], dur:1, ic }, { need:[m], dur:1, ic }];
   });
   if (!intro.length) return;
-  intro.forEach((s, i) => s.beat = i); cur.st.forEach(s => { if (s.beat !== undefined) s.beat += intro.length; });
+  const bpb = cur.time === '3/4' ? 3 : 4, sh = Math.ceil(intro.length / bpb) * bpb;
+  intro.forEach((s, i) => s.beat = i); cur.st.forEach(s => { if (s.beat !== undefined) s.beat += sh; });
   cur.st = intro.concat(cur.st);
 }
 function buildKeys() {
@@ -1216,7 +1219,7 @@ function endTour(silent) {
   cur.st[step]?.next ? advance() : render();   // scheda solo teoria: dopo il tutorial si passa direttamente all'esercizio
 }
 function render() {
-  const s = cur.st[step] || {}, card = s.ic || cur.cards?.[s.card], blind = !!(cur.read || card?.read) && stepErr < 2 && !s.ic,   /* lettura: niente tasto né nome; dopo 2 errori sulla stessa nota si mostra il tasto */ names = showNames && !card?.hideNames && !cur.hideNames && (!!s.ic || (!cur.read && !card?.read));
+  const s = cur.st[step] || {}, card = s.ic || cur.cards?.[s.card], blind = !!(cur.read || cur.ear || card?.read) && stepErr < 2 && !s.ic,   /* lettura: niente tasto né nome; dopo 2 errori sulla stessa nota si mostra il tasto */ names = showNames && !card?.hideNames && !cur.hideNames && (!!s.ic || (!cur.read && !cur.ear && !card?.read));
   clearTimeout(idleT);
   const ak = card?.anim && !timed ? cur.id + ':' + s.card : null;   // la scheda cambia: parte la sua animazione
   if (ak !== animKey) { animKey = ak; if (tour && tour.key !== ak) endTour(true); if (ak && !cur.toured?.has(ak)) requestAnimationFrame(() => startTour(card.anim, ak)); }
@@ -1241,7 +1244,8 @@ function render() {
   $('#combo').textContent = combo >= 3 ? t('combo', { n:combo }) + (multOf(combo) > 1 ? t('comboX', { m:multOf(combo) }) : '') : '';
   $('#bar').style.width = 100 * step / total + '%';
   // scena: scheda di teoria e/o pentagramma
-  const showStaff = !card || card.staff || !!s.need || (!!s.any && new Set(s.any.map(m => m % 12)).size === 1);   // il pentagramma solo quando c'è una nota da leggere
+  if (cur.ear && s.need && earAt !== step) { earAt = step; const ns = s.need; setTimeout(() => cur?.ear && ns.forEach(m => beep(m, .8)), 350); }   // a orecchio: l'app suona la nota da trovare
+  const showStaff = cur.ear ? false : !card || card.staff || !!s.need || (!!s.any && new Set(s.any.map(m => m % 12)).size === 1);   // il pentagramma solo quando c'è una nota da leggere
   $('#stage').className = 'stage ' + (card ? (showStaff ? 'with-card' : 'card-only') : '');
   $('#card').hidden = !card;
   if (card) {
@@ -1266,6 +1270,7 @@ function sayText(s, names) {
   if (!left.length) return timed ? t('goOn') : '';
   const nm = left.map(m => names ? (s.flats?.includes(m) ? FLATN[m % 12] : NAMES[m % 12]) : '?').join(' ');
   const f = s.need.length === 1 && s.finger && !(cur.read && stepErr < 2 && !s.ic) ? t('finger', { n:s.finger, f:FINGER[s.finger] }) : '';   // lettura: il dito svelerebbe la nota
+  if (cur.ear) return t('earSay');
   if (s.need.length > 1) return t('together', { x:nm }) + (s.dur >= 1.5 ? t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }) : '') + (micOn ? t('micOne') : '');
   const hold = s.dur >= 1.5 ? t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }) : '';   // note lunghe: quanto tenere
   return (names ? t('playNote', { x:nm, f }) : t('which', { f })) + hold;
@@ -1302,7 +1307,16 @@ function drawStaff(names) {
   h += `<line x1="20" x2="20" y1="64" y2="246" class="sl" style="stroke-width:2.5"/>`;
   h += `<text x="30" y="113" class="clef">𝄞</text><text x="32" y="234" class="clefb">𝄢</text>`;
   (KEYSIG[cur.key] || []).forEach(([m, a, tr], i) => h += `<text x="${70 + i * 12}" y="${(tr ? 120 - (dia(m) - 30) * 7 : 190 - (dia(m) - 26) * 7) + 10}" class="acc">${a}</text>`);   // armatura: i ♯/♭ della tonalità
-  const RX = 8.6, RY = 6.3, bars = canTime(), bpb = 4, b0 = cur.st[step]?.beat ?? 0;
+  const RX = 8.6, RY = 6.3, bars = canTime(), bpb = cur.time === '3/4' ? 3 : 4, pk = cur.pickup || 0, b0 = cur.st[step]?.beat ?? 0;
+  if (bars) { const tx0 = 84 + (KEYSIG[cur.key] || []).filter(k => k[2]).length * 12;   // indicazione di tempo (4/4, 3/4) su tutti e due i pentagrammi
+    for (const y of [92, 218]) h += `<text x="${tx0}" y="${y}" class="tsig">${bpb}</text><text x="${tx0}" y="${y + 28}" class="tsig">4</text>`; }
+  // travature: due crome nello stesso battito si uniscono con una barra invece delle codette
+  const yS = (st, m) => isTr(st, m) ? 120 - ((st.flats?.includes(m) ? dia(m + 1) : dia(m)) - 30) * 7 : 190 - ((st.flats?.includes(m) ? dia(m + 1) : dia(m)) - 26) * 7;
+  const beamUp = {};
+  cur.st.forEach((a, i) => { const b = cur.st[i + 1];
+    if (a.dur === .5 && b?.dur === .5 && a.need?.length === 1 && b.need?.length === 1 && Number.isInteger(a.beat - pk) && b.beat === a.beat + .5 && isTr(a, a.need[0]) === isTr(b, b.need[0])) {
+      const tr = isTr(a, a.need[0]), up = (yS(a, a.need[0]) + yS(b, b.need[0])) / 2 > (tr ? 92 : 218); beamUp[i] = beamUp[i + 1] = up ? 'u' : 'd'; } });
+  let beamFrom = null;
   // A tempo: linea ferma e spartito che scorre col tempo. Impara: spartito fermo, la linea avanza nota per nota e gira pagina vicino al bordo
   let tx, headX;
   if (timed) { tx = -beatNow() * PXB; headX = PLAY_X; }
@@ -1314,18 +1328,18 @@ function drawStaff(names) {
   h += `<clipPath id="rollclip"><rect x="88" y="0" width="${W}" height="300"/></clipPath><g clip-path="url(#rollclip)"><g id="rollin" class="${timed ? 'live' : ''}" style="transform:translateX(${lastTx ?? tx}px)">`;
   view.forEach((s, k) => {
     const idxS = from + k, x = PLAY_X + s.beat * PXB, rel = idxS - step, past = rel < 0 ? 'past' : '';
-    if (bars && s.beat % bpb === 0 && s.beat > 0) h += `<line x1="${x - 22}" x2="${x - 22}" y1="64" y2="246" class="sl bar"/>`;
+    if (bars && ((s.beat - pk) % bpb + bpb) % bpb === 0 && s.beat >= pk && s.beat > 0) h += `<line x1="${x - 22}" x2="${x - 22}" y1="64" y2="246" class="sl bar"/>`;
     if (s.rest) { h += `<text x="${x}" y="${s.dur >= 2 ? 92 : 102}" class="rest ${past}">${RESTS[s.dur >= 4 ? 0 : s.dur >= 2 ? 1 : s.dur >= 1 ? 2 : s.dur >= .5 ? 3 : 4]}</text>`; return; }
     if (!s.need && s.any && new Set(s.any.map(m => m % 12)).size === 1) { const r = s.any.find(m => m >= 60 && m < 72) ?? s.any[0]; s = { ...s, need:[r], flats:s.flat ? [r] : undefined }; }   // "uno qualsiasi": si mostra quello in mezzo
     if (!s.need) return;
     if ((cur.lead || cur.cards?.[s.card]?.lead) && s.acc && s.acc !== '.') h += `<text x="${x - 10}" y="26" class="sym ${past}">${esc(s.acc)}</text>`;
     const dot = [0.75, 1.5, 3].includes(s.dur), base = dot ? s.dur / 1.5 : s.dur;
-    const open = base >= 2, stem = base < 4, flags = base <= .25 ? 2 : base <= .5 ? 1 : 0;
+    const bm = beamUp[idxS], open = base >= 2, stem = base < 4, flags = bm ? 0 : base <= .25 ? 2 : base <= .5 ? 1 : 0;
     for (const tr of [true, false]) {
       const g = s.need.filter(m => isTr(s, m) === tr); if (!g.length) continue;
       const dOf = m => s.flats?.includes(m) ? dia(m + 1) : dia(m), yOf = m => tr ? 120 - (dOf(m) - 30) * 7 : 190 - (dOf(m) - 26) * 7;   // il bemolle si scrive sulla nota sopra
       const ys = g.map(yOf), lo = Math.max(...ys), hiY = Math.min(...ys);
-      const up = ys.reduce((a, b) => a + b, 0) / ys.length > (tr ? 92 : 218);   // sotto la linea centrale: gambo in su
+      const up = bm ? bm === 'u' : ys.reduce((a, b) => a + b, 0) / ys.length > (tr ? 92 : 218);   // sotto la linea centrale: gambo in su (nelle travature, la direzione della coppia)
       const sx = up ? x + RX - 0.8 : x - RX + 0.8, y2 = up ? hiY - 3.5 * SP : lo + 3.5 * SP;
       for (const m of g) {
         const fl = s.flats?.includes(m), d = dOf(m), y = yOf(m), Y = l => tr ? 120 - (l - 30) * 7 : 190 - (l - 26) * 7;
@@ -1334,10 +1348,12 @@ function drawStaff(names) {
         if (rel === 0 && !hit.has(m)) h += `<circle cx="${x}" cy="${y}" r="20" class="halo" stroke-width="3"/><circle cx="${x}" cy="${y}" r="30" class="halo" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="20" class="pulse"/>`;
         if ((fl || SHARP[m % 12]) && !KEYPC[cur.key]?.includes(m % 12)) h += `<text x="${x - RX - 22}" y="${y + 10}" class="acc ${past}">${fl ? '♭' : '♯'}</text>`;
         h += `<ellipse cx="${x}" cy="${y}" rx="${RX}" ry="${RY}" transform="rotate(-20 ${x} ${y})" class="note ${open ? 'open' : ''} ${past} ${rel === 0 && hit.has(m) ? 'hit' : ''}"/>`;
-        if (dot) h += `<circle cx="${x + RX + 7}" cy="${(y - 64) % SP === 0 ? y - 4 : y}" r="2.8" class="note ${past}"/>`;
+        if (dot) h += `<circle cx="${x + RX + 7}" cy="${(y - 64) % SP === 0 ? y - SP / 2 : y}" r="2.8" class="note ${past}"/>`;
         if (idxS === burst) h += `<circle cx="${x}" cy="${y}" r="14" class="burst"/>`;
       }
       if (stem) h += `<line x1="${sx}" x2="${sx}" y1="${up ? lo : hiY}" y2="${y2}" class="stem ${past}"/>`;
+      if (bm && beamUp[idxS - 1] && beamFrom) { const t2 = up ? 0 : -5; h += `<path d="M${beamFrom[0]} ${beamFrom[1] + t2}L${sx} ${y2 + t2}l0 5L${beamFrom[0]} ${beamFrom[1] + t2 + 5}z" class="beam ${past}"/>`; beamFrom = null; }
+      else if (bm) beamFrom = [sx, y2];
       for (let f = 0; f < (stem ? flags : 0); f++) { const fy = y2 + (up ? f * 9 : -f * 9), dz = up ? 1 : -1;
         h += `<path d="M${sx} ${fy} c2 ${8 * dz} 13 ${10 * dz} 9 ${26 * dz}" class="flag ${past}"/>`; }
       // diteggiatura: sopra il violino, sotto il basso, come sugli spartiti
@@ -1348,6 +1364,8 @@ function drawStaff(names) {
       }
     }
   });
+  const last = cur.st[cur.st.length - 1];   // doppia stanghetta finale
+  if (bars && last && last.beat <= bHi) { const xe = PLAY_X + (last.beat + (last.dur || 1)) * PXB - 22; h += `<line x1="${xe - 7}" x2="${xe - 7}" y1="64" y2="246" class="sl bar"/><line x1="${xe}" x2="${xe}" y1="64" y2="246" class="sl" style="stroke-width:5"/>`; }
   h += `</g></g><g id="head" class="${timed ? 'live' : ''}" style="transform:translateX(${lastHead ?? headX}px)"><line x1="0" x2="0" y1="40" y2="262" class="playhead"/><path d="M-9 34h18l-9 12z" class="playtip"/></g>`;
   burst = -1;
   $('#staff').innerHTML = h;
@@ -1445,6 +1463,7 @@ function handle(m, src) {
     }
   }
   errors++; combo = 0; wrongKeys.add(m); errSteps.add(step); stepErr++;
+  if (cur.ear && s.need) setTimeout(() => s.need.forEach(n => beep(n, .8)), 700);   // a orecchio: dopo un errore la riascolti
   const tgt = s.need ? s.need.filter(n => !hit.has(n)) : [];
   tgt.forEach(n => (P.err[n] ||= [0, 0])[1]++);
   render();   // la × lampeggia sul tasto sbagliato e poi sparisce
