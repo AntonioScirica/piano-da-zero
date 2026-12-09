@@ -435,15 +435,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796837931';
+const APP_V = '1796838259';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796837931"></script>
-<script src="curriculum.en.js?v=1796837931"></script>
-<script src="curriculum.uk.js?v=1796837931"></script>
-<script src="curriculum.js?v=1796837931"></script>
+<script src="i18n.js?v=1796838259"></script>
+<script src="curriculum.en.js?v=1796838259"></script>
+<script src="curriculum.uk.js?v=1796838259"></script>
+<script src="curriculum.js?v=1796838259"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -974,7 +974,9 @@ function start(i) {
   if (i === 'drill') { const pool = drillPool(); if (pool.length < 3) return goHome(); cur = { t:t('drill'), id:'drill', level:'', L:DRILL_LEVEL, read:true, tip:t('drillTip'), steps:Array.from({ length:20 }, () => [pickWeighted(pool)]) }; }
   else if (typeof i === 'object') { cur = i; idx = prevIdx; }
   else cur = allLessons()[i];
+  if (typeof i === 'number') { const pre = prereq(i); if (pre) { detour.push(i); detourMsg = { from:cur.t, what:pre.what }; return start(pre.idx); } }   // prima la lezione che insegna ciò che qui è nuovo
   cur.st = cur.st0 ? cur.st0.map(x => ({ ...x })) : compile(cur);
+  if (detourMsg && typeof i === 'number') { cur.st.unshift({ next:true, ic:{ h:t('preH', { x:detourMsg.from }), p:t('preP', { x:detourMsg.from, y:detourMsg.what }) } }); detourMsg = null; }
   if (cur.st0) { let b = 0; cur.st.forEach(x => { x.dur ??= 1; x.beat = b; b += x.dur; }); }   // ripara: i tratti ripartono dal primo battito, sennò lo spartito resta vuoto
   if (cur.goal && !cur.imported && P.prog[cur.id] > 0 && !P.timed?.[cur.id] && canTime() && mode === 'wait') { mode = 't70'; setTimeout(() => setTip(t('goalTimedTip'), true), 50); }   // il brano del livello va suonato anche A tempo
   if (!cur.cards && !cur.repair && cur.id !== 'drill' && (mode === 'wait' || !canTime())) introSym();   // nessun simbolo mai spiegato: pause, figure, alterazioni, armatura, 3/4…
@@ -1004,14 +1006,28 @@ function symsOf(x, st) {
       if (SHARP[m % 12] && !KEYPC[x.key]?.includes(m % 12)) o.add(s.flats?.includes(m) ? 'flat' : 'sharp'); });
   });
   if (x.key) o.add('key'); if (x.time === '3/4') o.add('ts3'); if (x.pickup) o.add('pickup'); if (x.lead) o.add('lead');
+  st.forEach(s => { if (s.ic || !s.need) return; const lo = s.need.filter(m => m < 60).length, hi = s.need.length - lo;
+    if (lo > 1 || hi > 1) o.add('chord'); if (lo && hi) o.add('hands');
+    if (s.need.some(m => m >= 72 && m <= 79)) o.add('nHigh'); if (s.need.some(m => m >= 48 && m < 60)) o.add('nBass'); });
   return o;
+}
+const TEACH = { q:['l-contare-fino-a-4'], h:['l-la-minima'], w:['l-la-semibreve'], e:['l-il-punto-e-la-croma', 'l-prime-crome'], dq:['l-il-punto-e-la-croma'], dh:['l-il-tempo-in-3-4'],
+  r1:['l-la-pausa'], r2:['l-la-pausa'], sharp:['l-il-diesis'], flat:['l-il-bemolle'], key:['l-la-tonalita-di-sol'], ts3:['l-il-tempo-in-3-4', 'l-primo-valzer'], pickup:['l-il-tempo-in-3-4'],
+  lead:['l-leggere-le-sigle'], chord:['l-cos-e-un-accordo'], hands:['l-due-mani-due-pentagrammi'], nHigh:['l-le-note-in-alto'], nBass:['l-la-chiave-di-basso'] };
+let detour = [], detourMsg = null;
+// la lezione da fare prima di questa: quella che insegna una cosa che qui compare e che non hai ancora superato
+function prereq(i) {
+  const L = allLessons(), x = L[i], miss = [];
+  for (const k of symsOf(x, compile(x))) for (const id of TEACH[k] || []) { const j = L.findIndex(y => y.id === id); if (j >= 0 && (x.imported || j < i) && !(P.prog[id] > 0)) miss.push([j, k]); }
+  miss.sort((a, b) => a[0] - b[0]);
+  return miss.length ? { idx:miss[0][0], what:(SYMT[miss[0][1]]?.[LANG] || SYMT[miss[0][1]]?.it)?.[0].toLowerCase() || t('con_' + miss[0][1]) } : null;
 }
 function symKnown() {   // chi ha già superato delle lezioni conosce già i loro simboli
   if (!P.sym) P.sym = [...new Set(allLessons().filter(x => !x.imported && P.prog[x.id] > 0).flatMap(x => [...symsOf(x, compile(x))]))];
   return P.sym;
 }
 function introSym() {
-  const kn = symKnown(), has = symsOf(cur, cur.st), add = Object.keys(SYMT).filter(k => has.has(k) && !kn.includes(k));   // in ordine: prima le figure, poi le pause, poi il resto
+  const kn = symKnown(), has = symsOf(cur, cur.st), add = Object.keys(SYMT).filter(k => has.has(k) && !kn.includes(k) && !TEACH[k]);   // solo i simboli senza una lezione loro   // in ordine: prima le figure, poi le pause, poi il resto
   if (!add.length) return;
   cur.st = add.map(k => ({ next:true, ic:{ g:SYMT[k].g, h:SYMT[k][LANG]?.[0] || SYMT[k].it[0], p:SYMT[k][LANG]?.[1] || SYMT[k].it[1], staff:true } })).concat(cur.st);
 }
@@ -1603,11 +1619,11 @@ function showDone(r) {
   if (lvDone) showLevelDone(cur.level);
   $('#again').onclick = () => start(idx);
   // Avanti: il prossimo passo della sessione; altrimenti la prossima lezione (o un altro esercizio)
-  $('#next').onclick = () => goalT ? start(idx) : inSession && nextIt ? runItem(nextIt) : start(cur.id === 'drill' ? 'drill' : cur.extraOf !== undefined ? genExtra(cur.extraOf) : cur.practice ? warmup() : hasNext ? idx + 1 : idx);
+  $('#next').onclick = () => goalT ? start(idx) : detour.length ? start(detour.pop()) : inSession && nextIt ? runItem(nextIt) : start(cur.id === 'drill' ? 'drill' : cur.extraOf !== undefined ? genExtra(cur.extraOf) : cur.practice ? warmup() : hasNext ? idx + 1 : idx);
   $('#next').focus();
   $('#home-btn').onclick = goHome;
 }
-function goHome() { stopTimed(); cancelHold(true); if (cur) endTour(true); stopAnim(); animKey = null; $('#lvl').hidden = true; calib = null; history.replaceState(null, '', location.pathname); clearTimeout(idleT); pending = null; cur = null; $('#player').hidden = true; $('#done').hidden = true; $('#home-view').hidden = false; renderHome(); }
+function goHome() { detour = []; detourMsg = null; stopTimed(); cancelHold(true); if (cur) endTour(true); stopAnim(); animKey = null; $('#lvl').hidden = true; calib = null; history.replaceState(null, '', location.pathname); clearTimeout(idleT); pending = null; cur = null; $('#player').hidden = true; $('#done').hidden = true; $('#home-view').hidden = false; renderHome(); }
 $('#calib').innerHTML = icon('target'); $('#back').innerHTML = icon('back'); $('#listen').innerHTML = icon('play'); $('#restart').innerHTML = icon('restart');
 $('#back').onclick = () => { stopTimed(); calib = null; pending ? showDone(pending) : goHome(); };   // uscire dalla riparazione chiude comunque la lezione
 const baseLabel = () => { $('#base').innerHTML = icon('drum'); $('#base').setAttribute('aria-pressed', baseOn); $('#base').title = baseOn ? t('baseOn') : t('baseOff'); $('#base').classList.toggle('off', !baseOn); };

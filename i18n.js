@@ -388,3 +388,9 @@ const SYMT = {
 };
 STR.chordTip = ['{x} sopra la nota = accordo di {y} ({n}): la base lo suona con te, tu suoni la melodia.', '{x} above the note = {y} chord ({n}): the backing plays it with you, you play the melody.', '{x} над нотою = акорд {y} ({n}): супровід грає його з тобою, ти граєш мелодію.'];
 STR.minor = ['minore', 'minor', 'мінор'];
+STR.preH = ['Prima di «{x}»', 'Before “{x}”', 'Перед «{x}»'];
+STR.preP = ['In «{x}» c’è una cosa che non hai ancora studiato: {y}. Questa lezione te la insegna con calma. Quando l’hai finita torni a «{x}».', '“{x}” contains something you haven’t studied yet: {y}. This lesson teaches it step by step. When you finish it you go back to “{x}”.', 'У «{x}» є те, чого ти ще не вчив: {y}. Цей урок спокійно це пояснить. Коли закінчиш, повернешся до «{x}».'];
+STR.con_chord = ['gli accordi', 'chords', 'акорди'];
+STR.con_hands = ['le due mani insieme', 'both hands together', 'дві руки разом'];
+STR.con_nHigh = ['le note in alto', 'the high notes', 'високі ноти'];
+STR.con_nBass = ['la chiave di basso', 'the bass clef', 'басовий ключ'];

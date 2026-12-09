@@ -72,7 +72,7 @@ CURR_TR.en = {
       { h:'Silence counts too', p:'Every note value has its rest: one beat of silence is a quarter rest, the zig-zag like a lightning bolt; two beats a half rest, a small block on the 3rd line. Lift your finger but keep counting. In Learn it’s skipped; In time you must wait it out.' } ]},
     'l-ritmo-misto':{ t:'Mixed rhythm', tip:'Use In time 70% and count the beats in your head.' },
     'l-il-punto-e-la-croma':{ t:'The dot and the eighth note', cards:[
-      { h:'Two notes in one beat', p:'An eighth note has a flag: it lasts half a beat, so two eighths fit in one beat. Think “1 and 2 and”: the second eighth falls on the “and”.' },
+      { h:'Two notes in one beat', p:'A single eighth note has a flag; two neighbours are joined by a bar on top (a beam). Each lasts half a beat: two eighths fit in one beat. Think “1 and 2 and”: the second eighth falls on the “and”.' },
       { h:'The dot makes it longer', p:'A dot after a note adds half its value: a dotted quarter lasts a beat and a half, and is often followed by an eighth that completes the beat.' } ]},
     'l-prime-crome':{ t:'First eighth notes', tip:'Use In time 70%: eighth notes go two by two in each beat.' },
     'l-prima-marcia':{ t:'First March', tip:'An original piece with backing, only Do Re Mi: half, quarter and whole notes.' },
