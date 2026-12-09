@@ -24,6 +24,10 @@ CURR_TR.en = {
     { title:'Pedal and keys', d:'The sustain pedal and two new keys: Re major and Si♭ major.' },
   ],
   lessons:{
+    'l-le-note-in-alto':{ t:'The high notes', cards:[
+      { h:'After Si, a higher Do', p:'After Si another Do begins, higher up: on the staff it sits in the 3rd space. It’s the spaces trick you already know: FA LA DO MI.' },
+      { h:'Do Re Mi Fa Sol up high', p:'Line and space alternate as always: Do in the 3rd space, Re on the 4th line, Mi in the 4th space, Fa on the 5th line, Sol just above.' } ]},
+    'l-che-nota-e-in-alto':{ t:'Which note? High', tip:'Look where the note sits on the staff and tap its name. You can also play it.' },
     'l-che-nota-e':{ t:'Which note is it?', tip:'Look where the note sits on the staff and tap its name. You can also play it.' },
     'l-trova-do-re-mi':{ t:'Find Do Re Mi', tip:'The key doesn’t light up: read the note and find it yourself.' },
     'l-che-nota-e-da-do-a-sol':{ t:'Which note? Do to Sol', tip:'Look where the note sits on the staff and tap its name. You can also play it.' },

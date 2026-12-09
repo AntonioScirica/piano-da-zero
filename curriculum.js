@@ -74,6 +74,10 @@ const LEVELS = [
     { t:'Brilla brilla stellina', pos:'R', tip:'Il salto Do→Sol: apri la mano.', n:'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2' },
     { t:'Fra Martino', pos:'R', tip:'Alla fine scende al Sol sotto il Do.', n:'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2' },
     { t:'Jingle Bells', pos:'R', tip:'Il ritornello completo.', n:'E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 E4 D4 D4 E4 D4:2 G4:2 E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 G4 G4 F4 D4 C4:4' },
+    { t:'Le note in alto', cards:[
+      { h:'Dopo il Si, un Do più acuto', p:'Dopo il Si ricomincia un altro Do, più in alto: sul pentagramma sta nel 3° spazio. È il trucco degli spazi che conosci già: FA LA DO MI.', staff:true, play:'A4 B4 C5 C5' },
+      { h:'Do Re Mi Fa Sol in alto', p:'Linea e spazio si alternano come sempre: Do nel 3° spazio, Re sulla 4ª linea, Mi nel 4° spazio, Fa sulla 5ª linea, Sol appena sopra.', staff:true, play:'C5 D5 E5 F5 G5 G5 F5 E5 D5 C5' } ]},
+    { t:'Che nota è? In alto', opt:true, quiz:true, read:true, tip:'Guarda dove sta la nota sul pentagramma e tocca il suo nome. Puoi anche suonarla.', n:'C5 E5 D5 G5 F5 C5 E5 G5 D5 F5' },
     { t:'Tanti auguri', notime:true, tip:'Salti d\'ottava: sposta tutta la mano.', n:'G4 G4 A4 G4 C5 B4 G4 G4 A4 G4 D5 C5 G4 G4 G5 E5 C5 B4 A4 F5 F5 E5 C5 D5 C5' },
     { t:'Città di notte', goal:true, bpm:84, tip:'Brano originale pop in La minore: La minore, Fa, Do, Sol.',
       n:'A4 A4 G4 E4 F4 F4 E4 C4 E4 E4 D4 C4 D4 D4 E4 G4 A4 C5 B4 A4 G4 A4 F4 E4 C4 D4 E4 G4 G4 F4 E4 D4 C4:4',
