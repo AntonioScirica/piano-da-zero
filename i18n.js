@@ -359,3 +359,5 @@ STR.lnSpace = ['spazio', 'space', 'проміжок'];
 STR.lnLine = ['linea', 'line', 'лінія'];
 STR.lnMid = ['a metà', 'in the middle', 'посередині'];
 STR.lnChord = ['accordo', 'chord', 'акорд'];
+STR.newNoteH = ['Nota nuova: {x}', 'New note: {x}', 'Нова нота: {x}'];
+STR.newNoteO = ['È nell’ottava del Do {o}, contando i Do da sinistra. Suonala due volte.', 'It’s in the octave of the {o} Do, counting Dos from the left. Play it twice.', 'Вона в октаві {o} Do, якщо рахувати Do зліва. Зіграй її двічі.'];

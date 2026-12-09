@@ -431,15 +431,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796832735';
+const APP_V = '1796833254';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796832735"></script>
-<script src="curriculum.en.js?v=1796832735"></script>
-<script src="curriculum.uk.js?v=1796832735"></script>
-<script src="curriculum.js?v=1796832735"></script>
+<script src="i18n.js?v=1796833254"></script>
+<script src="curriculum.en.js?v=1796833254"></script>
+<script src="curriculum.uk.js?v=1796833254"></script>
+<script src="curriculum.js?v=1796833254"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -585,7 +585,7 @@ function todayPlan() {
     const news = ni < 0 ? [] : list.slice(ni, ni + (beginner ? 3 : items.length > 1 ? 1 : 2)).filter(x => !x.imported);   // all'inizio tre lezioni del Livello 0, poi una o due
     news.forEach(nx => items.push({ ref:nx.id, kind:nx.goal ? 'goal' : 'new', min:6 }));
     if (!beginner && drillPool().length >= 3) items.push({ ref:'drill', kind:'drill', min:2 });
-    const sp = list.filter(x => x.song && x.part >= 0).sort((a, b) => (P.prog[a.id] || 0) - (P.prog[b.id] || 0))[0];
+    const sp = beginner ? null : list.filter(x => x.song && x.part >= 0 && freshIn(compile(x)).length <= 2).sort((a, b) => (P.prog[a.id] || 0) - (P.prog[b.id] || 0))[0];
     if (sp) items.push({ ref:sp.id, kind:'prize', min:4 });
     P.session = { date:today(), v:2, items, done:P.session?.date === today() ? P.session.done : [] }; saveP();
   }
@@ -953,6 +953,7 @@ function start(i) {
   else if (typeof i === 'object') { cur = i; idx = prevIdx; }
   else cur = allLessons()[i];
   cur.st = cur.st0 ? cur.st0.map(x => ({ ...x })) : compile(cur);
+  if (!cur.repair && cur.id !== 'drill' && (mode === 'wait' || !canTime())) introNew();
   if (!cur.repair) { pending = null; history.replaceState(null, '', i === 'drill' ? '#allenamento' : `#lezione-${i}`); }
   stopTimed(); cancelHold(true); endTour(true); stopAnim(); animKey = null; lastTx = null; lastHead = null; viewOff = null; lastAct = 0; step = 0; hit = new Set(); wrongKeys.clear(); errors = 0; burst = -1; combo = 0; bestCombo = 0; lessonXp = 0; errSteps.clear(); stepErr = 0;
   $('#base').hidden = !(cur.song || cur.acc); baseLabel();
@@ -967,6 +968,18 @@ function start(i) {
   buildKeys(); render();
   if (typeof i === 'number' && !cur.imported && LEVELS[cur.level]?.lessons[0] && 'l-' + slug(LEVELS[cur.level].lessons[0].t) === cur.id && !(P.seenLv ||= {})[cur.level]) { P.seenLv[cur.level] = true; saveP(); showLevelIntro(cur.level); }
   if (tm && mode !== 'wait') { setTip(t('timedTip'), true); beginTimed(); }
+}
+// Metodo: nessuna nota mai vista. Le note mai suonate si presentano prima dell'esercizio (dove sta, sul pentagramma) e si suonano due volte
+const known = m => P.err?.[m]?.[0] > 0;
+const freshIn = st => [...new Set(st.flatMap(s => s.need || []))].filter(m => !known(m)).sort((a, b) => a - b);
+function introNew() {
+  const intro = freshIn(cur.st).flatMap(m => {
+    const ic = { h:t('newNoteH', { x:NAMES[m % 12] }), p:`${WHERE[m % 12]} ${t('newNoteO', { o:L10N.ord(Math.floor((m - 36) / 12) + 1) })}`, staff:true };
+    return [{ need:[m], dur:1, ic }, { need:[m], dur:1, ic }];
+  });
+  if (!intro.length) return;
+  intro.forEach((s, i) => s.beat = i); cur.st.forEach(s => { if (s.beat !== undefined) s.beat += intro.length; });
+  cur.st = intro.concat(cur.st);
 }
 function buildKeys() {
   const used = cur.st.flatMap(s => s.need || []);
@@ -1182,7 +1195,7 @@ function endTour(silent) {
   cur.st[step]?.next ? advance() : render();   // scheda solo teoria: dopo il tutorial si passa direttamente all'esercizio
 }
 function render() {
-  const s = cur.st[step] || {}, card = cur.cards?.[s.card], blind = !!(cur.read || card?.read) && stepErr < 2,   /* lettura: niente tasto né nome; dopo 2 errori sulla stessa nota si mostra il tasto */ names = showNames && !card?.hideNames && !cur.hideNames && !cur.read && !card?.read;
+  const s = cur.st[step] || {}, card = s.ic || cur.cards?.[s.card], blind = !!(cur.read || card?.read) && stepErr < 2 && !s.ic,   /* lettura: niente tasto né nome; dopo 2 errori sulla stessa nota si mostra il tasto */ names = showNames && !card?.hideNames && !cur.hideNames && (!!s.ic || (!cur.read && !card?.read));
   clearTimeout(idleT);
   const ak = card?.anim && !timed ? cur.id + ':' + s.card : null;   // la scheda cambia: parte la sua animazione
   if (ak !== animKey) { animKey = ak; if (tour && tour.key !== ak) endTour(true); if (ak && !cur.toured?.has(ak)) requestAnimationFrame(() => startTour(card.anim, ak)); }
@@ -1218,7 +1231,7 @@ function render() {
   $('#staffwrap').hidden = !showStaff;
   if (showStaff) drawStaff(names);
   $('#say').innerHTML = sayText(s, names);
-  const q = $('#quiz'); q.hidden = !((cur.quiz || card?.quiz) && s.need);   // «Che nota è?»: rispondi col nome (o suonando il tasto)
+  const q = $('#quiz'); q.hidden = !((cur.quiz || card?.quiz) && s.need && !s.ic);   // «Che nota è?»: rispondi col nome (o suonando il tasto)
   if (!q.hidden) {
     q.innerHTML = WK.map(pc => `<button data-pc="${pc}">${NAMES[pc]}</button>`).join('');
     q.querySelectorAll('button').forEach(b => b.onclick = () => { const pc = +b.dataset.pc, tg = s.need.find(n => !hit.has(n)) ?? s.need[0]; noteOn(tg - (tg % 12) + pc, 'screen'); });
@@ -1231,7 +1244,7 @@ function sayText(s, names) {
   const left = s.need.filter(m => !hit.has(m));
   if (!left.length) return timed ? t('goOn') : '';
   const nm = left.map(m => names ? (s.flats?.includes(m) ? FLATN[m % 12] : NAMES[m % 12]) : '?').join(' ');
-  const f = s.need.length === 1 && s.finger && !(cur.read && stepErr < 2) ? t('finger', { n:s.finger, f:FINGER[s.finger] }) : '';   // lettura: il dito svelerebbe la nota
+  const f = s.need.length === 1 && s.finger && !(cur.read && stepErr < 2 && !s.ic) ? t('finger', { n:s.finger, f:FINGER[s.finger] }) : '';   // lettura: il dito svelerebbe la nota
   if (s.need.length > 1) return t('together', { x:nm }) + (s.dur >= 1.5 ? t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }) : '') + (micOn ? t('micOne') : '');
   const hold = s.dur >= 1.5 ? t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }) : '';   // note lunghe: quanto tenere
   return (names ? t('playNote', { x:nm, f }) : t('which', { f })) + hold;
