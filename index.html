@@ -434,15 +434,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796836390';
+const APP_V = '1796837445';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796836390"></script>
-<script src="curriculum.en.js?v=1796836390"></script>
-<script src="curriculum.uk.js?v=1796836390"></script>
-<script src="curriculum.js?v=1796836390"></script>
+<script src="i18n.js?v=1796837445"></script>
+<script src="curriculum.en.js?v=1796837445"></script>
+<script src="curriculum.uk.js?v=1796837445"></script>
+<script src="curriculum.js?v=1796837445"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -962,7 +962,7 @@ function songSteps(so, diff) {
 
 // ===== Lezione =====
 let cur = null, idx = -1, step = 0, hit = new Set(), errors = 0, wrongKeys = new Set(), burst = -1, combo = 0, bestCombo = 0, lessonXp = 0;
-let earAt = -1, errSteps = new Set(), stepErr = 0, pending = null, idleT = 0, doneAt = 0;
+let pace = [], paceT = 0, paceDur = 0, earAt = -1, errSteps = new Set(), stepErr = 0, pending = null, idleT = 0, doneAt = 0;
 const multOf = c => c >= 20 ? 3 : c >= 8 ? 2 : 1;
 function lessonPos(x) {
   const ls = LEVELS[x.level]?.lessons.filter(y => !y.opt) || [], k = ls.findIndex(y => 'l-' + slug(y.t) === x.id);
@@ -978,7 +978,7 @@ function start(i) {
   if (cur.goal && !cur.imported && P.prog[cur.id] > 0 && !P.timed?.[cur.id] && canTime() && mode === 'wait') { mode = 't70'; setTimeout(() => setTip(t('goalTimedTip'), true), 50); }   // il brano del livello va suonato anche A tempo
   if (!cur.cards && !cur.repair && cur.id !== 'drill' && (mode === 'wait' || !canTime())) introNew();   // le lezioni con schede spiegano già le loro note
   if (!cur.repair) { pending = null; history.replaceState(null, '', i === 'drill' ? '#allenamento' : `#lezione-${i}`); }
-  stopTimed(); cancelHold(true); endTour(true); stopAnim(); animKey = null; lastTx = null; lastHead = null; viewOff = null; lastAct = 0; step = 0; hit = new Set(); wrongKeys.clear(); errors = 0; burst = -1; combo = 0; bestCombo = 0; lessonXp = 0; errSteps.clear(); stepErr = 0; earAt = -1;
+  stopTimed(); cancelHold(true); endTour(true); stopAnim(); animKey = null; lastTx = null; lastHead = null; viewOff = null; lastAct = 0; step = 0; hit = new Set(); wrongKeys.clear(); errors = 0; burst = -1; combo = 0; bestCombo = 0; lessonXp = 0; errSteps.clear(); stepErr = 0; earAt = -1; pace = []; paceT = 0;
   $('#base').hidden = !(cur.song || cur.acc); baseLabel();
   setLevel(cur.L);
   $('#home-view').hidden = true; $('#player').hidden = false; $('#done').hidden = true;
@@ -1400,6 +1400,9 @@ function advance(m) {
   const s = cur.st[step];
   if (!timed && !s.next) moveDur = s.dur >= 2 ? 0 : 0.18;   // nota piena: scatto alla successiva; nota vuota: la linea ci è già arrivata tenendo premuto
   if (!s.next) {
+    const now = performance.now();   // il tuo battito: intervallo tra due semiminime giuste di fila
+    if (paceT && paceDur === 1 && now - paceT < 2000) { pace.push(now - paceT); if (pace.length > 6) pace.shift(); }
+    paceT = now; paceDur = hold ? 0 : s.dur;
     (s.need || []).forEach(n => (P.err[n] ||= [0, 0])[0]++);   // tentativi riusciti per nota
     if (stepErr) setTip(cur.cards ? '' : cur.tip || '');
     stepErr = 0;
@@ -1417,7 +1420,8 @@ function advance(m) {
 // ===== Note vuote (minima, semibreve): vanno tenute premute per tutta la durata =====
 let hold = null;
 function startHold(s, m, src) {
-  const ms = s.dur * 60000 / (cur.bpm || 80), nx = cur.st[step + 1], v = viewFor(nx ? nx.beat : s.beat + s.dur);
+  const med = [...pace].sort((a, b) => a - b)[pace.length >> 1], beat = Math.max(300, Math.min(60000 / (cur.bpm || 100), pace.length ? med : Infinity));   // il battito è il tuo: quello delle ultime semiminime suonate
+  const ms = s.dur * beat, nx = cur.st[step + 1], v = viewFor(nx ? nx.beat : s.beat + s.dur);
   hold = { step, m, src, need:s.need.slice(), t0:performance.now(), ms, peak:0, v };
   render(); setTip(t('holdNow'), true);
   requestAnimationFrame(() => requestAnimationFrame(() => {   // dopo il render: la linea scorre per tutta la durata della nota
