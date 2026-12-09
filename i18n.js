@@ -296,7 +296,7 @@ const TOURS = {
     en:['Your left hand reads the lower staff, the bass clef.', 'Here the {c} below middle {c} sits in the second space from the bottom.', 'From there come {d}, {e}, {f} and {g}: left little finger on {c}.'],
     uk:['Ліва рука читає нижній нотний стан — басовий ключ.', 'Тут {c} під середнім стоїть у другому проміжку знизу.', 'Звідти йдуть {d}, {e}, {f} і {g}: лівий мізинець на {c}.'] },
   intervals:{
-    it:['Per leggere più in fretta, guarda la distanza tra le note.', 'Dal {c} al {d}: il tasto accanto. È una seconda.', 'Dal {c} al {e}: salti un tasto. È una terza: da linea a linea.', 'Poi la quarta e la quinta: salti due e tre tasti.'],
+    it:['Per leggere più in fretta, guarda la distanza tra le note.', 'Dal {c} al {d}: il tasto bianco accanto. È una seconda.', 'Dal {c} al {e}: salti un tasto bianco. È una terza: da linea a linea.', 'Poi la quarta e la quinta: salti due e tre tasti bianchi.'],
     en:['To read faster, look at the distance between notes.', 'From {c} to {d}: the next key. That’s a second.', 'From {c} to {e}: skip one key. That’s a third: line to line.', 'Then the fourth and the fifth: skip two and three keys.'],
     uk:['Щоб читати швидше, дивись на відстань між нотами.', 'Від {c} до {d}: сусідня клавіша. Це секунда.', 'Від {c} до {e}: пропусти одну клавішу. Це терція: з лінії на лінію.', 'Далі кварта й квінта: пропусти дві й три клавіші.'] },
   sharp:{
