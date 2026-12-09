@@ -196,7 +196,7 @@ const STR = {
   hNear:['Quasi: hai preso il tasto vicino. Un dito per tasto, dita curve.', 'Close: you hit the key next door. One finger per key, fingers curved.', 'Майже: ти натиснув сусідню клавішу. Один палець на клавішу, пальці заокруглені.'],
   useF:[' Usa il dito {n}.', ' Use finger {n}.', ' Грай пальцем {n}.'],
   repT:['Ripara gli errori', 'Fix the mistakes', 'Виправ помилки'],
-  repSub:['Tratto {a} di {b} · pulito {r} su {c}', 'Passage {a} of {b} · clean {r} of {c}', 'Фрагмент {a} з {b} · без помилок {r} з {c}'],
+  repSub:['Tratto {a} di {b}', 'Passage {a} of {b}', 'Фрагмент {a} з {b}'],
   rep0:['Qui avevi sbagliato. Suona lento: conta la precisione, non la velocità.', 'This is where you slipped. Play slowly: accuracy is what counts, not speed.', 'Тут була помилка. Грай повільно: важить точність, а не швидкість.'],
   repLast:['Ultima volta, senza nomi delle note.', 'One last time, without note names.', 'Останній раз, без назв нот.'],
   repMid:['Bene. Ancora, senza errori.', 'Good. Again, with no mistakes.', 'Добре. Ще раз, без помилок.'],
