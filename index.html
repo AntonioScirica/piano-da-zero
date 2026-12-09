@@ -431,15 +431,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796832624';
+const APP_V = '1796832735';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796832624"></script>
-<script src="curriculum.en.js?v=1796832624"></script>
-<script src="curriculum.uk.js?v=1796832624"></script>
-<script src="curriculum.js?v=1796832624"></script>
+<script src="i18n.js?v=1796832735"></script>
+<script src="curriculum.en.js?v=1796832735"></script>
+<script src="curriculum.uk.js?v=1796832735"></script>
+<script src="curriculum.js?v=1796832735"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -973,7 +973,7 @@ function buildKeys() {
   const span = innerWidth < 760 ? 17 : 24;   // solo le ottave che servono: tasti larghi, leggibili da lontano
   let lo = used.length ? Math.min(...used) : 48, hi = used.length ? Math.max(...used) : 72;
   lo -= lo % 12; hi += (12 - hi % 12) % 12;
-  if (hi - lo < span) hi = lo + span;
+  if (hi - lo < span) { lo = Math.max(36, lo - 12); if (hi - lo < span) hi = lo + span; }   // prima un'ottava sotto: il Do della lezione non sta tutto a sinistra
   const kbd = $('#kbd'), whites = [];
   for (let m = lo; m <= hi; m++) if (!SHARP[m % 12]) whites.push(m);
   const w = 100 / whites.length;
