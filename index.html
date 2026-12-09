@@ -431,15 +431,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796224579';
+const APP_V = '1796832624';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796224579"></script>
-<script src="curriculum.en.js?v=1796224579"></script>
-<script src="curriculum.uk.js?v=1796224579"></script>
-<script src="curriculum.js?v=1796224579"></script>
+<script src="i18n.js?v=1796832624"></script>
+<script src="curriculum.en.js?v=1796832624"></script>
+<script src="curriculum.uk.js?v=1796832624"></script>
+<script src="curriculum.js?v=1796832624"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1182,7 +1182,7 @@ function endTour(silent) {
   cur.st[step]?.next ? advance() : render();   // scheda solo teoria: dopo il tutorial si passa direttamente all'esercizio
 }
 function render() {
-  const s = cur.st[step] || {}, card = cur.cards?.[s.card], blind = !!(cur.read || card?.read), names = showNames && !card?.hideNames && !cur.hideNames && !blind;
+  const s = cur.st[step] || {}, card = cur.cards?.[s.card], blind = !!(cur.read || card?.read) && stepErr < 2,   /* lettura: niente tasto né nome; dopo 2 errori sulla stessa nota si mostra il tasto */ names = showNames && !card?.hideNames && !cur.hideNames && !cur.read && !card?.read;
   clearTimeout(idleT);
   const ak = card?.anim && !timed ? cur.id + ':' + s.card : null;   // la scheda cambia: parte la sua animazione
   if (ak !== animKey) { animKey = ak; if (tour && tour.key !== ak) endTour(true); if (ak && !cur.toured?.has(ak)) requestAnimationFrame(() => startTour(card.anim, ak)); }
@@ -1231,7 +1231,7 @@ function sayText(s, names) {
   const left = s.need.filter(m => !hit.has(m));
   if (!left.length) return timed ? t('goOn') : '';
   const nm = left.map(m => names ? (s.flats?.includes(m) ? FLATN[m % 12] : NAMES[m % 12]) : '?').join(' ');
-  const f = s.need.length === 1 && s.finger && !cur.read ? t('finger', { n:s.finger, f:FINGER[s.finger] }) : '';   // lettura: il dito svelerebbe la nota
+  const f = s.need.length === 1 && s.finger && !(cur.read && stepErr < 2) ? t('finger', { n:s.finger, f:FINGER[s.finger] }) : '';   // lettura: il dito svelerebbe la nota
   if (s.need.length > 1) return t('together', { x:nm }) + (s.dur >= 1.5 ? t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }) : '') + (micOn ? t('micOne') : '');
   const hold = s.dur >= 1.5 ? t('hold', { n:String(s.dur).replace('.', LANG === 'en' ? '.' : ',') }) : '';   // note lunghe: quanto tenere
   return (names ? t('playNote', { x:nm, f }) : t('which', { f })) + hold;
@@ -1418,7 +1418,7 @@ function makeChunks(st, errSet) {
 const CLEAN = 3;   // un tratto è riparato dopo 3 volte di fila senza errori
 function startRepair() {
   const p = pending;
-  start({ t:t('repT'), repair:true, id:'repair', L:p.lesson.L, level:'', hideNames:p.rep === CLEAN - 1, read:p.lesson.read, quiz:p.lesson.quiz,
+  start({ t:t('repT'), repair:true, id:'repair', L:p.lesson.L, level:'', read:true, quiz:p.lesson.quiz,   /* ripara: solo la nota sullo spartito */
     sub:t('repSub', { a:p.ci + 1, b:p.chunks.length, r:p.rep, c:CLEAN }),
     tip:p.rep === 0 ? t('rep0') : p.rep === CLEAN - 1 ? t('repLast') : t('repMid'),
     st0:p.chunks[p.ci] });
