@@ -434,15 +434,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796835447';
+const APP_V = '1796835740';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796835447"></script>
-<script src="curriculum.en.js?v=1796835447"></script>
-<script src="curriculum.uk.js?v=1796835447"></script>
-<script src="curriculum.js?v=1796835447"></script>
+<script src="i18n.js?v=1796835740"></script>
+<script src="curriculum.en.js?v=1796835740"></script>
+<script src="curriculum.uk.js?v=1796835740"></script>
+<script src="curriculum.js?v=1796835740"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -974,6 +974,7 @@ function start(i) {
   else if (typeof i === 'object') { cur = i; idx = prevIdx; }
   else cur = allLessons()[i];
   cur.st = cur.st0 ? cur.st0.map(x => ({ ...x })) : compile(cur);
+  if (cur.st0) { let b = 0; cur.st.forEach(x => { x.dur ??= 1; x.beat = b; b += x.dur; }); }   // ripara: i tratti ripartono dal primo battito, sennò lo spartito resta vuoto
   if (cur.goal && !cur.imported && P.prog[cur.id] > 0 && !P.timed?.[cur.id] && canTime() && mode === 'wait') { mode = 't70'; setTimeout(() => setTip(t('goalTimedTip'), true), 50); }   // il brano del livello va suonato anche A tempo
   if (!cur.cards && !cur.repair && cur.id !== 'drill' && (mode === 'wait' || !canTime())) introNew();   // le lezioni con schede spiegano già le loro note
   if (!cur.repair) { pending = null; history.replaceState(null, '', i === 'drill' ? '#allenamento' : `#lezione-${i}`); }
@@ -1237,7 +1238,7 @@ function render() {
     const fg = !blind && targets.has(m) && ti >= 0 && fingers[ti] ? `<span class="fg">${esc(fingers[ti])}</span>` : '';
     const ord = m % 12 === 0 && m >= 36 && m <= 96 ? (m - 36) / 12 + 1 : 0;   // i Do della Melody 61 contati da sinistra
     const label = !SHARP[m % 12] && names ? NAMES[m % 12] + (ord ? `<small class="ord">${L10N.ord(ord)}</small>` : '') : '';
-    k.innerHTML = fg + (m === 60 ? '<span class="c4" aria-hidden="true"></span>' : '') + `<span>${label}</span>`;
+    k.innerHTML = fg + (m === 60 && !blind ? '<span class="c4" aria-hidden="true"></span>' : '') + `<span>${label}</span>`;
   });
   // testa
   const total = cur.st.length, practice = cur.st.filter(x => !x.next).length, done = cur.st.slice(0, step).filter(x => !x.next).length;
@@ -1482,7 +1483,7 @@ function makeChunks(st, errSet) {
     const a = Math.max(0, i - 2), b = Math.min(st.length - 1, i + 1), last = out[out.length - 1];
     if (last && a <= last.b + 1) last.b = Math.max(last.b, b); else out.push({ a, b });
   }
-  return out.map(({ a, b }) => st.slice(a, b + 1).filter(x => x.need).map(x => ({ need:x.need, finger:x.finger }))).filter(c => c.length);
+  return out.map(({ a, b }) => st.slice(a, b + 1).filter(x => x.need && !x.ic).map(x => ({ need:x.need, finger:x.finger, dur:x.dur, flats:x.flats, ndur:x.ndur }))).filter(c => c.length);
 }
 const CLEAN = 3;   // un tratto è riparato dopo 3 volte di fila senza errori
 function startRepair() {
