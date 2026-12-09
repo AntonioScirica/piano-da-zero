@@ -38,17 +38,20 @@ const LEVELS = [
     { t:'Contare fino a 4', cards:[
       { h:'La musica ha un battito', p:'Come il cuore: regolare. Si conta 1, 2, 3, 4 e si ricomincia. Ogni gruppo da 4 è una battuta, chiusa da una stanghetta.' },
       { h:'Impara e A tempo', p:'In Impara l\'app aspetta la nota giusta, senza fretta. In A tempo (menu in alto) la musica va avanti col click e conta il ritmo. Il brano finale di ogni livello va suonato anche A tempo.' },
-      { h:'La semiminima', p:'La nota piena con il gambo dura 1 battito. Suona il Do e conta nella testa, senza voce: uno, due, tre, quattro.', staff:true, play:'C4 C4 C4 C4 C4 C4 C4 C4', f:'1 1 1 1 1 1 1 1' } ]},
+      { anim:'rhy:q', g:'♩', h:'La semiminima', p:'La nota piena con il gambo dura 1 battito. Suona il Do e conta nella testa, senza voce: uno, due, tre, quattro.', staff:true, play:'C4 C4 C4 C4 C4 C4 C4 C4', f:'1 1 1 1 1 1 1 1' } ]},
     { t:'La minima', cards:[
-      { h:'La minima dura 2', p:'Testa vuota con il gambo: tieni premuto il tasto per 2 battiti. Conta "uno-due" mentre tieni giù.', staff:true, play:'C4:2 C4:2 D4:2 D4:2 E4:2 D4:2 C4:4', f:'1 1 2 2 3 2 1' } ]},
-    { t:'La semibreve', pos:'R', tip:'Testa vuota senza gambo: 4 battiti. Prova anche la modalità A tempo.', n:'C4 D4 E4:2 E4 D4 C4:2 C4:4 E4 D4 C4 D4 E4:2 D4:2 C4:4' },
+      { anim:'rhy:h', g:'𝅗𝅥', h:'La minima dura 2', p:'Testa vuota con il gambo: tieni premuto il tasto per 2 battiti. Conta "uno-due" mentre tieni giù.', staff:true, play:'C4:2 C4:2 D4:2 D4:2 E4:2 D4:2 C4:4', f:'1 1 2 2 3 2 1' } ]},
+    { t:'La semibreve', pos:'R', cards:[
+      { anim:'rhy:w', g:'𝅝', h:'La semibreve dura 4', p:'Testa vuota senza gambo: dura 4 battiti, una battuta intera. Tieni premuto e conta fino a 4.', staff:true, play:'C4 D4 E4:2 E4 D4 C4:2 C4:4 E4 D4 C4 D4 E4:2 D4:2 C4:4' } ]},
     { t:'La pausa', cards:[
-      { g:'𝄽 𝄼', h:'Anche il silenzio si conta', p:'Ogni figura ha la sua pausa: un tempo di silenzio è la pausa di semiminima, il segno a zig-zag come un fulmine; due tempi la pausa di minima, un rettangolino sopra la 3ª linea. Alza il dito ma continua a contare. In Impara si salta, A tempo va rispettata.', staff:true, play:'C4 r C4 r D4 r D4 r E4 E4 r:2 C4:4' } ]},
+      { anim:'rhy:r', g:'𝄽 𝄼', h:'Anche il silenzio si conta', p:'Ogni figura ha la sua pausa: un tempo di silenzio è la pausa di semiminima, il segno a zig-zag come un fulmine; due tempi la pausa di minima, un rettangolino sopra la 3ª linea. Alza il dito ma continua a contare. In Impara si salta, A tempo va rispettata.', staff:true, play:'C4 r C4 r D4 r D4 r E4 E4 r:2 C4:4' } ]},
     { t:'Ritmo misto', pos:'R', tip:'Usa A tempo 70% e conta i battiti nella testa.', n:'C4 D4 E4 C4 E4:2 E4:2 D4 D4 E4 D4 C4:4 E4 D4 C4:2 D4 E4 D4:2 C4 E4 D4:2 C4:4' },
-    { t:'Il punto e la croma', cards:[
-      { h:'Due note in un battito', g:'♪ ♫', p:'La croma da sola ha una codetta; due crome vicine si uniscono con una barra sopra (la travatura). Ognuna dura mezzo battito: due crome stanno in un battito. Pensa "1 e 2 e": la seconda croma cade sulla "e".', staff:true, play:'C4:.5 C4:.5 D4:.5 D4:.5 E4 C4 C4:.5 D4:.5 E4:.5 D4:.5 C4:2', f:'1 1 2 2 3 1 1 2 3 2 1' },
-      { h:'Il punto allunga', p:'Un punto dopo la nota la allunga di metà: la semiminima col punto dura un battito e mezzo, e spesso è seguita da una croma che chiude il battito.', staff:true, play:'E4 E4 D4:1.5 C4:.5 D4:2 E4 D4 C4:1.5 D4:.5 C4:2', f:'3 3 2 1 2 3 2 1 2 1' } ]},
-    { t:'Prime crome', pos:'R', tip:'Usa A tempo 70%: le crome vanno a due a due nel battito.', n:'C4:.5 D4:.5 E4 E4 D4 C4:.5 D4:.5 E4 D4:2 E4 D4:1.5 C4:.5 D4 E4:.5 D4:.5 D4 C4:2' },
+    { t:'La croma', pos:'R', cards:[
+      { anim:'rhy:e', g:'♪ ♫', h:'La croma', p:'La croma da sola ha una codetta; due crome vicine si uniscono con una barra sopra. Ognuna dura mezzo battito: due crome stanno in un battito.', staff:true, play:'C4:.5 C4:.5 D4:.5 D4:.5 E4 C4 C4:.5 D4:.5 E4:.5 D4:.5 C4:2' } ]},
+    { t:'Prime crome', pos:'R', tip:'Solo semiminime e crome: le crome vanno a due a due nel battito.', n:'C4:.5 D4:.5 E4 E4 D4 C4:.5 D4:.5 E4 D4:2 E4:.5 D4:.5 C4:.5 D4:.5 E4 D4 C4:.5 D4:.5 E4:.5 D4:.5 C4:2' },
+    { t:'Il punto', pos:'R', cards:[
+      { anim:'rhy:dq', g:'♩.', h:'Il punto', p:'Un punto dopo la nota la allunga di metà: la semiminima col punto dura un battito e mezzo, e di solito la segue una croma che completa il battito.', staff:true, play:'E4 E4 D4:1.5 C4:.5 D4:2 E4 D4 C4:1.5 D4:.5 C4:2' } ]},
+    { t:'Note col punto', pos:'R', tip:'Semiminima col punto e croma: un battito e mezzo, poi mezzo.', n:'C4:1.5 D4:.5 E4 E4 D4:1.5 C4:.5 D4:2 E4:1.5 D4:.5 C4 D4 E4:1.5 D4:.5 C4:2' },
     { t:'Prima marcia', goal:true, pos:'R', bpm:84, tip:'Brano originale con la base, solo Do Re Mi: minime, semiminime e semibrevi.',
       n:'C4:2 E4:2 D4:2 E4:2 D4 E4 D4:2 C4:4 E4 D4 E4:2 D4 C4 D4:2 E4 D4 E4 D4 E4:2 D4:2 C4:4',
       acc:'C . . . G . . C C . . F . . C . . . G . C' } ]},
@@ -98,7 +101,7 @@ const LEVELS = [
       { h:'Do Re Mi Fa Sol in alto', p:'Linea e spazio si alternano come sempre: Do nel 3° spazio, Re sulla 4ª linea, Mi nel 4° spazio, Fa sulla 5ª linea, Sol appena sopra.', staff:true, play:'C5 D5 E5 F5 G5 G5 F5 E5 D5 C5' } ]},
     { t:'Che nota è? In alto', opt:true, quiz:true, read:true, tip:'Guarda dove sta la nota sul pentagramma e tocca il suo nome. Puoi anche suonarla.', n:'C5 E5 D5 G5 F5 C5 E5 G5 D5 F5:3' },
     { t:'Il tempo in 3/4', cards:[
-      { h:'Contare fino a 3', p:'Non tutta la musica conta fino a 4: il valzer conta 1, 2, 3. I due numeri all\'inizio (3/4) dicono quanti battiti ha ogni battuta. La minima col punto dura 3 battiti: una battuta intera.', staff:true, play:'C4 E4 G4 G4:3 F4 D4 B3 C4:3', f:'1 3 5 5 4 2 1 1' },
+      { anim:'rhy:34', h:'Contare fino a 3', p:'Non tutta la musica conta fino a 4: il valzer conta 1, 2, 3. I due numeri all\'inizio (3/4) dicono quanti battiti ha ogni battuta. La minima col punto dura 3 battiti: una battuta intera.', staff:true, play:'C4 E4 G4 G4:3 F4 D4 B3 C4:3', f:'1 3 5 5 4 2 1 1' },
       { h:'L\'anacrusi', p:'Alcuni brani partono prima della prima battuta piena: quelle note sono in levare, l\'anacrusi. "Tanti auguri" parte così: "Tan-ti" viene prima della stanghetta, "au-" cade sul primo battito.', staff:true, play:'G4:.5 G4:.5 A4 G4 C5 B4:2', f:'1 1 2 1 4 3' } ]},
     { t:'Primo valzer', pos:'R', time:'3/4', bpm:96, tip:'In 3/4: un battito forte e due leggeri. Prova A tempo.', n:'C4 E4 G4 G4:3 F4 E4 D4 D4:3 E4 F4 G4 E4 D4 C4 D4:3 C4:3' },
     { t:'Tanti auguri', time:'3/4', pickup:1, tip:'In 3/4 con l\'anacrusi: "Tan-ti" prima della battuta. Salti d\'ottava: sposta tutta la mano.', n:'G4:.5 G4:.5 A4 G4 C5 B4:2 G4:.5 G4:.5 A4 G4 D5 C5:2 G4:.5 G4:.5 G5 E5 C5 B4 A4 F5:.5 F5:.5 E5 C5 D5 C5:3', f:'1 1 2 1 4 3 1 1 2 1 5 4 1 1 5 4 3 2 1 5 5 4 2 3 2' },

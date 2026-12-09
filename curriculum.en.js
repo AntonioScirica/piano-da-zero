@@ -67,14 +67,17 @@ CURR_TR.en = {
       { h:'The quarter note', p:'A filled-in note with a stem lasts 1 beat. Play Do and count in your head, silently: one, two, three, four.' } ]},
     'l-la-minima':{ t:'The half note', cards:[
       { h:'A half note lasts 2', p:'Hollow head with a stem: hold the key down for 2 beats. Count “one-two” while you hold it.' } ]},
-    'l-la-semibreve':{ t:'The whole note', tip:'Hollow head, no stem: 4 beats. Try In time mode too.' },
+    'l-la-semibreve':{ t:'The whole note', cards:[
+      { h:'The whole note lasts 4', p:'Hollow head, no stem: it lasts 4 beats, a whole bar. Hold the key and count to 4.' } ]},
     'l-la-pausa':{ t:'The rest', cards:[
       { h:'Silence counts too', p:'Every note value has its rest: one beat of silence is a quarter rest, the zig-zag like a lightning bolt; two beats a half rest, a small block on the 3rd line. Lift your finger but keep counting. In Learn it’s skipped; In time you must wait it out.' } ]},
     'l-ritmo-misto':{ t:'Mixed rhythm', tip:'Use In time 70% and count the beats in your head.' },
-    'l-il-punto-e-la-croma':{ t:'The dot and the eighth note', cards:[
-      { h:'Two notes in one beat', p:'A single eighth note has a flag; two neighbours are joined by a bar on top (a beam). Each lasts half a beat: two eighths fit in one beat. Think “1 and 2 and”: the second eighth falls on the “and”.' },
-      { h:'The dot makes it longer', p:'A dot after a note adds half its value: a dotted quarter lasts a beat and a half, and is often followed by an eighth that completes the beat.' } ]},
-    'l-prime-crome':{ t:'First eighth notes', tip:'Use In time 70%: eighth notes go two by two in each beat.' },
+    'l-la-croma':{ t:'The eighth note', cards:[
+      { h:'The eighth note', p:'A single eighth note has a flag; two neighbours are joined by a bar on top. Each lasts half a beat: two eighths fit in one beat.' } ]},
+    'l-il-punto':{ t:'The dot', cards:[
+      { h:'The dot', p:'A dot after a note makes it half as long again: a dotted quarter lasts one and a half beats, and an eighth note usually follows to complete the beat.' } ]},
+    'l-note-col-punto':{ t:'Dotted notes', tip:'Dotted quarter and eighth: one and a half beats, then half.' },
+    'l-prime-crome':{ t:'First eighth notes', tip:'Only quarter and eighth notes: eighths go two by two in each beat.' },
     'l-prima-marcia':{ t:'First March', tip:'An original piece with backing, only Do Re Mi: half, quarter and whole notes.' },
     'l-fa-e-sol':{ t:'Fa and Sol', tip:'Ring finger on Fa, little finger on Sol.' },
     'l-legato-e-staccato':{ t:'Legato and staccato', cards:[

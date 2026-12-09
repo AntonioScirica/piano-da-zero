@@ -359,6 +359,10 @@
   .thl { stroke:var(--lv); stroke-width:7; stroke-linecap:round; } .thl.sp { fill:color-mix(in srgb,var(--lv) 55%,transparent); stroke:none; } .thl.band { fill:color-mix(in srgb,var(--lv) 14%,transparent); stroke:none; } .tstx { font-size:24px; font-weight:800; fill:var(--ink); paint-order:stroke; stroke:var(--paper); stroke-width:6px; }
   .quiz { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; padding:10px 16px 14px; } .quiz[hidden] { display:none; } .quiz button { min-width:84px; min-height:56px; font-size:24px; font-weight:800; }
   #card .glyph { font-family:'Noto Music',serif; font-size:64px; line-height:1; margin-bottom:6px; }
+  .rbox { fill:none; stroke:var(--ink); stroke-width:4; } .rfill { fill:var(--lv); transform-box:fill-box; transform-origin:left center; animation:rgrow .7s var(--ease) both; } .rfill.alt { fill:color-mix(in srgb,var(--lv) 55%,#fff); }
+  .rgl { font-family:'Noto Music',serif; text-anchor:middle; fill:var(--ink); animation:fadein .5s ease-out both; } .rgl.plain { font-family:'Schibsted Grotesk',sans-serif; font-weight:900; }
+  .rlab { font-size:34px; font-weight:900; text-anchor:middle; fill:var(--ink); } .rlab.and { fill:var(--mute); animation:fadein .4s ease-out both; }
+  @keyframes rgrow { from { transform:scaleX(0); } to { transform:none; } }
   .tsig { font-family:'Schibsted Grotesk',sans-serif; font-weight:900; font-size:30px; text-anchor:middle; fill:var(--ink); }
   .beam { fill:var(--ink); } .beam.past { fill:#bdbbb4; }
   .tnote { animation:drop .7s cubic-bezier(.2,1.3,.4,1) both; } .tnote ellipse { fill:var(--ink); } .tnote text { font-size:24px; font-weight:800; text-anchor:middle; fill:var(--ink); }
@@ -435,15 +439,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796838259';
+const APP_V = '1796838964';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796838259"></script>
-<script src="curriculum.en.js?v=1796838259"></script>
-<script src="curriculum.uk.js?v=1796838259"></script>
-<script src="curriculum.js?v=1796838259"></script>
+<script src="i18n.js?v=1796838964"></script>
+<script src="curriculum.en.js?v=1796838964"></script>
+<script src="curriculum.uk.js?v=1796838964"></script>
+<script src="curriculum.js?v=1796838964"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -502,7 +506,7 @@ function compile(x) {
     const s = { ...token(t), ...extra };
     s.finger = fs[i] || (x.pos && s.need?.length === 1 ? AUTO_F[x.pos][s.need[0]] : undefined);
     steps.push(s); }); };
-  if (x.cards) x.cards.forEach((c, ci) => c.play ? add(c.play, c.f, { card:ci }) : steps.push({ card:ci, next:true }));
+  if (x.cards) x.cards.forEach((c, ci) => { steps.push({ card:ci, next:true }); if (c.play) add(c.play, c.f, { card:ci }); });   // prima la spiegazione a tutto schermo, poi l'esercizio
   else if (x.song) {
     const all = songSteps(x.song, songDiff), a = x.part < 0 ? 0 : x.part * PART, b = x.part < 0 ? all.length : a + PART;
     all.slice(a, b).forEach((g, i) => { const end = all[a + i + 1]?.tick ?? g.tick + x.song.div;
@@ -1011,7 +1015,7 @@ function symsOf(x, st) {
     if (s.need.some(m => m >= 72 && m <= 79)) o.add('nHigh'); if (s.need.some(m => m >= 48 && m < 60)) o.add('nBass'); });
   return o;
 }
-const TEACH = { q:['l-contare-fino-a-4'], h:['l-la-minima'], w:['l-la-semibreve'], e:['l-il-punto-e-la-croma', 'l-prime-crome'], dq:['l-il-punto-e-la-croma'], dh:['l-il-tempo-in-3-4'],
+const TEACH = { q:['l-contare-fino-a-4'], h:['l-la-minima'], w:['l-la-semibreve'], e:['l-la-croma', 'l-prime-crome'], dq:['l-il-punto', 'l-note-col-punto'], dh:['l-il-tempo-in-3-4'],
   r1:['l-la-pausa'], r2:['l-la-pausa'], sharp:['l-il-diesis'], flat:['l-il-bemolle'], key:['l-la-tonalita-di-sol'], ts3:['l-il-tempo-in-3-4', 'l-primo-valzer'], pickup:['l-il-tempo-in-3-4'],
   lead:['l-leggere-le-sigle'], chord:['l-cos-e-un-accordo'], hands:['l-due-mani-due-pentagrammi'], nHigh:['l-le-note-in-alto'], nBass:['l-la-chiave-di-basso'] };
 let detour = [], detourMsg = null;
@@ -1215,6 +1219,26 @@ const TUT = {
     () => { [60, 64, 67].forEach(m => tOn(m, 'glow')); tBracket([60, 64, 67], nm(0) + ' · ' + nm(4) + ' · ' + nm(7)); },
     () => { [60, 64, 67].forEach((m, i) => { tOn(m, 'soft'); tNote(m, 400, '', i * 350); }); tSText(440, 128, nm(0) + ' · ' + nm(4) + ' · ' + nm(7), 1100); }],
 };
+// ===== Tutorial dei ritmi: niente tastiera, il simbolo grande e una battuta di caselle che si riempiono =====
+const RB = { x:100, w:200, y:250, h:84 };
+function rBoxes(n = 4) { let h = ''; for (let i = 0; i < n; i++) h += `<rect class="rbox" x="${RB.x + i * RB.w}" y="${RB.y}" width="${RB.w}" height="${RB.h}"/><text class="rlab" x="${RB.x + i * RB.w + 26}" y="${RB.y + RB.h + 38}">${i + 1}</text>`; tFx(h); }
+function rFill(from, len, delay = 0, cls = '') { tFx(`<rect class="rfill ${cls}" x="${RB.x + from * RB.w + 6}" y="${RB.y + 6}" width="${len * RB.w - 12}" height="${RB.h - 12}" style="animation-delay:${delay}ms"/>`); }
+function rGl(g, beat, delay = 0, size = 70) { tFx(`<text class="rgl" x="${RB.x + beat * RB.w}" y="${RB.y - 22}" style="font-size:${size}px;animation-delay:${delay}ms">${g}</text>`); }
+function rAnd(beat, delay = 0) { tFx(`<text class="rlab and" x="${RB.x + beat * RB.w + 26}" y="${RB.y + RB.h + 38}" style="animation-delay:${delay}ms">e</text>`); }
+function rBig(g, plain) { tFx(`<text class="rgl ${plain ? 'plain' : ''}" x="500" y="${plain ? 230 : 250}" style="font-size:${plain ? 170 : 230}px">${g}</text>`); }
+Object.assign(TUT, {
+  'rhy:q':[() => rBig('♩'), () => { rBoxes(); [0, 1, 2, 3].forEach(i => { rFill(i, 1, i * 500); rGl('♩', i + .5, i * 500); }); }],
+  'rhy:h':[() => rBig('𝅗𝅥'), () => { rBoxes(); rFill(0, 2); rGl('𝅗𝅥', 1); rFill(2, 2, 1000); rGl('𝅗𝅥', 3, 1000); }],
+  'rhy:w':[() => rBig('𝅝'), () => { rBoxes(); rFill(0, 4); rGl('𝅝', 2); }],
+  'rhy:e':[() => rBig('♪'), () => rBig('♫'),
+    () => { rBoxes(); rFill(0, .5); rFill(.5, .5, 500, 'alt'); rGl('♫', .5); rAnd(.5, 500); rFill(1, 1, 1100); rGl('♩', 1.5, 1100); },
+    () => { rBoxes(); for (let i = 0; i < 4; i++) { rFill(i, .5, i * 600); rFill(i + .5, .5, i * 600 + 300, 'alt'); rGl('♫', i + .5, i * 600); rAnd(i + .5, i * 600 + 300); } }],
+  'rhy:dq':[() => rBig('♩.'), () => { rBoxes(); rFill(0, 1); rFill(1, .5, 700, 'alt'); rGl('♩.', .75); },
+    () => { rBoxes(); rFill(0, 1.5); rGl('♩.', .75); rFill(1.5, .5, 800, 'alt'); rGl('♪', 1.75, 800); rAnd(1.5, 800); rFill(2, 1, 1400); rGl('♩', 2.5, 1400); rFill(3, 1, 1900); rGl('♩', 3.5, 1900); }],
+  'rhy:r':[() => rBig('𝄽'), () => { rBoxes(); rFill(0, 1); rGl('♩', .5); rGl('𝄽', 1.5, 500); rFill(2, 1, 1000); rGl('♩', 2.5, 1000); rGl('𝄽', 3.5, 1500); },
+    () => rBig('𝄼'), () => { rBoxes(); rFill(0, 2); rGl('𝅗𝅥', 1); rGl('𝄼', 3, 900); }],
+  'rhy:34':[() => rBig('3/4', true), () => { rBoxes(3); [0, 1, 2].forEach(i => { rFill(i, 1, i * 500, i ? 'alt' : ''); rGl('♩', i + .5, i * 500); }); }, () => { rBoxes(3); rFill(0, 3); rGl('𝅗𝅥.', 1.5); }],
+});
 function tFing(m, n, delay) { tFx(`<g class="pill fing" style="animation-delay:${delay}ms"><circle cx="${tX(m)}" cy="${TK.top + 150}" r="26"/><text x="${tX(m)}" y="${TK.top + 159}">${n}</text></g>`); }
 function tourText(name, i) {
   const v = { c:nm(0), d:nm(2), e:nm(4), f:nm(5), g:nm(7), a:nm(9), b:nm(11), fs:nm(6), bb:FLATN[10] };
@@ -1231,6 +1255,7 @@ function startTour(name, key) {
     <div class="tut-art"><div class="tut-col"><svg id="tutStaff" viewBox="0 30 1000 270" aria-hidden="true"></svg>
       <svg id="tutKb" viewBox="0 -10 1000 ${TK.top + TK.wh + 145}" role="img" aria-label="${esc(card?.h || '')}"><defs><marker id="ahead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahead"/></marker></defs><g id="tkeys">${tutKeyboard()}</g><g id="tfx"></g>${mascot(tX(60), MY()).replace('class="masc ', 'id="masc" class="masc ')}</svg></div></div>
     <div class="tut-foot"><p id="tutTxt" aria-live="polite"></p><div class="tut-btns"><button id="tutBack">${icon('back')} ${t('tutBack')}</button><button class="primary" id="tutNext"></button></div></div>`;
+  if (name.startsWith('rhy:')) { $('#tutStaff').style.display = 'none'; $('#tkeys').style.display = 'none'; $('#masc').style.display = 'none'; $('#tutKb').setAttribute('viewBox', '60 0 880 400'); }   // ritmi: niente tastiera né pentagramma
   $('#tutClose').onclick = () => endTour();
   $('#tutBack').onclick = () => { if (tour.i > 0) { tour.i--; tourStep(); } };
   $('#tutNext').onclick = tutNext;
@@ -1286,10 +1311,12 @@ function render() {
   $('#bar').style.width = 100 * step / total + '%';
   // scena: scheda di teoria e/o pentagramma
   if (cur.ear && s.need && earAt !== step) { earAt = step; const ns = s.need; setTimeout(() => cur?.ear && ns.forEach(m => beep(m, .8)), 350); }   // a orecchio: l'app suona la nota da trovare
-  const showStaff = cur.ear ? false : !card || card.staff || !!s.need || (!!s.any && new Set(s.any.map(m => m % 12)).size === 1);   // il pentagramma solo quando c'è una nota da leggere
-  $('#stage').className = 'stage ' + (card ? (showStaff ? 'with-card' : 'card-only') : '');
-  $('#card').hidden = !card;
-  if (card) {
+  const panel = !!card && (!!s.next || !!s.ic);   // il testo si legge sulla sua schermata, non accanto all'esercizio
+  const showStaff = cur.ear || s.next ? false : !card || card.staff || !!s.need || (!!s.any && new Set(s.any.map(m => m % 12)).size === 1);   // il pentagramma solo quando c'è una nota da leggere
+  $('#stage').className = 'stage ' + (panel ? (showStaff ? 'with-card' : 'card-only') : '');
+  $('#card').hidden = !panel;
+  $('#kbd').style.display = $('.cue').style.display = s.next ? 'none' : '';   // schermata di sola lettura: niente tastiera
+  if (panel) {
     $('#card').innerHTML = `${card.g ? `<div class="glyph" aria-hidden="true">${esc(card.g)}</div>` : ''}<h2>${esc(card.h)}</h2><p>${esc(card.p)}</p>${card.anim ? `<button class="replay" id="replay">${icon('play')} ${t('tReplay')}</button>` : ''}${s.next ? `<button class="primary cont" id="cont">${t('next')} ${icon('arrow')}</button><p style="font-size:16px;color:var(--mute)">${t('anyKey')}</p>` : ''}`;
     if (s.next) $('#cont').onclick = () => advance();
     if ($('#replay')) $('#replay').onclick = () => startTour(card.anim, cur.id + ':' + s.card);

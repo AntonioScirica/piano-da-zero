@@ -394,3 +394,27 @@ STR.con_chord = ['gli accordi', 'chords', 'акорди'];
 STR.con_hands = ['le due mani insieme', 'both hands together', 'дві руки разом'];
 STR.con_nHigh = ['le note in alto', 'the high notes', 'високі ноти'];
 STR.con_nBass = ['la chiave di basso', 'the bass clef', 'басовий ключ'];
+// Tutorial dei ritmi (il simbolo grande e i battiti che si riempiono)
+Object.assign(TOURS, {
+  'rhy:q':{ it:['Questa è la semiminima: testa piena e gambo.', 'Dura 1 battito. Quattro semiminime riempiono la battuta: 1, 2, 3, 4.'],
+    en:['This is the quarter note: filled head and a stem.', 'It lasts 1 beat. Four quarter notes fill the bar: 1, 2, 3, 4.'],
+    uk:['Це четвертна нота: зафарбована голівка і штиль.', 'Вона триває 1 долю. Чотири четвертні заповнюють такт: 1, 2, 3, 4.'] },
+  'rhy:h':{ it:['Questa è la minima: testa vuota e gambo.', 'Dura 2 battiti: tieni premuto il tasto mentre conti 1-2. Due minime riempiono la battuta.'],
+    en:['This is the half note: hollow head and a stem.', 'It lasts 2 beats: hold the key while you count 1-2. Two half notes fill the bar.'],
+    uk:['Це половинна нота: порожня голівка і штиль.', 'Вона триває 2 долі: тримай клавішу, рахуючи 1-2. Дві половинні заповнюють такт.'] },
+  'rhy:w':{ it:['Questa è la semibreve: testa vuota, senza gambo.', 'Dura 4 battiti, tutta la battuta: tieni premuto e conta 1-2-3-4.'],
+    en:['This is the whole note: hollow head, no stem.', 'It lasts 4 beats, the whole bar: hold the key and count 1-2-3-4.'],
+    uk:['Це ціла нота: порожня голівка, без штиля.', 'Вона триває 4 долі, цілий такт: тримай клавішу й рахуй 1-2-3-4.'] },
+  'rhy:e':{ it:['Questa è la croma: come la semiminima, ma con una codetta.', 'Due crome vicine si scrivono unite da una barra: sono sempre due crome.', 'Ogni croma dura mezzo battito: due crome riempiono un battito, come una semiminima.', 'Si conta «1 e 2 e 3 e 4 e»: una croma sul numero, una sulla «e».'],
+    en:['This is the eighth note: like a quarter note, but with a flag.', 'Two eighth notes side by side are joined by a bar: they are still two eighth notes.', 'Each eighth lasts half a beat: two of them fill one beat, like a quarter note.', 'Count “1 and 2 and 3 and 4 and”: one eighth on the number, one on the “and”.'],
+    uk:['Це восьма нота: як четвертна, але з прапорцем.', 'Дві восьмі поруч з’єднують рискою: це ті самі дві восьмі.', 'Кожна восьма триває пів долі: дві восьмі заповнюють долю, як одна четвертна.', 'Рахуй «раз і два і три і чотири і»: одна восьма на число, друга на «і».'] },
+  'rhy:dq':{ it:['Un punto dopo la nota la allunga di metà del suo valore.', 'La semiminima vale 1 battito; col punto vale 1 e mezzo.', 'Di solito la segue una croma, che completa il secondo battito.'],
+    en:['A dot after a note makes it half as long again.', 'A quarter note is 1 beat; with the dot it is 1 and a half.', 'An eighth note usually follows, completing the second beat.'],
+    uk:['Крапка після ноти подовжує її на половину тривалості.', 'Четвертна — 1 доля; з крапкою — півтори.', 'Зазвичай за нею йде восьма, що доповнює другу долю.'] },
+  'rhy:r':{ it:['Questo zig-zag è la pausa di semiminima: un battito di silenzio.', 'Suoni sul battito pieno e alzi il dito sul battito vuoto: suono, silenzio, suono, silenzio.', 'Questo rettangolino sopra la linea è la pausa di minima: 2 battiti di silenzio.', 'Una minima suonata, poi due battiti di silenzio.'],
+    en:['This zig-zag is the quarter rest: one beat of silence.', 'Play on the filled beat and lift your finger on the empty one: sound, silence, sound, silence.', 'This small block on the line is the half rest: 2 beats of silence.', 'One half note played, then two beats of silence.'],
+    uk:['Цей зигзаг — четвертна пауза: одна доля тиші.', 'Грай на заповненій долі й піднімай палець на порожній: звук, тиша, звук, тиша.', 'Цей прямокутник на лінії — половинна пауза: 2 долі тиші.', 'Одна половинна нота, потім дві долі тиші.'] },
+  'rhy:34':{ it:['3/4 all’inizio vuol dire: 3 battiti in ogni battuta.', 'Si conta 1, 2, 3: il primo è il più forte, come nel valzer.', 'La minima col punto dura 3 battiti: riempie tutta la battuta.'],
+    en:['3/4 at the start means: 3 beats in every bar.', 'Count 1, 2, 3: the first is the strongest, like a waltz.', 'A dotted half note lasts 3 beats: it fills the whole bar.'],
+    uk:['3/4 на початку означає: 3 долі в кожному такті.', 'Рахуй 1, 2, 3: перша найсильніша, як у вальсі.', 'Половинна з крапкою триває 3 долі: заповнює весь такт.'] },
+});
