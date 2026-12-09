@@ -222,7 +222,7 @@
   .sl.bar { stroke-width:1.6; }
   #rollin, #head { transition:transform .35s var(--ease); } #rollin.live, #head.live { transition:none; }
   .playhead { stroke:var(--lv); stroke-width:4; } .playtip { fill:var(--lv); }
-  .sym { font-size:24px; font-weight:900; fill:var(--ink); } .sym.past { fill:#bdbbb4; } .stem.past, .sl.past { stroke:#bdbbb4; }
+  .sym { font-family:'Schibsted Grotesk',sans-serif; font-size:30px; font-weight:900; fill:var(--ink); } .sym.past { fill:#bdbbb4; } .stem.past, .sl.past { stroke:#bdbbb4; }
   .note { fill:var(--ink); } .note.past { fill:#bdbbb4; } .note.hit { fill:var(--lv); stroke:var(--ink); stroke-width:2; }
   .halo { fill:none; stroke:var(--lv); }
   .pulse { fill:none; stroke:var(--lv); stroke-width:3; transform-box:fill-box; transform-origin:center; animation:pulse 1.8s var(--ease) infinite; }
@@ -435,15 +435,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796837675';
+const APP_V = '1796837783';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796837675"></script>
-<script src="curriculum.en.js?v=1796837675"></script>
-<script src="curriculum.uk.js?v=1796837675"></script>
-<script src="curriculum.js?v=1796837675"></script>
+<script src="i18n.js?v=1796837783"></script>
+<script src="curriculum.en.js?v=1796837783"></script>
+<script src="curriculum.uk.js?v=1796837783"></script>
+<script src="curriculum.js?v=1796837783"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -977,7 +977,7 @@ function start(i) {
   cur.st = cur.st0 ? cur.st0.map(x => ({ ...x })) : compile(cur);
   if (cur.st0) { let b = 0; cur.st.forEach(x => { x.dur ??= 1; x.beat = b; b += x.dur; }); }   // ripara: i tratti ripartono dal primo battito, sennò lo spartito resta vuoto
   if (cur.goal && !cur.imported && P.prog[cur.id] > 0 && !P.timed?.[cur.id] && canTime() && mode === 'wait') { mode = 't70'; setTimeout(() => setTip(t('goalTimedTip'), true), 50); }   // il brano del livello va suonato anche A tempo
-  if (!cur.cards && !cur.repair && cur.id !== 'drill') introSym();   // nessun simbolo mai spiegato: pause, figure, alterazioni, armatura, 3/4…
+  if (!cur.cards && !cur.repair && cur.id !== 'drill' && (mode === 'wait' || !canTime())) introSym();   // nessun simbolo mai spiegato: pause, figure, alterazioni, armatura, 3/4…
   if (!cur.cards && !cur.repair && cur.id !== 'drill' && (mode === 'wait' || !canTime())) introNew();   // le lezioni con schede spiegano già le loro note
   if (!cur.repair) { pending = null; history.replaceState(null, '', i === 'drill' ? '#allenamento' : `#lezione-${i}`); }
   stopTimed(); cancelHold(true); endTour(true); stopAnim(); animKey = null; lastTx = null; lastHead = null; viewOff = null; lastAct = 0; step = 0; hit = new Set(); wrongKeys.clear(); errors = 0; burst = -1; combo = 0; bestCombo = 0; lessonXp = 0; errSteps.clear(); stepErr = 0; earAt = -1; pace = []; paceT = 0;
@@ -1674,7 +1674,7 @@ function backing(s, i) {
 // ===== Modalità "A tempo" =====
 let mode = store.get('mode', 'wait'), timed = null, calib = null;
 const WIN = 300, GOOD = 160, PERF = 80;   // finestre di giudizio in ms
-const canTime = () => !!cur && !cur.cards && !cur.repair && !cur.notime && (!cur.practice || cur.timedOk) && cur.id !== 'drill' && cur.st.every(x => x.need || x.rest);
+const canTime = () => !!cur && !cur.cards && !cur.repair && !cur.notime && (!cur.practice || cur.timedOk) && cur.id !== 'drill' && cur.st.every(x => x.need || x.rest || x.ic);   // le schede di presentazione non tolgono stanghette e A tempo
 const latOf = src => (P.lat || {})[src === 'mic' ? 'mic' : 'midi'] ?? (src === 'mic' ? 100 : 20);
 function stopTimed() {
   if (!timed) return;

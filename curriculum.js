@@ -205,7 +205,7 @@ const LEVELS = [
     { t:'Canzone in sigle', goal:true, lead:true, bpm:84, tip:'Brano originale: leggi melodia e sigle insieme, la base suona con te.',
       n:'C3+G4 E4 E4 G4 G2+D4:2 B3:2 A2+C4 E4 E4 A4 F2+A4:2 G4:2 C3+G4 E4 G4 C5 G2+B4:2 A4 G4 F2+A4 G4 F4 D4 C3+C4:4',
       acc:'C . . . G . Am . . . F . C . . . G . . F . . . C' },
-    { t:'Oh when the saints', lead:true, pos:'R', bpm:100, tip:'Canzone popolare americana: leggi melodia e sigle, la base suona gli accordi.', n:'r C4 E4 F4 G4:4 r C4 E4 F4 G4:4 r C4 E4 F4 G4:2 E4:2 C4:2 E4:2 D4:4 r E4 E4 D4 C4:3 C4 E4:2 G4:2 G4 F4:3 r E4 F4 G4 E4:2 C4:2 D4:4 C4:4', acc:'. . . . C . . . . . . . . . C . . . G . . . . C . . . . F . . . . C . G C' },
+    { t:'Oh when the saints', lead:true, pos:'R', pickup:3, bpm:100, tip:'Canzone popolare americana: leggi melodia e sigle, la base suona gli accordi.', n:'C4 E4 F4 G4:4 r C4 E4 F4 G4:4 r C4 E4 F4 G4:2 E4:2 C4:2 E4:2 D4:4 r E4 E4 D4 C4:3 C4 E4:2 G4:2 G4 F4:3 r E4 F4 G4 E4:2 C4:2 D4:4 C4:4', acc:'. . . C . . . . . . . . . C . . . G . . . . C . . . . F . . . . C . G C' },
     { t:'Accompagnati con le sigle', lead:true, bpm:76, tip:'Solo sigle: accordo a destra e basso a sinistra, tenuti 4 battiti. Prova A tempo.', n:'C3+C4+E4+G4:4 G2+B3+D4+G4:4 A2+A3+C4+E4:4 F2+A3+C4+F4:4 C3+C4+E4+G4:4 G2+B3+D4+G4:4 F2+A3+C4+F4:4 C3+C4+E4+G4:4', acc:'C G Am F C G F C', f:'5-1-3-5 5-1-2-5 5-1-2-4 5-1-2-5 5-1-3-5 5-1-2-5 5-1-2-5 5-1-3-5' } ]},
   { title:'Pedale e tonalità', d:'Il pedale di risonanza e due nuove tonalità: Re maggiore e Si♭ maggiore.', c:'#222e50', ci:'#fff', lessons:[
     { t:'Il pedale', hand:'LL', cards:[
