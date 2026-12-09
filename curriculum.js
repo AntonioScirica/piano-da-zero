@@ -43,7 +43,7 @@ const LEVELS = [
       { h:'La minima dura 2', p:'Testa vuota con il gambo: tieni premuto il tasto per 2 battiti. Conta "uno-due" mentre tieni giù.', staff:true, play:'C4:2 C4:2 D4:2 D4:2 E4:2 D4:2 C4:4', f:'1 1 2 2 3 2 1' } ]},
     { t:'La semibreve', pos:'R', tip:'Testa vuota senza gambo: 4 battiti. Prova anche la modalità A tempo.', n:'C4 D4 E4:2 E4 D4 C4:2 C4:4 E4 D4 C4 D4 E4:2 D4:2 C4:4' },
     { t:'La pausa', cards:[
-      { h:'Anche il silenzio si conta', p:'Ogni figura ha la sua pausa: un tempo di silenzio è la pausa di semiminima, due tempi la pausa di minima. Alza il dito ma continua a contare. In Impara si salta, A tempo va rispettata.', staff:true, play:'C4 r C4 r D4 r D4 r E4 E4 r:2 C4:4' } ]},
+      { g:'𝄽 𝄼', h:'Anche il silenzio si conta', p:'Ogni figura ha la sua pausa: un tempo di silenzio è la pausa di semiminima, il segno a zig-zag come un fulmine; due tempi la pausa di minima, un rettangolino sopra la 3ª linea. Alza il dito ma continua a contare. In Impara si salta, A tempo va rispettata.', staff:true, play:'C4 r C4 r D4 r D4 r E4 E4 r:2 C4:4' } ]},
     { t:'Ritmo misto', pos:'R', tip:'Usa A tempo 70% e conta i battiti nella testa.', n:'C4 D4 E4 C4 E4:2 E4:2 D4 D4 E4 D4 C4:4 E4 D4 C4:2 D4 E4 D4:2 C4 E4 D4:2 C4:4' },
     { t:'Il punto e la croma', cards:[
       { h:'Due note in un battito', p:'La croma ha una codetta: dura mezzo battito, quindi due crome stanno in un battito. Pensa "1 e 2 e": la seconda croma cade sulla "e".', staff:true, play:'C4:.5 C4:.5 D4:.5 D4:.5 E4 C4 C4:.5 D4:.5 E4:.5 D4:.5 C4:2', f:'1 1 2 2 3 1 1 2 3 2 1' },

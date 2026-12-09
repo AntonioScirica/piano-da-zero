@@ -69,7 +69,7 @@ CURR_TR.en = {
       { h:'A half note lasts 2', p:'Hollow head with a stem: hold the key down for 2 beats. Count “one-two” while you hold it.' } ]},
     'l-la-semibreve':{ t:'The whole note', tip:'Hollow head, no stem: 4 beats. Try In time mode too.' },
     'l-la-pausa':{ t:'The rest', cards:[
-      { h:'Silence counts too', p:'Every note value has its rest: one beat of silence is a quarter rest, two beats a half rest. Lift your finger but keep counting. In Learn it’s skipped; In time you must wait it out.' } ]},
+      { h:'Silence counts too', p:'Every note value has its rest: one beat of silence is a quarter rest, the zig-zag like a lightning bolt; two beats a half rest, a small block on the 3rd line. Lift your finger but keep counting. In Learn it’s skipped; In time you must wait it out.' } ]},
     'l-ritmo-misto':{ t:'Mixed rhythm', tip:'Use In time 70% and count the beats in your head.' },
     'l-il-punto-e-la-croma':{ t:'The dot and the eighth note', cards:[
       { h:'Two notes in one beat', p:'An eighth note has a flag: it lasts half a beat, so two eighths fit in one beat. Think “1 and 2 and”: the second eighth falls on the “and”.' },
