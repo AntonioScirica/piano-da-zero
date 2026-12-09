@@ -434,15 +434,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796835214';
+const APP_V = '1796835447';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796835214"></script>
-<script src="curriculum.en.js?v=1796835214"></script>
-<script src="curriculum.uk.js?v=1796835214"></script>
-<script src="curriculum.js?v=1796835214"></script>
+<script src="i18n.js?v=1796835447"></script>
+<script src="curriculum.en.js?v=1796835447"></script>
+<script src="curriculum.uk.js?v=1796835447"></script>
+<script src="curriculum.js?v=1796835447"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -490,8 +490,9 @@ function token(t) {
   if (t === 'r') return { rest:true, dur };
   if (t === '*#') return { any:RANGE.filter(m => SHARP[m % 12]), dur };
   if (t[0] === '*') { const pc = (NOTE[t[1]] + (t[2] === '#') - (t[2] === 'b') + 12) % 12; return { any:RANGE.filter(m => m % 12 === pc), dur, flat:t[2] === 'b' }; }
-  const parts = t.split('+'), need = parts.map(note), flats = need.filter((m, i) => /^[A-G]b/.test(parts[i]));
-  return flats.length ? { need, dur, flats } : { need, dur };
+  const raw = t.split('+'), parts = raw.map(x => x.split('=')[0]), need = parts.map(note), flats = need.filter((m, i) => /^[A-G]b/.test(parts[i]));
+  const nd = {}; raw.forEach((x, i) => { if (x.includes('=')) nd[need[i]] = +x.split('=')[1]; });   // "E4=2": nota tenuta mentre l'altra mano va avanti
+  return { need, dur, ...(flats.length ? { flats } : {}), ...(Object.keys(nd).length ? { ndur:nd } : {}) };
 }
 const words = s => (s || '').trim().split(/\s+/).filter(Boolean);
 const QD = d => [0.5, 1, 1.5, 2, 3, 4].reduce((a, b) => Math.abs(b - d) < Math.abs(a - d) ? b : a);   // durate delle canzoni importate: solo valori già imparati
@@ -1333,10 +1334,11 @@ function drawStaff(names) {
     if (!s.need && s.any && new Set(s.any.map(m => m % 12)).size === 1) { const r = s.any.find(m => m >= 60 && m < 72) ?? s.any[0]; s = { ...s, need:[r], flats:s.flat ? [r] : undefined }; }   // "uno qualsiasi": si mostra quello in mezzo
     if (!s.need) return;
     if ((cur.lead || cur.cards?.[s.card]?.lead) && s.acc && s.acc !== '.') h += `<text x="${x - 10}" y="26" class="sym ${past}">${esc(s.acc)}</text>`;
-    const dot = [0.75, 1.5, 3].includes(s.dur), base = dot ? s.dur / 1.5 : s.dur;
-    const bm = beamUp[idxS], open = base >= 2, stem = base < 4, flags = bm ? 0 : base <= .25 ? 2 : base <= .5 ? 1 : 0;
+    const bm = beamUp[idxS];
     for (const tr of [true, false]) {
       const g = s.need.filter(m => isTr(s, m) === tr); if (!g.length) continue;
+      const gd = s.ndur?.[g[0]] ?? s.dur, dot = [0.75, 1.5, 3].includes(gd), base = dot ? gd / 1.5 : gd;   // durata di questo pentagramma (può essere tenuta più a lungo)
+      const open = base >= 2, stem = base < 4, flags = bm ? 0 : base <= .25 ? 2 : base <= .5 ? 1 : 0;
       const dOf = m => s.flats?.includes(m) ? dia(m + 1) : dia(m), yOf = m => tr ? 120 - (dOf(m) - 30) * 7 : 190 - (dOf(m) - 26) * 7;   // il bemolle si scrive sulla nota sopra
       const ys = g.map(yOf), lo = Math.max(...ys), hiY = Math.min(...ys);
       const up = bm ? bm === 'u' : ys.reduce((a, b) => a + b, 0) / ys.length > (tr ? 92 : 218);   // sotto la linea centrale: gambo in su (nelle travature, la direzione della coppia)
