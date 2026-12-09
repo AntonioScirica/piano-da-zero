@@ -360,7 +360,7 @@ STR.lnLine = ['linea', 'line', 'лінія'];
 STR.lnMid = ['a metà', 'in the middle', 'посередині'];
 STR.lnChord = ['accordo', 'chord', 'акорд'];
 STR.newNoteH = ['Nota nuova: {x}', 'New note: {x}', 'Нова нота: {x}'];
-STR.newNoteO = ['È nell’ottava del Do {o}, contando i Do da sinistra. Suonala due volte.', 'It’s in the octave of the {o} Do, counting Dos from the left. Play it twice.', 'Вона в октаві {o} Do, якщо рахувати Do зліва. Зіграй її двічі.'];
+STR.newNoteO = ['È nell’ottava del Do {o}, contando i Do da sinistra. Suonala tre volte.', 'It’s in the octave of the {o} Do, counting Dos from the left. Play it three times.', 'Вона в октаві {o} Do, якщо рахувати Do зліва. Зіграй її тричі.'];
 STR.newFlat = ['Il {x} è il tasto nero subito a sinistra del {y}.', '{x} is the black key just left of {y}.', '{x} — чорна клавіша одразу ліворуч від {y}.'];
 STR.optional = ['facoltativa', 'optional', 'необов’язково'];
 STR.lesOf = ['lezione {a} di {b}', 'lesson {a} of {b}', 'урок {a} з {b}'];
@@ -418,3 +418,6 @@ Object.assign(TOURS, {
     en:['3/4 at the start means: 3 beats in every bar.', 'Count 1, 2, 3: the first is the strongest, like a waltz.', 'A dotted half note lasts 3 beats: it fills the whole bar.'],
     uk:['3/4 на початку означає: 3 долі в кожному такті.', 'Рахуй 1, 2, 3: перша найсильніша, як у вальсі.', 'Половинна з крапкою триває 3 долі: заповнює весь такт.'] },
 });
+STR.nnT = ['Note nuove: {x}', 'New notes: {x}', 'Нові ноти: {x}'];
+STR.nnP = ['In «{x}» ci sono note che non hai ancora imparato: {y}. Qui le conosci una alla volta, ti alleni con le note vicine e poi le leggi da solo. Alla fine torni a «{x}».', '“{x}” has notes you haven’t learned yet: {y}. Here you meet them one at a time, practise them with nearby notes, then read them on your own. Then you go back to “{x}”.', 'У «{x}» є ноти, яких ти ще не вчив: {y}. Тут ти знайомишся з ними по одній, тренуєш із сусідніми нотами, а потім читаєш сам. Наприкінці повернешся до «{x}».'];
+STR.nnTip = ['Prima col tasto acceso, poi leggendo solo lo spartito.', 'First with the key lit, then reading the staff only.', 'Спершу з підсвіченою клавішею, потім лише з нот.'];
