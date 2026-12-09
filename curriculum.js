@@ -19,8 +19,8 @@ const LEVELS = [
     { t:'Il Do centrale', cards:[
       { anim:'middleC', h:'Il Do centrale', p:'È il Do a metà della tastiera, di solito sotto il nome della pianola. Qui sotto ha un pallino. Tutte le prime lezioni partono da lui.', play:'C4 C4 C4' } ]},
     { t:'Seduto al pianoforte', cards:[
-      { h:'La sedia e le braccia', p:'Siediti al centro, davanti al Do centrale, sul bordo della sedia. Alza o abbassa la sedia finché l\'avambraccio è parallelo ai tasti e il gomito è all\'altezza della tastiera. Piedi appoggiati a terra, spalle giù.' },
-      { h:'La mano', p:'Appoggia la mano sul ginocchio: quella è la forma giusta, dita morbide e un po\' curve. Suoni con la punta delle dita, il pollice suona di lato. Il peso viene dal braccio: le dita non spingono e il polso resta morbido.' } ]},
+      { art:'seat', h:'La sedia e le braccia', p:'Siediti al centro, davanti al Do centrale, sul bordo della sedia. Alza o abbassa la sedia finché l\'avambraccio è parallelo ai tasti e il gomito è all\'altezza della tastiera. Piedi appoggiati a terra, spalle giù.' },
+      { art:'hand', h:'La mano', p:'Appoggia la mano sul ginocchio: quella è la forma giusta, dita morbide e un po\' curve. Suoni con la punta delle dita, il pollice suona di lato. Il peso viene dal braccio: le dita non spingono e il polso resta morbido.' } ]},
     { t:'Le dita hanno un numero', cards:[
       { anim:'fingers', h:'Ogni dito ha un numero', p:'Pollice 1, indice 2, medio 3, anulare 4, mignolo 5. Vale per tutte e due le mani. Il numero appare sul tasto da suonare.' },
       { h:'Un dito per tasto', p:'Pollice destro sul Do centrale, poi un dito per tasto fino al Sol. Le dita stanno morbide e un po\' curve, come la mano appoggiata sul ginocchio.', play:'C4 D4 E4 F4 G4', f:'1 2 3 4 5' } ]},
@@ -28,7 +28,7 @@ const LEVELS = [
       { anim:'staff', h:'Le note si scrivono su 5 linee', p:'Più una nota è in alto, più è acuta. Il simbolo a sinistra è la chiave di violino (o di Sol): fissa il Sol sulla 2ª linea. Al pianoforte la legge di solito la mano destra.', staff:true },
       { h:'Leggi e suona', p:'Il Do centrale sta su un taglio addizionale, una lineetta sotto le 5 linee. Ogni nota dopo sale di un gradino: spazio, linea, spazio…', staff:true, play:'C4 D4 E4 F4 G4 G4 F4 E4 D4 C4', f:'1 2 3 4 5 5 4 3 2 1' },
       { h:'Ora senza nomi', p:'Leggi solo dal pentagramma. Se ti blocchi, conta i gradini dal Do.', staff:true, hideNames:true, play:'C4 E4 D4 F4 E4 G4 C4', f:'1 3 2 4 3 5 1' } ]},
-    { t:'Che nota è?', opt:true, quiz:true, read:true, pos:'R', tip:'Guarda dove sta la nota sul pentagramma e tocca il suo nome. Puoi anche suonarla.', n:'C4 E4 D4 C4 F4 E4 G4 D4 F4 G4 E4 C4' } ]},
+    { t:'Che nota è?', opt:true, read:true, pos:'R', tip:'Il tasto non si accende: guarda dove sta la nota sul pentagramma e suonala.', n:'C4 E4 D4 C4 F4 E4 G4 D4 F4 G4 E4 C4' } ]},
   { title:'Prime note', d:'Do, Re e Mi con la mano destra.', c:'#2747d6', ci:'#fff', lessons:[
     { t:'Do e Re', pos:'R', tip:'Pollice sul Do, indice sul Re.', n:'C4 D4 C4 D4 D4 C4 D4 C4' },
     { t:'Do Re Mi', pos:'R', tip:'Dita 1, 2, 3.', n:'C4 D4 E4 D4 C4 E4 D4 C4 C4 D4 E4 E4' },
@@ -36,8 +36,8 @@ const LEVELS = [
     { t:'Trova Do Re Mi', opt:true, read:true, pos:'R', tip:'Il tasto non si accende: leggi la nota e trovala da solo.', n:'E4 C4 D4 E4 D4 C4 E4 E4 C4 D4:3' } ]},
   { title:'Il ritmo', d:'Contare i battiti: semiminima, minima, semibreve e pausa.', c:'#0b7a75', ci:'#fff', lessons:[
     { t:'Contare fino a 4', cards:[
-      { h:'La musica ha un battito', p:'Come il cuore: regolare. Si conta 1, 2, 3, 4 e si ricomincia. Ogni gruppo da 4 è una battuta, chiusa da una stanghetta.' },
-      { h:'Impara e A tempo', p:'In Impara l\'app aspetta la nota giusta, senza fretta. In A tempo (menu in alto) la musica va avanti col click e conta il ritmo. Il brano finale di ogni livello va suonato anche A tempo.' },
+      { art:'beat', h:'La musica ha un battito', p:'Come il cuore: regolare. Si conta 1, 2, 3, 4 e si ricomincia. Ogni gruppo da 4 è una battuta, chiusa da una stanghetta.' },
+      { art:'modes', h:'Impara e A tempo', p:'In Impara l\'app aspetta la nota giusta, senza fretta. In A tempo (menu in alto) la musica va avanti col click e conta il ritmo. Il brano finale di ogni livello va suonato anche A tempo.' },
       { anim:'rhy:q', g:'♩', h:'La semiminima', p:'La nota piena con il gambo dura 1 battito. Suona il Do e conta nella testa, senza voce: uno, due, tre, quattro.', staff:true, play:'C4 C4 C4 C4 C4 C4 C4 C4', f:'1 1 1 1 1 1 1 1' } ]},
     { t:'La minima', cards:[
       { anim:'rhy:h', g:'𝅗𝅥', h:'La minima dura 2', p:'Testa vuota con il gambo: tieni premuto il tasto per 2 battiti. Conta "uno-due" mentre tieni giù.', staff:true, play:'C4:2 C4:2 D4:2 D4:2 E4:2 D4:2 C4:4', f:'1 1 2 2 3 2 1' } ]},
@@ -60,9 +60,9 @@ const LEVELS = [
     { t:'Legato e staccato', cards:[
       { h:'Legato', p:'Legato: le note si toccano, alzi un dito solo quando il successivo suona. È il modo normale di suonare. Un arco sopra le note (la legatura di frase) dice di suonarle legate.', staff:true, play:'C4 D4 E4 F4 G4:4', f:'1 2 3 4 5' },
       { h:'Staccato', p:'Staccato: note brevi, il dito rimbalza via subito, come da una pentola calda. Si scrive con un puntino sopra o sotto la nota.', staff:true, play:'G4 F4 E4 D4 C4:4', f:'5 4 3 2 1' },
-      { h:'Piano e forte', p:'p (piano) vuol dire suonare piano, f (forte) forte. Su una tastiera sensibile al tocco, più veloce premi il tasto, più forte suona. Se la tua non lo è, il volume resta uguale: prova comunque il gesto, servirà sul pianoforte.' } ]},
+      { art:'dyn', h:'Piano e forte', p:'p (piano) vuol dire suonare piano, f (forte) forte. Su una tastiera sensibile al tocco, più veloce premi il tasto, più forte suona. Se la tua non lo è, il volume resta uguale: prova comunque il gesto, servirà sul pianoforte.' } ]},
     { t:'Su e giù', pos:'R', tip:'Senza guardare le mani.', n:'C4 D4 E4 F4 G4 G4 F4 E4 D4 C4:3' },
-    { t:'Che nota è? Da Do a Sol', opt:true, quiz:true, read:true, pos:'R', tip:'Guarda dove sta la nota sul pentagramma e tocca il suo nome. Puoi anche suonarla.', n:'G4 E4 C4 F4 D4 G4 E4 F4 C4 D4 G4 E4' },
+    { t:'Che nota è? Da Do a Sol', opt:true, read:true, pos:'R', tip:'Il tasto non si accende: guarda dove sta la nota sul pentagramma e suonala.', n:'G4 E4 C4 F4 D4 G4 E4 F4 C4 D4 G4 E4' },
     { t:'Leggi e trova', opt:true, read:true, pos:'R', tip:'Il tasto non si accende: leggi la nota e trovala da solo.', n:'C4 F4 D4 G4 E4 C4 G4 F4 E4 D4 C4:2' },
     { t:'Ascolta e trova', opt:true, ear:true, pos:'R', tip:'Non vedi la nota: l\'app la suona e tu la trovi a orecchio, partendo dal Do. Dopo 2 errori ti mostra il tasto.', n:'C4 D4 E4 C4 E4 D4 C4 G4 E4 D4 F4 C4' },
     { t:'Inno alla gioia', pos:'R', tip:'Beethoven, tutto in posizione Do.', n:ODE },
@@ -76,7 +76,7 @@ const LEVELS = [
       { h:'Mignolo sul Do', p:'Mano sinistra: mignolo (5) sul Do sotto il centrale, poi un dito per tasto. Il pollice arriva sul Sol.', staff:true, play:'C3 D3 E3 F3 G3', f:'5 4 3 2 1' } ]},
     { t:'Do basso', pos:'L', tip:'Mignolo sinistro sul Do.', n:'C3 C3 D3 D3 E3 E3 D3 C3' },
     { t:'Cinque dita a sinistra', pos:'L', tip:'Dita 5-4-3-2-1.', n:'C3 D3 E3 F3 G3 F3 E3 D3 C3:4' },
-    { t:'Che nota è? Basso', opt:true, quiz:true, read:true, pos:'L', tip:'Note del pentagramma di sotto: guarda dove stanno e tocca il nome.', n:'C3 E3 G3 D3 F3 C3 G3 E3 D3 F3:3' },
+    { t:'Che nota è? Basso', opt:true, read:true, pos:'L', tip:'Note del pentagramma di sotto: il tasto non si accende, leggi e suona.', n:'C3 E3 G3 D3 F3 C3 G3 E3 D3 F3:3' },
     { t:'Inno alla gioia a sinistra', pos:'L', tip:'La stessa melodia, con la sinistra.', n:ODE.replace(/4/g,'3') } ]},
   { title:'Leggere per intervalli', d:'Leggere guardando la distanza tra le note, non nota per nota.', c:'#f4a6c0', ci:'#111', lessons:[
     { t:'Seconde e terze', cards:[
@@ -99,7 +99,7 @@ const LEVELS = [
     { t:'Le note in alto', cards:[
       { h:'Dopo il Si, un Do più acuto', p:'Dopo il Si ricomincia un altro Do, più in alto: sul pentagramma sta nel 3° spazio. È il trucco degli spazi che conosci già: FA LA DO MI.', staff:true, play:'A4 B4 C5 C5' },
       { h:'Do Re Mi Fa Sol in alto', p:'Linea e spazio si alternano come sempre: Do nel 3° spazio, Re sulla 4ª linea, Mi nel 4° spazio, Fa sulla 5ª linea, Sol appena sopra.', staff:true, play:'C5 D5 E5 F5 G5 G5 F5 E5 D5 C5' } ]},
-    { t:'Che nota è? In alto', opt:true, quiz:true, read:true, tip:'Guarda dove sta la nota sul pentagramma e tocca il suo nome. Puoi anche suonarla.', n:'C5 E5 D5 G5 F5 C5 E5 G5 D5 F5:3' },
+    { t:'Che nota è? In alto', opt:true, read:true, tip:'Il tasto non si accende: guarda dove sta la nota sul pentagramma e suonala.', n:'C5 E5 D5 G5 F5 C5 E5 G5 D5 F5:3' },
     { t:'Il tempo in 3/4', cards:[
       { anim:'rhy:34', h:'Contare fino a 3', p:'Non tutta la musica conta fino a 4: il valzer conta 1, 2, 3. I due numeri all\'inizio (3/4) dicono quanti battiti ha ogni battuta. La minima col punto dura 3 battiti: una battuta intera.', staff:true, play:'C4 E4 G4 G4:3 F4 D4 B3 C4:3', f:'1 3 5 5 4 2 1 1' },
       { h:'L\'anacrusi', p:'Alcuni brani partono prima della prima battuta piena: quelle note sono in levare, l\'anacrusi. "Tanti auguri" parte così: "Tan-ti" viene prima della stanghetta, "au-" cade sul primo battito.', staff:true, play:'G4:.5 G4:.5 A4 G4 C5 B4:2', f:'1 1 2 1 4 3' } ]},
@@ -113,7 +113,7 @@ const LEVELS = [
     { t:'La posizione di Sol', cards:[
       { h:'Sposta la mano', p:'Pollice destro sul Sol sopra il Do centrale: le dita coprono Sol, La, Si, Do, Re.', staff:true, play:'G4 A4 B4 C5 D5 C5 B4 A4 G4:4', f:'1 2 3 4 5 4 3 2 1' } ]},
     { t:'Al chiaro di luna', pos:'G', tip:'Canzone popolare francese, in posizione di Sol.', n:'G4 G4 G4 A4 B4:2 A4:2 G4 B4 A4 A4 G4:4 G4 G4 G4 A4 B4:2 A4:2 G4 B4 A4 A4 G4:4' },
-    { t:'Che nota è? Sol', opt:true, quiz:true, read:true, pos:'G', tip:'Guarda dove sta la nota sul pentagramma e tocca il suo nome. Puoi anche suonarla.', n:'G4 B4 D5 A4 C5 G4 D5 B4 A4 C5:3' },
+    { t:'Che nota è? Sol', opt:true, read:true, pos:'G', tip:'Il tasto non si accende: guarda dove sta la nota sul pentagramma e suonala.', n:'G4 B4 D5 A4 C5 G4 D5 B4 A4 C5:3' },
     { t:'Inno alla gioia in Sol', pos:'G', tip:'Stessa melodia, stesse dita, mano spostata sul Sol: è la trasposizione.', n:'B4 B4 C5 D5 D5 C5 B4 A4 G4 G4 A4 B4 B4:1.5 A4:.5 A4:2 B4 B4 C5 D5 D5 C5 B4 A4 G4 G4 A4 B4 A4:1.5 G4:.5 G4:2' },
     { t:'Sol con la sinistra', pos:'LG', tip:'Mignolo sinistro sul Sol basso.', n:'G2 A2 B2 C3 D3:2 C3 B2 A2 G2 A2 B2 G2:4' },
     { t:'Passeggiata in Sol', goal:true, pos:'G', bpm:96, tip:'Brano originale con la base, tutto in posizione di Sol.',
@@ -130,7 +130,7 @@ const LEVELS = [
   { title:'Mani unite', d:'Le due mani insieme, una alla volta e poi a tempo.', c:'#b8e0c8', ci:'#111', lessons:[
     { t:'Due mani, due pentagrammi', cards:[
       { h:'Note in colonna = insieme', p:'Ora leggi i due pentagrammi insieme: la destra quello di sopra, la sinistra quello di sotto. Le note una sopra l\'altra, sulla stessa verticale, si suonano nello stesso momento.', staff:true, play:'C3+C4 D4 E4 D4 C3+C4:4', f:'5-1 2 3 2 5-1' },
-      { h:'Col microfono', p:'Il microfono sente bene una nota alla volta: quando ci sono più note insieme suonale comunque insieme, all\'app basta sentirne una per andare avanti. Con il cavo USB le controlla tutte.' } ]},
+      { art:'mic', h:'Col microfono', p:'Il microfono sente bene una nota alla volta: quando ci sono più note insieme suonale comunque insieme, all\'app basta sentirne una per andare avanti. Con il cavo USB le controlla tutte.' } ]},
     { t:'Moto parallelo', hand:'L', tip:'Le due mani salgono e scendono insieme, a un\'ottava di distanza: stessi tasti, dita a specchio.', n:'C3+C4 D3+D4 E3+E4 F3+F4 G3+G4:4 F3+F4 E3+E4 D3+D4 E3+E4 C3+C4:4', f:'5-1 4-2 3-3 2-4 1-5 2-4 3-3 4-2 3-3 5-1' },
     { t:'Moto contrario', hand:'L', tip:'Le mani si allontanano a specchio: la destra sale, la sinistra scende, stesse dita insieme.', n:'G3+C4 F3+D4 E3+E4 D3+F4 C3+G4:4 D3+F4 E3+E4 F3+D4 E3+E4 G3+C4:4', f:'1-1 2-2 3-3 4-4 5-5 4-4 3-3 2-2 3-3 1-1' },
     { t:'Due ritmi insieme', hand:'L', tip:'La destra tiene la minima mentre la sinistra suona due semiminime: non alzare la destra.', n:'C3+E4=2 G3 C3+F4=2 A3 C3+E4=2 G3 B2+D4=2 G3 C3+E4=2 G3 B2+D4=2 G3 C3+C4=4 E3 G3 C3', f:'5-3 1 5-4 1 5-3 1 5-2 1 5-3 1 5-2 1 5-1 3 1 5' },
@@ -202,7 +202,7 @@ const LEVELS = [
     { t:'Ritmo pop', f:'5-1-3-5 1-3-5 1-3-5 1-3-5 5-1-2-5 1-2-5 1-2-5 1-2-5 5-1-2-4 1-2-4 1-2-4 1-2-4 5-1-2-5 1-2-5 1-2-5 1-2-5', tip:'Basso e accordo, poi l\'accordo altre 3 volte.', n:['C3+C4+E4+G4','G2+B3+D4+G4','A2+A3+C4+E4','F2+A3+C4+F4'].map(c => [c, ...Array(3).fill(c.replace(/^\w\d\+/, ''))].join(' ')).join(' ') } ]},
   { title:'Lead sheet', d:'Melodia con le sigle degli accordi: come sono scritte le canzoni pop.', c:'#43aa8b', ci:'#111', lessons:[
     { t:'Leggere le sigle', cards:[
-      { h:'Lo spartito del pop', p:'Nei lead sheet c\'è solo la melodia, con sopra le sigle: C = Do, G = Sol, Am = La minore, F = Fa. La sinistra suona la nota della sigla, o l\'accordo intero.' },
+      { art:'lead', h:'Lo spartito del pop', p:'Nei lead sheet c\'è solo la melodia, con sopra le sigle: C = Do, G = Sol, Am = La minore, F = Fa. La sinistra suona la nota della sigla, o l\'accordo intero.' },
       { h:'Sigla e melodia', p:'Le sigle sono sopra il pentagramma. Sulla sigla suoni insieme basso e melodia.', staff:true, lead:true, play:'C3+E4 E4 G2+D4 D4 A2+C4 C4 F2+A4:2 C3+G4:4' } ]},
     { t:'Sigle con la sinistra', lead:true, tip:'Quando c\'è una sigla, la sinistra suona la sua nota.', n:'C3+E4 E4 G2+D4 D4 A2+C4 C4 F2+A4:2 C3+G4 E4 G2+D4:2 C3+C4:4', acc:'C . G . Am . F C . G C' },
     { t:'Canzone in sigle', goal:true, lead:true, bpm:84, tip:'Brano originale: leggi melodia e sigle insieme, la base suona con te.',
@@ -212,7 +212,7 @@ const LEVELS = [
     { t:'Accompagnati con le sigle', lead:true, bpm:76, tip:'Solo sigle: accordo a destra e basso a sinistra, tenuti 4 battiti. Prova A tempo.', n:'C3+C4+E4+G4:4 G2+B3+D4+G4:4 A2+A3+C4+E4:4 F2+A3+C4+F4:4 C3+C4+E4+G4:4 G2+B3+D4+G4:4 F2+A3+C4+F4:4 C3+C4+E4+G4:4', acc:'C G Am F C G F C', f:'5-1-3-5 5-1-2-5 5-1-2-4 5-1-2-5 5-1-3-5 5-1-2-5 5-1-2-5 5-1-3-5' } ]},
   { title:'Pedale e tonalità', d:'Il pedale di risonanza e due nuove tonalità: Re maggiore e Si♭ maggiore.', c:'#222e50', ci:'#fff', lessons:[
     { t:'Il pedale', hand:'LL', cards:[
-      { h:'Il pedale di risonanza', p:'Collega un pedale sustain alla presa SUSTAIN della Melody 61. Premuto, le note continuano a suonare anche se alzi le dita. Il tallone resta a terra: si muove solo la punta del piede.' },
+      { art:'pedal', h:'Il pedale di risonanza', p:'Collega un pedale sustain alla presa SUSTAIN della Melody 61. Premuto, le note continuano a suonare anche se alzi le dita. Il tallone resta a terra: si muove solo la punta del piede.' },
       { h:'Cambio di pedale', p:'Suona l\'accordo, poi alza e riabbassa il pedale subito dopo il nuovo accordo: così i suoni non si sporcano.', staff:true, play:'C3+E3+G3:4 F3+A3+C4:4 G3+B3+D4:4 C3+E3+G3:4' } ]},
     { t:'Scala di Re', key:'D', tip:'Due diesis in chiave: Fa♯ e Do♯. Pollice sotto dopo il Fa♯.', n:'D4 E4 F#4 G4 A4 B4 C#5 D5 C#5 B4 A4 G4 F#4 E4 D4:2', f:'1 2 3 1 2 3 4 5 4 3 2 1 3 2 1' },
     { t:'Re maggiore', key:'D', tip:'Due diesis: Fa♯ e Do♯.', n:'D4 E4 F#4 G4 A4:2 F#4:2 G4 F#4 E4 C#4 D4:4', f:'1 2 3 4 5 3 4 3 2 1 2' },

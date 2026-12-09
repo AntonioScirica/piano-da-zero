@@ -359,6 +359,11 @@
   .thl { stroke:var(--lv); stroke-width:7; stroke-linecap:round; } .thl.sp { fill:color-mix(in srgb,var(--lv) 55%,transparent); stroke:none; } .thl.band { fill:color-mix(in srgb,var(--lv) 14%,transparent); stroke:none; } .tstx { font-size:24px; font-weight:800; fill:var(--ink); paint-order:stroke; stroke:var(--paper); stroke-width:6px; }
   .quiz { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; padding:10px 16px 14px; } .quiz[hidden] { display:none; } .quiz button { min-width:84px; min-height:56px; font-size:24px; font-weight:800; }
   #card .glyph { font-family:'Noto Music',serif; font-size:64px; line-height:1; margin-bottom:6px; }
+  .sk { fill:none; stroke:var(--ink); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; animation:fadein .6s ease-out both; } .sk.thin { stroke-width:3; } .sk.hl { stroke:var(--lv); stroke-width:10; } .sk.hlf { fill:color-mix(in srgb,var(--lv) 30%,transparent); }
+  .sk.ped { transform-box:fill-box; transform-origin:left bottom; animation:ped 1.6s ease-in-out infinite alternate; } @keyframes ped { from { transform:rotate(0); } to { transform:rotate(14deg); } }
+  .rline { stroke:var(--lv); stroke-width:8; animation:rsweep 3.2s linear infinite; } @keyframes rsweep { from { transform:translateX(0); } to { transform:translateX(800px); } }
+  .rlab.big { font-size:48px; } .rlab.box { font-size:26px; }
+  .tut.long #tutTxt { height:auto; min-height:2.4em; -webkit-line-clamp:5; font-size:clamp(17px,2.4vh,24px); }
   .rbox { fill:none; stroke:var(--ink); stroke-width:4; } .rfill { fill:var(--lv); transform-box:fill-box; transform-origin:left center; animation:rgrow .7s var(--ease) both; } .rfill.alt { fill:color-mix(in srgb,var(--lv) 55%,#fff); }
   .rgl { font-family:'Noto Music',serif; text-anchor:middle; fill:var(--ink); animation:fadein .5s ease-out both; } .rgl.plain { font-family:'Schibsted Grotesk',sans-serif; font-weight:900; }
   .rlab { font-size:34px; font-weight:900; text-anchor:middle; fill:var(--ink); } .rlab.and { fill:var(--mute); animation:fadein .4s ease-out both; }
@@ -439,15 +444,15 @@
 
 <script>
 // aggiornamenti: se online c'è una versione più nuova, ricarica subito quella (l'iPad tiene in memoria la pagina vecchia)
-const APP_V = '1796839140';
+const APP_V = '1796840186';
 fetch('version.json?' + Date.now(), { cache:'no-store' }).then(r => r.json()).then(j => {
   if (j.v && j.v !== APP_V && !location.search.includes('v=' + j.v)) location.replace(location.pathname + '?v=' + j.v + location.hash);
 }).catch(() => {});
 </script>
-<script src="i18n.js?v=1796839140"></script>
-<script src="curriculum.en.js?v=1796839140"></script>
-<script src="curriculum.uk.js?v=1796839140"></script>
-<script src="curriculum.js?v=1796839140"></script>
+<script src="i18n.js?v=1796840186"></script>
+<script src="curriculum.en.js?v=1796840186"></script>
+<script src="curriculum.uk.js?v=1796840186"></script>
+<script src="curriculum.js?v=1796840186"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -982,7 +987,7 @@ function start(i) {
   if (typeof i === 'number' && !cur.cards) { const st = compile(cur), fresh = freshIn(st);   // note mai imparate: prima la loro lezione, poi questa
     if (fresh.length) { detour.push(i); return start(noteLesson(fresh.slice(0, 3), cur.t, cur.L, new Set(st.flatMap(x => x.flats || [])))); } }
   cur.st = cur.st0 ? cur.st0.map(x => ({ ...x })) : compile(cur);
-  if (detourMsg && typeof i === 'number') { cur.st.unshift({ next:true, ic:{ h:t('preH', { x:detourMsg.from }), p:t('preP', { x:detourMsg.from, y:detourMsg.what }) } }); detourMsg = null; }
+  if (detourMsg && typeof i === 'number') { cur.st.unshift({ next:true, ic:{ art:'detour', a:[cur.t, detourMsg.from], h:t('preH', { x:detourMsg.from }), p:t('preP', { x:detourMsg.from, y:detourMsg.what }) } }); detourMsg = null; }
   if (cur.st0) { let b = 0; cur.st.forEach(x => { x.dur ??= 1; x.beat = b; b += x.dur; }); }   // ripara: i tratti ripartono dal primo battito, sennò lo spartito resta vuoto
   if (cur.goal && !cur.imported && P.prog[cur.id] > 0 && !P.timed?.[cur.id] && canTime() && mode === 'wait') { mode = 't70'; setTimeout(() => setTip(t('goalTimedTip'), true), 50); }   // il brano del livello va suonato anche A tempo
   if (!cur.cards && !cur.repair && cur.id !== 'drill' && (mode === 'wait' || !canTime())) introSym();   // nessun simbolo mai spiegato: pause, figure, alterazioni, armatura, 3/4…
@@ -1045,7 +1050,7 @@ function noteLesson(ms, from, L, flats) {
   const nm = m => flats.has(m) ? FLATN[m % 12] : NAMES[m % 12], fl = m => flats.has(m) ? { flats:[m] } : {};
   const kn = RANGE.filter(m => known(m) && !SHARP[m % 12] && !ms.includes(m));
   const near = m => { const a = kn.filter(k => Math.abs(k - m) <= 7).sort((x, y) => Math.abs(x - m) - Math.abs(y - m)); return [a[0] ?? m, a[1] ?? a[0] ?? m]; };
-  const st = [{ next:true, ic:{ h:t('preH', { x:from }), p:t('nnP', { x:from, y:ms.map(nm).join(', ') }) } }];
+  const st = [{ next:true, ic:{ art:'detour', a:[t('nnT', { x:ms.map(nm).join(' ') }), from], h:t('preH', { x:from }), p:t('nnP', { x:from, y:ms.map(nm).join(', ') }) } }];
   ms.forEach(m => { const ic = { h:t('newNoteH', { x:nm(m) }), p:`${flats.has(m) ? t('newFlat', { x:nm(m), y:NAMES[(m + 1) % 12] }) : WHERE[m % 12]} ${t('newNoteO', { o:L10N.ord(Math.floor((m - 36) / 12) + 1) })}`, staff:true };
     for (let i = 0; i < 3; i++) st.push({ need:[m], ic, ...fl(m) }); });
   ms.forEach(m => { const [a, b] = near(m); [m, a, m, b, m, a, m].forEach(x => st.push({ need:[x], ...fl(x) })); });   // con le note vicine che conosci, tasto acceso
@@ -1100,7 +1105,7 @@ function tutKeyboard() {
   let h = '';
   tWhites().forEach((m, i) => h += `<rect class="twk" data-m="${m}" x="${i * TK.W + 2}" y="${TK.top}" width="${TK.W - 4}" height="${TK.wh}" rx="6"/>`);
   for (let m = TK.lo; m <= TK.hi; m++) if (SHARP[m % 12]) h += `<rect class="tbk" data-m="${m}" x="${tX(m) - TK.W * 0.3}" y="${TK.top}" width="${TK.W * 0.6}" height="${TK.bh}" rx="5"/>`;
-  h += `<circle cx="${tX(60)}" cy="${TK.top + TK.wh - 22}" r="6" class="tdot"/>`;
+  if (TK.lo <= 60 && TK.hi >= 60) h += `<circle cx="${tX(60)}" cy="${TK.top + TK.wh - 22}" r="6" class="tdot"/>`;
   return h;
 }
 const tKey = m => $(`#tutKb [data-m="${m}"]`);
@@ -1254,6 +1259,38 @@ Object.assign(TUT, {
     () => rBig('𝄼'), () => { rBoxes(); rFill(0, 2); rGl('𝅗𝅥', 1); rGl('𝄼', 3, 900); }],
   'rhy:34':[() => rBig('3/4', true), () => { rBoxes(3); [0, 1, 2].forEach(i => { rFill(i, 1, i * 500, i ? 'alt' : ''); rGl('♩', i + .5, i * 500); }); }, () => { rBoxes(3); rFill(0, 3); rGl('𝅗𝅥.', 1.5); }],
 });
+// ===== Animazioni delle schede =====
+// scheda con un esercizio: la mascotte lo suona sulla tastiera e le note compaiono sul pentagramma
+function fitTK(card) { const ns = words(card.play).flatMap(tk => token(tk).need || []); if (!ns.length) return;
+  let lo = Math.min(...ns) - Math.min(...ns) % 12; if (Math.max(...ns) <= lo + 12) lo -= 12; TK.lo = Math.max(36, lo); TK.hi = TK.lo + 24; }   // un'ottava sotto: la nota più bassa non sta sul bordo
+function demo(card) { const fs = words(card.f); let b = 0;
+  words(card.play).slice(0, 12).forEach((tk, i) => { const st = token(tk), d = 300 + b * 520; b += Math.min(st.dur || 1, 2);
+    if (st.any) { st.any.filter(m => m >= TK.lo && m <= TK.hi).forEach(m => tOn(m, 'soft', d)); return; }
+    (st.need || []).filter(m => m >= TK.lo && m <= TK.hi).forEach(m => tOn(m, st.need.length > 1 ? 'glow' : 'on', d));
+    if (st.need?.length === 1 && fs[i]) later(d, () => tFing(st.need[0], fs[i], 0)); }); }
+const sk = (d, delay = 0, cls = '') => tFx(`<path class="sk ${cls}" d="${d}" style="animation-delay:${delay}ms"/>`);
+const lab = (x, y, text, delay = 0, cls = '') => tFx(`<text class="rlab ${cls}" x="${x}" y="${y}" style="animation:fadein .5s ${delay}ms both">${esc(text)}</text>`);
+const ARTS = {
+  beat:() => { rBoxes(); for (let r = 0; r < 2; r++) [0, 1, 2, 3].forEach(i => rFill(i, 1, r * 2600 + i * 600, r ? 'alt' : '')); },
+  modes:() => { rBoxes(); [0, 1, 2, 3].forEach(i => rGl('♩', i + .5, 0)); lab(500, 150, t('mWait') + '  →  ' + t('m70').replace(/ ?70%/, ''), 0);
+    tFx(`<line class="rline" x1="${RB.x}" x2="${RB.x}" y1="${RB.y - 8}" y2="${RB.y + RB.h + 8}"/>`); },
+  seat:() => { sk('M570 330 H900 M590 330 V560 M880 330 V560', 0);   // tastiera
+    sk('M290 440 H440 M310 440 V560 M420 440 V560', 300);   // sedia
+    tFx(`<circle class="sk" cx="365" cy="150" r="40" style="animation-delay:600ms"/>`); sk('M365 190 V440', 600); sk('M365 440 H500 V560', 800);   // testa, schiena, gamba
+    sk('M365 250 L430 322 H610', 1200, 'hl'); },   // avambraccio parallelo ai tasti, gomito all'altezza della tastiera
+  hand:() => { sk('M200 380 H800', 0); sk('M330 260 Q500 150 670 260', 400, 'hl');   // tasti e dorso della mano
+    [360, 430, 500, 570, 640].forEach((x, i) => sk(`M${x} ${262 - Math.abs(2 - i) * -14} q14 60 0 ${112 - Math.abs(2 - i) * 6}`, 700 + i * 120)); },
+  dyn:() => { tFx(`<text class="rgl dynp" x="300" y="300" style="font-size:120px">𝆏</text><text class="rgl dynf" x="680" y="320" style="font-size:260px;animation-delay:700ms">𝆑</text>`);
+    [1, 2].forEach(i => tFx(`<circle class="sk thin" cx="300" cy="270" r="${50 + i * 26}" style="animation-delay:${i * 150}ms"/>`)); [1, 2, 3, 4].forEach(i => tFx(`<circle class="sk thin" cx="680" cy="250" r="${90 + i * 34}" style="animation-delay:${700 + i * 150}ms"/>`)); },
+  mic:() => { tFx(`<rect class="sk" x="455" y="120" width="90" height="170" rx="45"/>`); sk('M410 250 Q410 340 500 340 Q590 340 590 250 M500 340 V400 M450 400 H550', 200);
+    [0, 1, 2].forEach(i => sk(`M${300 - i * 40} ${180 - i * 20} Q${270 - i * 40} 230 ${300 - i * 40} ${280 + i * 20}`, 600 + i * 200, 'hl')); tFx(`<text class="rgl" x="170" y="270" style="font-size:110px;animation-delay:500ms">♩</text>`); },
+  lead:() => { for (let i = 0; i < 5; i++) sk(`M120 ${230 + i * 26} H880`, 0, 'thin'); ['C', 'G', 'Am', 'F'].forEach((c, i) => { lab(210 + i * 190, 190, c, 400 + i * 400, 'big'); tFx(`<text class="rgl" x="${210 + i * 190}" y="${320 - i * 13}" style="font-size:86px;animation-delay:${400 + i * 400}ms">♩</text>`); }); },
+  pedal:() => { sk('M250 430 H750', 0); tFx(`<path class="sk ped hl" d="M380 420 L640 330"/>`); sk('M640 330 q40 -90 0 -170', 300);
+    [0, 1, 2].forEach(i => sk(`M${200 + i * 60} 200 q30 -30 60 0 q30 30 60 0`, 700 + i * 300, 'thin')); },
+  detour:c => { const [a, b] = c.a || ['', '']; tFx(`<rect class="sk hlf" x="90" y="200" width="360" height="130" rx="16"/><rect class="sk" x="550" y="200" width="360" height="130" rx="16" style="animation-delay:700ms"/>`);
+    lab(270, 276, a.length > 22 ? a.slice(0, 21) + '…' : a, 200, 'box'); lab(730, 276, b.length > 22 ? b.slice(0, 21) + '…' : b, 900, 'box'); sk('M462 265 H530 M512 245 L534 265 L512 285', 500, 'hl');
+    lab(270, 180, '1', 200); lab(730, 180, '2', 900); },
+};
 function tFing(m, n, delay) { tFx(`<g class="pill fing" style="animation-delay:${delay}ms"><circle cx="${tX(m)}" cy="${TK.top + 150}" r="26"/><text x="${tX(m)}" y="${TK.top + 159}">${n}</text></g>`); }
 function tourText(name, i) {
   const v = { c:nm(0), d:nm(2), e:nm(4), f:nm(5), g:nm(7), a:nm(9), b:nm(11), fs:nm(6), bb:FLATN[10] };
@@ -1262,15 +1299,24 @@ function tourText(name, i) {
 function startTour(name, key) {
   if (!cur || $('#player').hidden) return;   // lezione già chiusa
   stopAnim();
-  const n = (TOURS[name]?.it || []).length; if (!n || !TUT[name]) return;
-  const card = cur.cards?.[cur.st[step]?.card];
-  tour = { name, key, i:0, n, t0:performance.now() };
+  const card = cur.st[step]?.ic || cur.cards?.[cur.st[step]?.card];
+  let texts = null, fns = null, bare = name.startsWith('rhy:');
+  TK.lo = 48; TK.hi = 72;
+  if (name === 'card') {   // scheda senza tutorial suo: il testo della scheda con un'animazione che lo mostra
+    if (!card) return; const art = ARTS[card.art];
+    texts = [card.p]; bare = !!art || !card.play;
+    fns = [art ? () => art(card) : card.play ? () => demo(card) : () => rBig(card.g || '♪')];
+    if (!bare) fitTK(card);
+  }
+  const n = texts ? 1 : (TOURS[name]?.it || []).length; if (!n || !(fns || TUT[name])) return;
+  tour = { name, key, i:0, n, t0:performance.now(), texts, fns };
   const d = $('#tut'); d.hidden = false;
   d.innerHTML = `<header class="tut-head on-colour"><button class="icon" id="tutClose" aria-label="${t('tSkip')}">${icon('back')}</button><h2>${esc(card?.h || cur.t)}</h2><span class="tut-dots">${Array.from({ length:n }, (_, i) => `<i data-i="${i}"></i>`).join('')}</span></header>
     <div class="tut-art"><div class="tut-col"><svg id="tutStaff" viewBox="0 30 1000 270" aria-hidden="true"></svg>
-      <svg id="tutKb" viewBox="0 -10 1000 ${TK.top + TK.wh + 145}" role="img" aria-label="${esc(card?.h || '')}"><defs><marker id="ahead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahead"/></marker></defs><g id="tkeys">${tutKeyboard()}</g><g id="tfx"></g>${mascot(tX(60), MY()).replace('class="masc ', 'id="masc" class="masc ')}</svg></div></div>
+      <svg id="tutKb" viewBox="0 -10 1000 ${TK.top + TK.wh + 145}" role="img" aria-label="${esc(card?.h || '')}"><defs><marker id="ahead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahead"/></marker></defs><g id="tkeys">${tutKeyboard()}</g><g id="tfx"></g>${mascot(tX(TK.lo + 12), MY()).replace('class="masc ', 'id="masc" class="masc ')}</svg></div></div>
     <div class="tut-foot"><p id="tutTxt" aria-live="polite"></p><div class="tut-btns"><button id="tutBack">${icon('back')} ${t('tutBack')}</button><button class="primary" id="tutNext"></button></div></div>`;
-  if (name.startsWith('rhy:')) { $('#tutStaff').style.display = 'none'; $('#tkeys').style.display = 'none'; $('#masc').style.display = 'none'; $('#tutKb').setAttribute('viewBox', '60 0 880 400'); }   // ritmi: niente tastiera né pentagramma
+  d.classList.toggle('long', name === 'card');
+  if (bare) { $('#tutStaff').style.display = 'none'; $('#tkeys').style.display = 'none'; $('#masc').style.display = 'none'; $('#tutKb').setAttribute('viewBox', '60 0 880 400'); }   // ritmi: niente tastiera né pentagramma
   $('#tutClose').onclick = () => endTour();
   $('#tutBack').onclick = () => { if (tour.i > 0) { tour.i--; tourStep(); } };
   $('#tutNext').onclick = tutNext;
@@ -1282,13 +1328,13 @@ function tourStep() {
   const { name, i, n } = tour;
   document.querySelectorAll('#tutKb .on, #tutKb .soft, #tutKb .glow').forEach(k => k.classList.remove('on', 'soft', 'glow'));
   $('#tfx').innerHTML = ''; tour.noted = new Set(); tStaff();
-  TUT[name][i]();
+  (tour.fns || TUT[name])[i]();
   if (i === 0) { mDo('wave'); tWhites().forEach((m, k) => later(k * 35, () => { const e = tKey(m); e?.classList.remove('ripple'); e?.getBoundingClientRect(); e?.classList.add('ripple'); })); }
   if (i === n - 1) later(900, () => mDo('cheer', 1800));
-  const txt = $('#tutTxt'); txt.textContent = tourText(name, i); txt.classList.remove('in'); void txt.offsetWidth; txt.classList.add('in');
+  const txt = $('#tutTxt'); txt.textContent = tour.texts?.[i] ?? tourText(name, i); txt.classList.remove('in'); void txt.offsetWidth; txt.classList.add('in');
   document.querySelectorAll('.tut-dots i').forEach((d, k) => d.classList.toggle('on', k <= i));
   $('#tutBack').disabled = i === 0;
-  $('#tutNext').innerHTML = i < n - 1 ? `${t('next')} ${icon('arrow')}` : `${t('tutStart')} ${icon('arrow')}`;
+  $('#tutNext').innerHTML = i < n - 1 || !(cur.st[step + 1]?.need || cur.st[step + 1]?.any) ? `${t('next')} ${icon('arrow')}` : `${t('tutStart')} ${icon('arrow')}`;   // «Inizia l'esercizio» solo se dopo c'è davvero un esercizio
   $('#tutNext').focus();
 }
 function endTour(silent) {
@@ -1302,8 +1348,8 @@ function endTour(silent) {
 function render() {
   const s = cur.st[step] || {}, card = s.ic || cur.cards?.[s.card], blind = !!(cur.read || cur.ear || card?.read || s.read) && stepErr < 2 && !s.ic,   /* lettura: niente tasto né nome; dopo 2 errori sulla stessa nota si mostra il tasto */ names = showNames && !card?.hideNames && !cur.hideNames && (!!s.ic || (!cur.read && !cur.ear && !card?.read && !s.read));
   clearTimeout(idleT);
-  const ak = card?.anim && !timed ? cur.id + ':' + s.card : null;   // la scheda cambia: parte la sua animazione
-  if (ak !== animKey) { animKey = ak; if (tour && tour.key !== ak) endTour(true); if (ak && !cur.toured?.has(ak)) requestAnimationFrame(() => startTour(card.anim, ak)); }
+  const ak = card && !timed && (card.anim || s.next) ? (s.ic ? cur.id + ':ic' + step : cur.id + ':' + s.card) : null;   // ogni spiegazione ha la sua animazione a tutto schermo
+  if (ak !== animKey) { animKey = ak; if (tour && tour.key !== ak) endTour(true); if (ak && !cur.toured?.has(ak)) requestAnimationFrame(() => startTour(card.anim || 'card', ak)); }
   if (s.need && !timed && !$('#player').hidden) { const at = step; idleT = setTimeout(() => cur && step === at && hint(s, 'idle'), 9000); }
   // tastiera
   const targets = new Set((s.need || []).filter(m => !hit.has(m)).concat(s.any || []));
@@ -1341,7 +1387,7 @@ function render() {
   $('#say').innerHTML = sayText(s, names);
   if ((cur.lead || card?.lead) && s.acc && s.acc !== '.' && !timed) setTip(t('chordTip', { x:s.acc, y:chordName(s.acc), n:chordNotes(s.acc) }), true);   // sigla sopra la nota: si spiega lì
   else if (cur.lead && !timed && !stepErr) setTip(cur.tip || '');
-  const q = $('#quiz'); q.hidden = !((cur.quiz || card?.quiz) && s.need && !s.ic);   // «Che nota è?»: rispondi col nome (o suonando il tasto)
+  const q = $('#quiz'); q.hidden = true;   // la prova coi nomi è stata tolta   // «Che nota è?»: rispondi col nome (o suonando il tasto)
   if (!q.hidden) {
     q.innerHTML = WK.map(pc => `<button data-pc="${pc}">${NAMES[pc]}</button>`).join('');
     q.querySelectorAll('button').forEach(b => b.onclick = () => { const pc = +b.dataset.pc, tg = s.need.find(n => !hit.has(n)) ?? s.need[0]; noteOn(tg - (tg % 12) + pc, 'screen'); });
@@ -1413,10 +1459,10 @@ function drawStaff(names) {
     const v = viewFor(b0); viewOff = v.off; tx = v.tx; headX = v.headX;
   }
   const bLo = timed ? b0 - 3 : (viewOff - PLAY_X) / PXB - 1, bHi = timed ? b0 + 12 : (viewOff + W - PLAY_X) / PXB + 1;
-  const from = Math.max(0, cur.st.findIndex(x => x.beat >= bLo)), view = cur.st.slice(from).filter(x => x.beat <= bHi);
+  const from = Math.max(0, cur.st.findIndex(x => x.beat >= bLo)), view = cur.st.slice(from).map((x, k) => [x, from + k]).filter(([x]) => x.beat <= bHi);   // con l'indice vero di ogni passo
   h += `<clipPath id="rollclip"><rect x="88" y="0" width="${W}" height="300"/></clipPath><g clip-path="url(#rollclip)"><g id="rollin" class="${timed ? 'live' : ''}" style="transform:translateX(${lastTx ?? tx}px)">`;
-  view.forEach((s, k) => {
-    const idxS = from + k, x = PLAY_X + s.beat * PXB, rel = idxS - step, past = rel < 0 ? 'past' : '';
+  view.forEach(([s, idxS]) => {
+    const x = PLAY_X + s.beat * PXB, rel = idxS - step, past = rel < 0 ? 'past' : '';
     if (bars && ((s.beat - pk) % bpb + bpb) % bpb === 0 && s.beat >= pk && s.beat > 0) h += `<line x1="${x - 22}" x2="${x - 22}" y1="64" y2="246" class="sl bar"/>`;
     if (s.rest) { h += `<text x="${x}" y="${s.dur >= 2 ? 92 : 102}" class="rest ${past}">${RESTS[s.dur >= 4 ? 0 : s.dur >= 2 ? 1 : s.dur >= 1 ? 2 : s.dur >= .5 ? 3 : 4]}</text>`; return; }
     if (!s.need && s.any && new Set(s.any.map(m => m % 12)).size === 1) { const r = s.any.find(m => m >= 60 && m < 72) ?? s.any[0]; s = { ...s, need:[r], flats:s.flat ? [r] : undefined }; }   // "uno qualsiasi": si mostra quello in mezzo

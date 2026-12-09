@@ -27,13 +27,13 @@ CURR_TR.en = {
     'l-le-note-in-alto':{ t:'The high notes', cards:[
       { h:'After Si, a higher Do', p:'After Si another Do begins, higher up: on the staff it sits in the 3rd space. It’s the spaces trick you already know: FA LA DO MI.' },
       { h:'Do Re Mi Fa Sol up high', p:'Line and space alternate as always: Do in the 3rd space, Re on the 4th line, Mi in the 4th space, Fa on the 5th line, Sol just above.' } ]},
-    'l-che-nota-e-in-alto':{ t:'Which note? High', tip:'Look where the note sits on the staff and tap its name. You can also play it.' },
-    'l-che-nota-e':{ t:'Which note is it?', tip:'Look where the note sits on the staff and tap its name. You can also play it.' },
+    'l-che-nota-e-in-alto':{ t:'Which note? High', tip:'The key doesn’t light up: look where the note sits on the staff and play it.' },
+    'l-che-nota-e':{ t:'Which note is it?', tip:'The key doesn’t light up: look where the note sits on the staff and play it.' },
     'l-trova-do-re-mi':{ t:'Find Do Re Mi', tip:'The key doesn’t light up: read the note and find it yourself.' },
-    'l-che-nota-e-da-do-a-sol':{ t:'Which note? Do to Sol', tip:'Look where the note sits on the staff and tap its name. You can also play it.' },
+    'l-che-nota-e-da-do-a-sol':{ t:'Which note? Do to Sol', tip:'The key doesn’t light up: look where the note sits on the staff and play it.' },
     'l-leggi-e-trova':{ t:'Read and find', tip:'The key doesn’t light up: read the note and find it yourself.' },
-    'l-che-nota-e-basso':{ t:'Which note? Bass', tip:'Notes on the lower staff: look where they sit and tap the name.' },
-    'l-che-nota-e-sol':{ t:'Which note? Sol', tip:'Look where the note sits on the staff and tap its name. You can also play it.' },
+    'l-che-nota-e-basso':{ t:'Which note? Bass', tip:'Notes on the lower staff: the key doesn’t light up, read and play.' },
+    'l-che-nota-e-sol':{ t:'Which note? Sol', tip:'The key doesn’t light up: look where the note sits on the staff and play it.' },
     'l-bianchi-e-neri':{ t:'White and black', cards:[
       { h:'This is the keyboard', p:'White keys and black keys. The black ones come in groups: two, then three, then two and three again. The same pattern repeats across the whole keyboard.' },
       { h:'Play three black keys', p:'Any one, then another, then another. This is where sound begins: the keyboard or the microphone hears what you play.' },
